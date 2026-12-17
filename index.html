@@ -679,6 +679,19 @@
   .diag-attached strong{color:var(--ink)}
   .apply-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
   .apply-actions .btn{flex:1 1 190px}
+  .apply-actions .apply-submit{flex:1 1 100%;min-height:58px;font-size:15px;font-weight:700}
+  .apply-actions .btn[disabled]{opacity:.55;cursor:wait}
+  .apply-success{
+    border:1px solid var(--crimson);border-left:3px solid var(--crimson);
+    background:var(--surface);padding:20px 22px;margin-bottom:22px;
+  }
+  .apply-success[hidden]{display:none}
+  .apply-success .as-title{
+    font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.35;margin:0 0 8px;color:var(--ink);
+  }
+  html[lang="ko"] .apply-success .as-title{font-family:"Noto Serif KR",serif}
+  .apply-success p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.8}
+  .honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
   .apply-status{margin:18px 0 0;font-size:14.5px;color:var(--crimson);min-height:1.6em}
   .apply-status.ok{color:var(--ink-soft)}
   .apply-fine{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
@@ -798,8 +811,8 @@
           <p class="f-q"><span class="en">Start</span><span class="ko">언제 시작합니까</span></p>
           <p class="f-a"><span class="en">Founding cohort forming</span><span class="ko">첫 코호트 모집 중</span></p>
           <p class="f-d">
-            <span class="en">The flagship runs for one year across four semesters. The founding cohort is forming now; its start date will be announced before enrolment opens. Prepare your application below so you are ready the day it does.</span>
-            <span class="ko">플래그십 과정은 네 학기로 이루어진 1년 과정입니다. 지금 첫 코호트를 꾸리고 있으며, 개강일은 등록이 열리기 전에 확정해 안내합니다. 아래에서 지원서를 준비해 두시면 그날 바로 보내실 수 있습니다.</span>
+            <span class="en">The flagship runs for one year across four semesters. The founding cohort is forming now and applications are open below; its start date will be announced before enrolment opens.</span>
+            <span class="ko">플래그십 과정은 네 학기로 이루어진 1년 과정입니다. 지금 첫 코호트를 꾸리고 있으며 아래에서 지원하실 수 있습니다. 개강일은 등록이 열리기 전에 확정해 안내합니다.</span>
           </p>
         </article>
         <article class="fact reveal">
@@ -1505,20 +1518,31 @@
       <div class="apply-grid">
         <div class="reveal">
           <h2>
-            <span class="en">Prepare your founding-cohort <em>application</em>.</span>
-            <span class="ko">첫 코호트 <em>지원서</em>를 준비하십시오.</span>
+            <span class="en">Apply for the founding <em>cohort</em>.</span>
+            <span class="ko">첫 코호트에 <em>지원</em>하십시오.</span>
           </h2>
           <p class="lede">
-            <span class="en">Twenty-four seats, one year, English or Korean, about three hours a week, online with a weekly live cohort. No payment is taken now. Online submission is not open on this page yet, so prepare your application here and keep it ready to send the moment it opens.</span>
-            <span class="ko">24자리, 1년, 영어 또는 한국어, 주 약 3시간, 온라인과 주간 실시간 코호트입니다. 지금은 어떤 결제도 받지 않습니다. 이 페이지의 온라인 접수는 아직 열리지 않았으므로, 이곳에서 지원서를 준비해 접수 시작과 함께 바로 보내실 수 있게 해 두십시오.</span>
+            <span class="en">Twenty-four seats, one year, English or Korean, about three hours a week, online with a weekly live cohort. Applications are open: submit below and the Institute will receive your application by email. No payment is taken at this stage.</span>
+            <span class="ko">24자리, 1년, 영어 또는 한국어, 주 약 3시간, 온라인과 주간 실시간 코호트입니다. 지금 지원하실 수 있습니다. 아래에서 제출하시면 지원서가 Institute에 이메일로 접수됩니다. 이 단계에서는 어떤 결제도 받지 않습니다.</span>
           </p>
           <ul class="apply-steps">
             <li><b>1.</b><span><strong><span class="en">Diagnose, free.</span><span class="ko">무료로 진단하십시오.</span></strong> <span class="en">Four minutes above; your profile and full report can travel with your application.</span><span class="ko">위에서 4분이면 됩니다. 프로필과 전체 보고서가 지원서와 함께 갑니다.</span></span></li>
             <li><b>2.</b><span><strong><span class="en">Tell us who you are.</span><span class="ko">어떤 분이신지 알려 주십시오.</span></strong> <span class="en">Your track, the route you are considering, and what survival question you bring.</span><span class="ko">트랙과 고려 중이신 경로, 그리고 안고 오신 생존의 질문입니다.</span></span></li>
-            <li><b>3.</b><span><strong><span class="en">Keep it ready to send.</span><span class="ko">보내실 수 있게 준비하십시오.</span></strong> <span class="en">Copy it or download it as a file. The submission address will be announced here when enrolment opens.</span><span class="ko">복사하거나 파일로 내려받으십시오. 접수 주소는 등록이 열릴 때 이곳에 안내합니다.</span></span></li>
+            <li><b>3.</b><span><strong><span class="en">Submit, and keep your copy.</span><span class="ko">제출하시고 사본을 간직하십시오.</span></strong> <span class="en">You will see confirmation on this page when your application is received. Copy or download it for your own records.</span><span class="ko">접수가 완료되면 이 페이지에서 바로 확인하실 수 있습니다. 본인 기록용으로 복사하거나 내려받아 두십시오.</span></span></li>
           </ul>
         </div>
-        <form class="apply-form reveal" id="apply-form" novalidate>
+        <form class="apply-form reveal" id="apply-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="eee4e921-aa09-4ec0-9d0d-5d4b687e3dda" />
+          <input type="hidden" name="subject" value="Consuming Fire Institute Application" />
+          <input type="hidden" name="from_name" value="Consuming Fire Institute Application" />
+          <input type="checkbox" name="botcheck" id="apply-botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="apply-success" id="apply-success" role="status" hidden>
+            <p class="as-title"><span class="en">Application received.</span><span class="ko">지원서가 접수되었습니다.</span></p>
+            <p>
+              <span class="en">Thank you. Your application has been sent to the Institute. We will reply to the email address you gave when tuition and the start date are confirmed. Please keep your copy below for your records.</span>
+              <span class="ko">감사합니다. 지원서가 Institute에 접수되었습니다. 등록금과 개강일이 확정되면 적어 주신 이메일로 답하겠습니다. 아래에서 사본을 내려받아 기록으로 간직해 주십시오.</span>
+            </p>
+          </div>
           <div class="diag-attached" id="diag-attached"></div>
           <div class="field-row">
             <div class="field">
@@ -1555,13 +1579,14 @@
             <textarea id="apply-message" name="message"></textarea>
           </div>
           <div class="apply-actions">
-            <button type="button" class="btn btn-crimson" id="apply-copy"><span class="en">Copy my application</span><span class="ko">지원서 복사하기</span></button>
+            <button type="submit" class="btn btn-crimson apply-submit" id="apply-submit"><span class="en">Submit my application</span><span class="ko">지원서 제출하기</span></button>
+            <button type="button" class="btn btn-ink" id="apply-copy"><span class="en">Copy my application</span><span class="ko">지원서 복사하기</span></button>
             <button type="button" class="btn btn-ink" id="apply-download"><span class="en">Download application</span><span class="ko">지원서 내려받기</span></button>
           </div>
           <p class="apply-status" id="apply-status" role="status"></p>
           <p class="apply-fine">
-            <span class="en">Nothing you type here is stored or submitted on this page yet. Copy or download your application and keep it ready; no payment is taken at this stage.</span>
-            <span class="ko">이곳에 쓰신 내용은 아직 이 페이지에 저장되거나 접수되지 않습니다. 지원서를 복사하거나 내려받아 준비해 두십시오. 이 단계에서는 어떤 결제도 받지 않습니다.</span>
+            <span class="en">When you submit, your application, with your diagnostic result attached if you completed it, is sent to the Institute by email through Web3Forms. No payment is taken at this stage.</span>
+            <span class="ko">제출하시면 지원서가, 진단을 마치신 경우 진단 결과와 함께, Web3Forms를 통해 Institute에 이메일로 접수됩니다. 이 단계에서는 어떤 결제도 받지 않습니다.</span>
           </p>
         </form>
       </div>
@@ -2442,16 +2467,130 @@
     }
     function validate() {
       var L = lang();
-      var name = document.getElementById("apply-name").value.trim();
-      var email = document.getElementById("apply-email").value.trim();
-      if (!name || !email || email.indexOf("@") < 1) {
+      var nameEl = document.getElementById("apply-name");
+      var emailEl = document.getElementById("apply-email");
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         setStatus(L === "ko"
           ? "이름과 올바른 이메일을 적어 주십시오. 그래야 Institute가 답할 수 있습니다."
           : "Please add your name and a valid email, so the Institute can reply.", false);
+        (!name ? nameEl : emailEl).focus();
         return false;
       }
       return true;
     }
+
+    /* ---- submission: Web3Forms delivers the application to the Institute inbox.
+       The visitor stays on this page; confirmation is shown here only after
+       Web3Forms reports success. ---- */
+    var applyForm = document.getElementById("apply-form");
+    var submitBtn = document.getElementById("apply-submit");
+    var successEl = document.getElementById("apply-success");
+    var submitting = false;
+    var submitted = false;
+    function setSubmitLabel(state) {
+      if (state === "sending") {
+        submitBtn.innerHTML = '<span class="en">Sending&hellip;</span><span class="ko">보내는 중입니다&hellip;</span>';
+      } else if (state === "received") {
+        submitBtn.innerHTML = '<span class="en">Application received</span><span class="ko">접수 완료</span>';
+      } else {
+        submitBtn.innerHTML = '<span class="en">Submit my application</span><span class="ko">지원서 제출하기</span>';
+      }
+    }
+    function showReceived() {
+      submitted = true;
+      submitting = false;
+      submitBtn.disabled = true;
+      setSubmitLabel("received");
+      successEl.hidden = false;
+      setStatus(lang() === "ko"
+        ? "지원서가 접수되었습니다. 감사합니다."
+        : "Your application has been received. Thank you.", true);
+      successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    applyForm.addEventListener("input", function () {
+      if (submitted && !submitting) {
+        submitted = false;
+        successEl.hidden = true;
+        submitBtn.disabled = false;
+        setSubmitLabel("idle");
+        setStatus("", true);
+      }
+    });
+    applyForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (submitting || submitted) { return; }
+      if (!validate()) { return; }
+      /* honeypot: a checked botcheck means a bot filled the hidden field */
+      if (document.getElementById("apply-botcheck").checked) { showReceived(); return; }
+      var L = lang();
+      var name = document.getElementById("apply-name").value.trim();
+      var email = document.getElementById("apply-email").value.trim();
+      var payload = {
+        access_key: "eee4e921-aa09-4ec0-9d0d-5d4b687e3dda",
+        subject: "Consuming Fire Institute Application — " + name,
+        from_name: "Consuming Fire Institute Application",
+        name: name,
+        email: email,
+        replyto: email,
+        track: TRACKS[L][document.getElementById("apply-track").value],
+        route: ROUTES[L][document.getElementById("apply-route").value],
+        message: document.getElementById("apply-message").value.trim(),
+        application: buildApplication(),
+        language: L === "ko" ? "Korean" : "English",
+        submitted_at: new Date().toISOString(),
+        botcheck: false
+      };
+      if (diagResult) {
+        payload.diagnostic = "Free AI Survival Diagnostic (Screening Form A)";
+        payload.diagnostic_score = diagResult.score + " / 100 (" + bandTitle() + ")";
+        payload.diagnostic_profile = TYPES[diagResult.typeIndex].titleEn +
+          " / " + TYPES[diagResult.typeIndex].titleKo;
+        payload.task_exposure = diagResult.domains.E;
+        payload.human_moat = diagResult.domains.M;
+        payload.adaptive_readiness = diagResult.domains.R;
+        payload.main_exposure_factors = diagResult.drivers.map(function (i) {
+          return QUESTIONS[i].fEn + " / " + QUESTIONS[i].fKo;
+        }).join(", ");
+        payload.thinnest_shield = QUESTIONS[diagResult.gap].fEn +
+          " / " + QUESTIONS[diagResult.gap].fKo;
+        payload.diagnostic_report = buildReport();
+      } else {
+        payload.diagnostic = "Not completed";
+      }
+      submitting = true;
+      submitBtn.disabled = true;
+      setSubmitLabel("sending");
+      setStatus(L === "ko" ? "지원서를 보내는 중입니다." : "Sending your application.", true);
+      var controller = ("AbortController" in window) ? new AbortController() : null;
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 20000) : null;
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      }).then(function (result) {
+        if (timer) { window.clearTimeout(timer); }
+        if (result.ok && result.data && result.data.success === true) {
+          showReceived();
+        } else {
+          throw new Error("submission failed");
+        }
+      }).catch(function () {
+        if (timer) { window.clearTimeout(timer); }
+        submitting = false;
+        submitBtn.disabled = false;
+        setSubmitLabel("idle");
+        setStatus(lang() === "ko"
+          ? "접수에 실패했습니다. 연결을 확인하시고 다시 제출해 주십시오. 지원서를 복사하거나 내려받아 두시면 내용이 사라지지 않습니다."
+          : "Submission failed. Please check your connection and submit again. Copy or download your application so nothing is lost.", false);
+      });
+    });
 
     document.getElementById("apply-copy").addEventListener("click", function () {
       if (!validate()) { return; }
@@ -2459,8 +2598,8 @@
       var L = lang();
       function done() {
         setStatus(L === "ko"
-          ? "지원서가 복사되었습니다. 접수가 열리면 바로 보내실 수 있게 간직해 주십시오."
-          : "Your application is copied. Keep it ready to send when submission opens.", true);
+          ? "지원서가 복사되었습니다. 기록으로 간직해 주십시오."
+          : "Your application is copied. Keep it for your records.", true);
       }
       function fallback() {
         var ta = document.createElement("textarea");
@@ -2495,8 +2634,8 @@
       document.body.removeChild(a);
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       setStatus(L === "ko"
-        ? "지원서 파일이 내려받아졌습니다. 접수가 열리면 보내 주십시오."
-        : "Your application file has downloaded, ready to send when submission opens.", true);
+        ? "지원서 파일이 내려받아졌습니다. 기록으로 간직해 주십시오."
+        : "Your application file has downloaded. Keep it for your records.", true);
     });
 
     /* ---------------- language ---------------- */
