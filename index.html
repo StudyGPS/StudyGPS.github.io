@@ -439,6 +439,249 @@
   .track p{margin:0;color:var(--ink-soft);font-size:15.5px}
   .m-proof{border-top:1px solid rgba(243,234,217,.22);padding-top:16px}
   .m-proof strong{color:#f3ead9;font-weight:500}
+
+  /* ---------- apply / diagnostic calls to action ---------- */
+  .btn-crimson{background:#9b1b30;border-color:#9b1b30;color:#fff8ec}
+  .btn-crimson:hover{background:#7c1224;border-color:#7c1224;color:#fff8ec}
+  .btn-ink{border-color:var(--ink);color:var(--ink)}
+  .btn-ink:hover{background:var(--ink);color:var(--ivory)}
+  .topbar-apply{
+    margin-left:0;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:42px;padding:0 20px;text-decoration:none;
+    font-size:13px;letter-spacing:.1em;font-weight:700;
+    background:#9b1b30;color:#fff8ec;border:1px solid #9b1b30;
+    transition:background .25s ease,border-color .25s ease;
+  }
+  .topbar-apply:hover{background:#7c1224;border-color:#7c1224}
+  @media (max-width:860px){.topbar-apply{margin-left:auto}}
+  @media (max-width:640px){
+    .topbar-inner{gap:9px}
+    .topbar-apply{padding:0 13px;font-size:12.5px;letter-spacing:.04em;min-height:40px}
+    .langtoggle button{min-width:44px;padding:0 9px;font-size:12px}
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+  @media (max-width:640px){
+    .cta-row .btn{flex:1 1 100%;padding:0 14px;text-align:center}
+  }
+  .invite-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:48px}
+  @media (max-width:640px){.invite-cta .btn{flex:1 1 100%;text-align:center;padding:0 14px}}
+
+  /* mobile sticky action bar */
+  .sticky-cta{display:none}
+  @media (max-width:760px){
+    body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .sticky-cta{
+      display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:color-mix(in srgb,var(--hero-ink) 94%,transparent);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-top:1px solid rgba(243,234,217,.24);
+      transition:transform .3s ease,opacity .3s ease;
+    }
+    .sticky-cta.hidden-bar{transform:translateY(110%);opacity:0;pointer-events:none}
+    .sticky-cta a{
+      flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+      text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.03em;text-align:center;padding:0 8px;
+    }
+    .sticky-cta .sc-apply{background:#9b1b30;color:#fff8ec}
+    .sticky-cta .sc-diag{border:1px solid rgba(247,238,221,.6);color:#f7eedd}
+  }
+
+  /* ---------- admissions facts ---------- */
+  .facts{background:var(--ivory)}
+  .fact-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;
+    border-top:2px solid var(--ink);border-left:1px solid var(--hairline);
+  }
+  @media (max-width:960px){.fact-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.fact-grid{grid-template-columns:1fr}}
+  .fact{
+    padding:34px 32px 38px;border-right:1px solid var(--hairline);
+    border-bottom:1px solid var(--hairline);background:var(--surface);
+  }
+  @media (max-width:600px){.fact{padding:28px 24px 32px}}
+  .fact .f-q{
+    font-size:12px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--crimson);font-weight:700;margin:0 0 18px;
+  }
+  .fact .f-a{
+    font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.8vw,32px);
+    line-height:1.28;margin:0 0 14px;text-wrap:balance;
+  }
+  html[lang="ko"] .fact .f-a{font-family:"Noto Serif KR",serif}
+  .fact .f-d{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.8}
+  .facts-who{margin:40px 0 0;font-size:16.5px;color:var(--ink-soft);max-width:72ch}
+  .facts-who strong{color:var(--ink);font-weight:700}
+
+  /* ---------- free diagnostic ---------- */
+  .diagnostic{background:var(--hero-ink);color:#f3ead9}
+  .diagnostic .sec-label{color:#b3a184}
+  .diagnostic .sec-head::after{background:rgba(243,234,217,.22)}
+  .diagnostic .lede{color:#d8cbb2}
+  .diag-shell{
+    margin-top:56px;border:1px solid rgba(243,234,217,.28);
+    padding:clamp(26px,4.5vw,52px);background:rgba(255,252,245,.03);
+  }
+  .diag-meta{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#b3a184;font-weight:500;
+  }
+  .diag-progress{height:3px;background:rgba(243,234,217,.2);margin:20px 0 40px}
+  .diag-progress-fill{height:100%;width:0;background:#e0526e;transition:width .35s ease}
+  .diag-q{
+    font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.6vw,38px);
+    line-height:1.42;margin:0 0 36px;max-width:28ch;text-wrap:balance;min-height:2.84em;
+  }
+  html[lang="ko"] .diag-q{font-family:"Noto Serif KR",serif}
+  .diag-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:760px){.diag-options{grid-template-columns:repeat(2,1fr)}}
+  .diag-opt{
+    min-height:64px;padding:14px 12px;background:transparent;color:#f3ead9;
+    border:1px solid rgba(243,234,217,.42);font-size:15px;font-weight:500;line-height:1.45;
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .diag-opt:hover{border-color:#f3ead9;background:rgba(243,234,217,.08)}
+  .diag-opt[aria-checked="true"]{background:#9b1b30;border-color:#9b1b30;color:#fff8ec}
+  .diag-nav{display:flex;justify-content:space-between;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .diag-back{
+    background:transparent;border:0;color:#b3a184;font-size:13.5px;letter-spacing:.08em;
+    min-height:44px;padding:0 6px;font-weight:500;
+  }
+  .diag-back:hover{color:#f3ead9}
+  .diag-back[disabled]{opacity:.35;cursor:default}
+  .diag-result{display:none}
+  .diag-result.show{display:block}
+  .diag-score-row{display:flex;gap:clamp(24px,5vw,64px);align-items:flex-end;flex-wrap:wrap}
+  .diag-score{
+    font-family:var(--serif);font-size:clamp(76px,13vw,132px);line-height:.95;font-weight:400;color:#fff8ec;
+  }
+  .diag-score small{font-size:.32em;color:#b3a184}
+  .diag-band{padding-bottom:14px;max-width:46ch}
+  .diag-band .db-label{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9cf;font-weight:700;margin:0 0 10px}
+  .diag-band .db-title{font-family:var(--serif);font-size:clamp(27px,3.6vw,38px);line-height:1.3;margin:0 0 12px;font-weight:500}
+  html[lang="ko"] .diag-band .db-title{font-family:"Noto Serif KR",serif}
+  .diag-band p{margin:0;color:#d8cbb2;font-size:15.5px}
+  .diag-meter{height:8px;background:rgba(243,234,217,.18);margin:38px 0 10px;position:relative}
+  .diag-meter-fill{height:100%;background:#e0526e;transition:width .6s ease}
+  .diag-meter-labels{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:#b3a184;text-transform:uppercase}
+  .diag-cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:48px}
+  @media (max-width:760px){.diag-cols{grid-template-columns:1fr;gap:34px}}
+  .diag-cols h3{
+    font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9cf;
+    margin:0 0 18px;font-weight:700;
+  }
+  .diag-list{list-style:none;margin:0;padding:0}
+  .diag-list li{padding:16px 0;border-top:1px solid rgba(243,234,217,.22);color:#d8cbb2;font-size:15.5px}
+  .diag-list li strong{display:block;color:#f3ead9;font-weight:700;margin-bottom:4px}
+  .diag-next{margin-top:48px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px}
+  .diag-next h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 16px}
+  html[lang="ko"] .diag-next h3{font-family:"Noto Serif KR",serif}
+  .diag-next p{color:#d8cbb2;margin:0;max-width:68ch;font-size:15.5px}
+  .diag-fine{margin:34px 0 0;font-size:13px;line-height:1.8;color:#b3a184;max-width:76ch}
+
+  .diag-domain-label{
+    display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:#f0c9cf;font-weight:700;border:1px solid rgba(224,82,110,.55);
+    padding:7px 12px;margin:0 0 22px;
+  }
+  .diag-options{grid-template-columns:repeat(5,1fr)}
+  @media (max-width:760px){
+    .diag-options{grid-template-columns:repeat(2,1fr)}
+    .diag-options .diag-opt:last-child{grid-column:span 2}
+    .diag-options.role-options .diag-opt:last-child{grid-column:span 2}
+  }
+  .diag-type{
+    margin-top:44px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px;
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;
+  }
+  @media (max-width:760px){.diag-type{grid-template-columns:1fr;gap:18px}}
+  .diag-type .dt-label{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9cf;font-weight:700;margin:0 0 12px}
+  .diag-type .dt-title{font-family:var(--serif);font-size:clamp(27px,3.6vw,38px);line-height:1.3;margin:0;font-weight:500}
+  html[lang="ko"] .diag-type .dt-title{font-family:"Noto Serif KR",serif}
+  .diag-type .dt-text{margin:0;color:#d8cbb2;font-size:15.5px;line-height:1.85}
+  .diag-profile{margin-top:48px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px}
+  .diag-profile h3,.diag-plan-wrap h3,.diag-meaning h3{
+    font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9cf;
+    margin:0 0 24px;font-weight:700;
+  }
+  .diag-domain-row{display:grid;grid-template-columns:210px 1fr 64px;gap:20px;align-items:center;padding:18px 0;border-top:1px solid rgba(243,234,217,.16)}
+  .diag-domain-row:first-of-type{border-top:0}
+  @media (max-width:640px){.diag-domain-row{grid-template-columns:1fr 56px}.diag-domain-bar{grid-column:1/-1;order:3}}
+  .diag-domain-name{font-weight:700;color:#f3ead9;font-size:15.5px}
+  .diag-domain-name small{display:block;font-weight:400;color:#b3a184;font-size:13px;margin-top:3px;line-height:1.55}
+  .diag-domain-bar{height:10px;background:rgba(243,234,217,.16);position:relative}
+  .diag-domain-fill{height:100%;transition:width .6s ease}
+  .diag-domain-fill.fill-e{background:#e0526e}
+  .diag-domain-fill.fill-m{background:#c9a45c}
+  .diag-domain-fill.fill-r{background:#8fae94}
+  .diag-domain-score{font-family:var(--serif);font-size:30px;color:#fff8ec;text-align:right;line-height:1}
+  .diag-domain-score small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b3a184;margin-top:5px}
+  .diag-meaning{margin-top:48px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px}
+  .diag-meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  @media (max-width:760px){.diag-meaning-grid{grid-template-columns:1fr;gap:26px}}
+  .diag-meaning h4{margin:0 0 12px;font-size:15.5px;color:#f3ead9}
+  .diag-meaning p{margin:0;color:#d8cbb2;font-size:15.5px;line-height:1.85}
+  .diag-answer-tag{
+    display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#f0c9cf;border:1px solid rgba(224,82,110,.5);padding:3px 8px;margin-left:10px;vertical-align:2px;
+  }
+  .diag-plan-wrap{margin-top:48px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px}
+  .diag-plan{list-style:none;margin:0;padding:0}
+  .diag-plan li{display:grid;grid-template-columns:118px 1fr;gap:24px;padding:20px 0;border-top:1px solid rgba(243,234,217,.16);color:#d8cbb2;font-size:15.5px;line-height:1.8}
+  @media (max-width:640px){.diag-plan li{grid-template-columns:1fr;gap:6px}}
+  .diag-plan .dp-when{font-family:var(--serif);font-style:italic;color:#f0c9cf;font-size:18px}
+  .diag-plan strong{display:block;color:#f3ead9;margin-bottom:4px}
+  .diag-module-map{margin-top:26px;color:#d8cbb2;font-size:15.5px;line-height:1.85;max-width:72ch}
+  .diag-module-map strong{color:#f3ead9}
+  .diag-caution{
+    display:none;margin-top:34px;border:1px solid rgba(224,82,110,.55);
+    padding:18px 20px;color:#f3ead9;font-size:15px;line-height:1.8;background:rgba(155,27,48,.16);
+  }
+  .diag-caution.show{display:block}
+  .diag-report-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .diag-method{margin-top:44px;border-top:1px solid rgba(243,234,217,.22);padding-top:28px}
+  .diag-method summary{
+    cursor:pointer;min-height:44px;display:flex;align-items:center;
+    font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9cf;font-weight:700;
+  }
+  .diag-method-body{color:#d8cbb2;font-size:14.5px;line-height:1.9;max-width:78ch;padding-top:10px}
+  .diag-method-body p{margin:0 0 16px}
+  .diag-method-body strong{color:#f3ead9}
+  .diag-refs{margin:0;padding-left:20px}
+  .diag-refs li{margin-bottom:10px}
+  .diag-refs a{color:#f0c9cf;text-underline-offset:3px}
+
+  /* ---------- application ---------- */
+  .apply{background:var(--surface);border-top:1px solid var(--hairline)}
+  .apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start;margin-top:8px}
+  @media (max-width:900px){.apply-grid{grid-template-columns:1fr;gap:44px}}
+  .apply-steps{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--hairline)}
+  .apply-steps li{display:flex;gap:18px;padding:20px 2px;border-bottom:1px solid var(--hairline);color:var(--ink-soft);font-size:15.5px;align-items:baseline}
+  .apply-steps li b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--crimson);flex:none}
+  .apply-steps li strong{color:var(--ink);font-weight:700}
+  .apply-form{border:1px solid var(--hairline);background:var(--ivory);padding:clamp(24px,4vw,42px)}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:10px}
+  .field input,.field select,.field textarea{
+    width:100%;min-height:52px;padding:13px 15px;border:1px solid var(--hairline);
+    background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:300;
+    border-radius:0;appearance:none;-webkit-appearance:none;
+  }
+  .field textarea{min-height:118px;resize:vertical;line-height:1.7}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--crimson);outline-offset:1px;border-color:var(--crimson)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:600px){.field-row{grid-template-columns:1fr}}
+  .diag-attached{
+    display:none;border:1px solid var(--hairline);border-left:3px solid var(--crimson);
+    padding:16px 18px;margin-bottom:22px;background:var(--surface);font-size:14.5px;color:var(--ink-soft);
+  }
+  .diag-attached.show{display:block}
+  .diag-attached strong{color:var(--ink)}
+  .apply-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .apply-actions .btn{flex:1 1 190px}
+  .apply-status{margin:18px 0 0;font-size:14.5px;color:var(--crimson);min-height:1.6em}
+  .apply-status.ok{color:var(--ink-soft)}
+  .apply-fine{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
   footer{
     background:var(--hero-ink);color:#b3a184;
     border-top:1px solid color-mix(in srgb,var(--gold) 34%,transparent);
@@ -480,6 +723,7 @@
       <a href="#book"><span class="en">Textbook</span><span class="ko">교재</span></a>
       <a href="#founder"><span class="en">Founder</span><span class="ko">설립자</span></a>
     </nav>
+    <a class="topbar-apply" href="#apply"><span class="en">Apply</span><span class="ko">지원하기</span></a>
     <div class="langtoggle" role="group" aria-label="Language">
       <button type="button" id="btn-en" aria-pressed="true">EN</button>
       <button type="button" id="btn-ko" aria-pressed="false">KO</button>
@@ -520,12 +764,88 @@
           <span class="ko">누가복음 12:49 (개역개정)</span>
         </cite>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#survival"><span class="en">How survival is built</span><span class="ko">생존을 세우는 법</span></a>
-          <a class="btn" href="#conviction"><span class="en">Why we exist</span><span class="ko">설립 이유</span></a>
+          <a class="btn btn-solid" href="#apply"><span class="en">Apply now</span><span class="ko">지원하기</span></a>
+          <a class="btn" href="#diagnostic"><span class="en">Free AI diagnostic</span><span class="ko">무료 AI 진단</span></a>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- ADMISSIONS FACTS -->
+  <section class="facts" id="facts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label"><span class="en">Admissions at a glance</span><span class="ko">지원 안내 한눈에</span></span>
+      </div>
+      <h2 class="reveal">
+        <span class="en">Before you apply, <em>the basics</em>.</span>
+        <span class="ko">지원하시기 전에, <em>기본 정보</em>부터.</span>
+      </h2>
+      <p class="lede reveal">
+        <span class="en">The six questions every applicant asks first, answered in one place. Where a founding-cohort decision is not yet final, we say so plainly rather than invent a number.</span>
+        <span class="ko">지원하려는 분이 가장 먼저 묻는 여섯 가지에 한곳에서 답합니다. 첫 코호트에 대해 아직 확정되지 않은 결정은 숫자를 지어내지 않고 분명히 말씀드립니다.</span>
+      </p>
+      <div class="fact-grid">
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Tuition</span><span class="ko">얼마입니까</span></p>
+          <p class="f-a"><span class="en">No payment to apply</span><span class="ko">지원 시 결제 없음</span></p>
+          <p class="f-d">
+            <span class="en">Founding-cohort tuition is not yet final. It will be announced before enrolment opens, and nothing is charged to prepare or send an application. Flagship, module-by-module, and scholarship-review routes are planned.</span>
+            <span class="ko">첫 코호트 등록금은 아직 확정 전입니다. 확정되는 즉시 등록이 열리기 전에 공개하며, 지원서를 준비하거나 보내는 데 어떤 결제도 받지 않습니다. 플래그십, 모듈별 수강, 장학 심사 경로를 준비하고 있습니다.</span>
+          </p>
+        </article>
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Start</span><span class="ko">언제 시작합니까</span></p>
+          <p class="f-a"><span class="en">Founding cohort forming</span><span class="ko">첫 코호트 모집 중</span></p>
+          <p class="f-d">
+            <span class="en">The flagship runs for one year across four semesters. The founding cohort is forming now; its start date will be announced before enrolment opens. Prepare your application below so you are ready the day it does.</span>
+            <span class="ko">플래그십 과정은 네 학기로 이루어진 1년 과정입니다. 지금 첫 코호트를 꾸리고 있으며, 개강일은 등록이 열리기 전에 확정해 안내합니다. 아래에서 지원서를 준비해 두시면 그날 바로 보내실 수 있습니다.</span>
+          </p>
+        </article>
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Weekly time</span><span class="ko">일주일에 몇 시간입니까</span></p>
+          <p class="f-a"><span class="en">About 3 hours a week</span><span class="ko">주 약 3시간</span></p>
+          <p class="f-d">
+            <span class="en">Five minutes Monday to Friday, one chapter and workbook each week, and a 60-minute live cohort session. Real-world gate weeks ask for more, because proof takes longer than reading.</span>
+            <span class="ko">월요일부터 금요일까지 매일 5분, 매주 한 장의 교재와 워크북, 그리고 60분 실시간 코호트 세션입니다. 실전 게이트 주간에는 증거를 만드는 데 시간이 더 필요하므로 조금 더 요구합니다.</span>
+          </p>
+        </article>
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Live or recorded</span><span class="ko">실시간입니까, 녹화입니까</span></p>
+          <p class="f-a"><span class="en">Online, both</span><span class="ko">온라인, 둘 다입니다</span></p>
+          <p class="f-d">
+            <span class="en">Chapters, films, and workbooks are studied online on your own schedule. Once a week the cohort meets live online for 60 minutes; the session time is confirmed for each cohort.</span>
+            <span class="ko">교재와 필름과 워크북은 본인 일정에 맞춰 온라인으로 공부합니다. 일주일에 한 번 코호트가 온라인으로 60분 실시간으로 만나며, 세션 시간은 코호트별로 확정해 안내합니다.</span>
+          </p>
+        </article>
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Cohort size</span><span class="ko">몇 명이 함께 합니까</span></p>
+          <p class="f-a"><span class="en">24 people</span><span class="ko">24명</span></p>
+          <p class="f-d">
+            <span class="en">One cohort of 24 walks the same road together, with small-group sharing and an accountability partner. Small enough to be known, large enough to be tested.</span>
+            <span class="ko">24명의 코호트 하나가 같은 길을 함께 걷습니다. 소그룹 나눔과 책임 짝이 있습니다. 서로를 알 만큼 작고, 검증받을 만큼 큽니다.</span>
+          </p>
+        </article>
+        <article class="fact reveal">
+          <p class="f-q"><span class="en">Language</span><span class="ko">한국어입니까, 영어입니까</span></p>
+          <p class="f-a"><span class="en">English &amp; Korean</span><span class="ko">영어와 한국어</span></p>
+          <p class="f-d">
+            <span class="en">Study in either language. Lessons, workbooks, and the school itself run in English and Korean, so you can learn in the language you think in.</span>
+            <span class="ko">두 언어 중 편하신 언어로 공부하실 수 있습니다. 수업과 워크북과 학교 전체가 영어와 한국어로 운영되므로, 생각하시는 언어로 배우실 수 있습니다.</span>
+          </p>
+        </article>
+      </div>
+      <p class="facts-who reveal">
+        <strong><span class="en">Who this is for.</span><span class="ko">누구를 위한 학교입니까.</span></strong>
+        <span class="en"> Students, working professionals, executives, and the self-employed, and online learners anywhere in the world. You do not need a title to belong here; you need a life and a livelihood you are ready to have verified.</span>
+        <span class="ko"> 학생과 평범한 직장인, 임원과 자영업자, 그리고 세계 어디에 계신 온라인 학습자입니다. 이곳에 속하기 위해 직함은 필요 없습니다. 검증받을 준비가 된 삶과 생계가 필요합니다.</span>
+      </p>
+      <div class="cta-row reveal">
+        <a class="btn btn-crimson" href="#apply"><span class="en">Start your application</span><span class="ko">지원 시작하기</span></a>
+        <a class="btn btn-ink" href="#diagnostic"><span class="en">Take the free diagnostic first</span><span class="ko">무료 진단부터 해 보기</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- CONVICTION -->
   <section id="conviction">
@@ -606,6 +926,144 @@
         <span class="en"> No school can truthfully guarantee any person&rsquo;s income, and we will not pretend otherwise. What we build and verify is capacity: judgment, character, market-tested work, financial resilience, and command of AI. Outcome records begin with our first cohorts and will be reported only as they are verified, never invented in advance.</span>
         <span class="ko"> 어떤 학교도 어떤 사람의 수입을 진실하게 보장할 수는 없으며, 저희는 그렇지 않은 척하지 않겠습니다. 저희가 세우고 검증하는 것은 역량입니다. 판단력과 인격, 시장에서 검증된 일, 재정적 회복력, 그리고 AI를 지휘하는 힘입니다. 성과 기록은 첫 코호트부터 시작되며, 검증된 만큼만 보고하고 미리 지어내지 않습니다.</span>
       </p>
+    </div>
+  </section>
+
+  <!-- FREE DIAGNOSTIC -->
+  <section class="diagnostic" id="diagnostic">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label"><span class="en">Gate 1, free to try</span><span class="ko">첫 번째 게이트, 무료 체험</span></span>
+      </div>
+      <h2 class="reveal">
+        <span class="en">How replaceable is your work? <em>Find out free.</em></span>
+        <span class="ko">내 일이 AI에 얼마나 대체될지, <em>무료로 진단받으십시오.</em></span>
+      </h2>
+      <p class="lede reveal">
+        <span class="en">Eighteen questions, about four minutes, designed by an AI psychometrician and grounded in the task-based research on AI and work. You will receive a three-domain profile (Task Exposure, Human Moat, Adaptive Readiness), a profile type, your strongest drivers and thinnest shield, a 30 · 60 · 90-day response plan, and a full analysis report you can download. No sign-up, and nothing you answer is stored on this page.</span>
+        <span class="ko">열여덟 가지 질문, 약 4분, AI 심리측정 전문가가 AI와 일에 관한 과제 기반 연구에 근거해 설계했습니다. 과제 노출도와 인간적 방패와 적응 준비도의 세 영역 프로필과 프로필 유형, 가장 강한 노출 요인과 가장 얇은 방패, 30일·60일·90일 대응 계획, 그리고 내려받으실 수 있는 전체 분석 보고서를 받으십니다. 가입은 필요 없고, 답하신 내용은 이 페이지에 저장되지 않습니다.</span>
+      </p>
+
+      <div class="diag-shell reveal">
+        <div id="diag-quiz">
+          <div class="diag-meta">
+            <span id="diag-step-label">Before we begin</span>
+            <span><span class="en">AI Survival Diagnostic · Screening Form A</span><span class="ko">AI 생존 진단 · 선별형 A</span></span>
+          </div>
+          <div class="diag-progress" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="diag-progressbar">
+            <div class="diag-progress-fill" id="diag-progress-fill"></div>
+          </div>
+          <p class="diag-domain-label" id="diag-domain-label"></p>
+          <p class="diag-q" id="diag-question"></p>
+          <div class="diag-options" id="diag-options" role="radiogroup" aria-label="Answer"></div>
+          <div class="diag-nav">
+            <button type="button" class="diag-back" id="diag-back" disabled>
+              <span class="en">&larr; Back</span><span class="ko">&larr; 이전</span>
+            </button>
+            <span class="diag-meta" id="diag-hint"></span>
+          </div>
+        </div>
+
+        <div class="diag-result" id="diag-result" aria-live="polite">
+          <div class="diag-score-row">
+            <div class="diag-score"><span id="diag-score-num">0</span><small> / 100</small></div>
+            <div class="diag-band">
+              <p class="db-label"><span class="en">Survival pressure index</span><span class="ko">생존 압력 지수</span></p>
+              <p class="db-title" id="diag-band-title"></p>
+              <p id="diag-band-text"></p>
+            </div>
+          </div>
+          <div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" id="diag-meter-fill"></div></div>
+          <div class="diag-meter-labels">
+            <span><span class="en">Lower pressure</span><span class="ko">압력 낮음</span></span>
+            <span><span class="en">Higher pressure</span><span class="ko">압력 높음</span></span>
+          </div>
+
+          <div class="diag-type">
+            <div>
+              <p class="dt-label"><span class="en">Your profile type</span><span class="ko">프로필 유형</span></p>
+              <p class="dt-title" id="diag-type-title"></p>
+            </div>
+            <p class="dt-text" id="diag-type-text"></p>
+          </div>
+
+          <div class="diag-profile">
+            <h3><span class="en">Three-domain profile</span><span class="ko">세 영역 프로필</span></h3>
+            <div id="diag-domains"></div>
+          </div>
+
+          <div class="diag-meaning">
+            <h3><span class="en">How to read this result</span><span class="ko">이 결과를 읽는 법</span></h3>
+            <div class="diag-meaning-grid">
+              <div>
+                <h4><span class="en">What this means</span><span class="ko">이것이 뜻하는 것</span></h4>
+                <p id="diag-means"></p>
+              </div>
+              <div>
+                <h4><span class="en">What this does not mean</span><span class="ko">이것이 뜻하지 않는 것</span></h4>
+                <p>
+                  <span class="en">It is not a probability that you will lose your job, not a percentile against other people, and not a judgment of your worth. Exposure describes tasks, and exposed tasks can be augmented as well as displaced. The IMF estimates almost 40% of global employment is exposed to AI, rising to about 60% in advanced economies, with roughly half of exposed work potentially complemented rather than replaced. Which half you land in is partly a matter of design, and design can be learned.</span>
+                  <span class="ko">일자리를 잃을 확률이 아니고, 다른 사람들과 비교한 백분위도 아니며, 그분의 가치에 대한 판단도 아닙니다. 노출도는 일의 구성을 설명하며, 노출된 일은 대체될 수도 있지만 증강될 수도 있습니다. IMF는 전 세계 고용의 약 40%가 AI에 노출되어 있고 선진국에서는 약 60%에 이르며, 노출된 일의 대략 절반은 대체가 아니라 보완될 가능성이 있다고 추정합니다. 어느 쪽에 서게 되는지는 부분적으로 설계의 문제이며, 설계는 배울 수 있습니다.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="diag-cols">
+            <div>
+              <h3><span class="en">Your strongest exposure drivers</span><span class="ko">가장 강한 노출 요인</span></h3>
+              <ul class="diag-list" id="diag-drivers"></ul>
+            </div>
+            <div>
+              <h3><span class="en">Your shields, and the thinnest one</span><span class="ko">방패와 가장 얇은 방패</span></h3>
+              <ul class="diag-list" id="diag-strengths"></ul>
+            </div>
+          </div>
+
+          <div class="diag-plan-wrap">
+            <h3><span class="en">Your 30 · 60 · 90-day response plan</span><span class="ko">30일 · 60일 · 90일 대응 계획</span></h3>
+            <ol class="diag-plan" id="diag-plan"></ol>
+            <p class="diag-module-map" id="diag-module-map"></p>
+            <div class="diag-caution" id="diag-caution"></div>
+            <div class="diag-report-actions">
+              <button type="button" class="btn btn-crimson" id="diag-download"><span class="en">Download full analysis report</span><span class="ko">전체 분석 보고서 내려받기</span></button>
+              <button type="button" class="btn" id="diag-copy"><span class="en">Copy report</span><span class="ko">보고서 복사하기</span></button>
+              <a class="btn" href="#apply" id="diag-apply-cta"><span class="en">Apply with this result</span><span class="ko">이 결과로 지원하기</span></a>
+              <button type="button" class="btn" id="diag-retake"><span class="en">Retake</span><span class="ko">다시 진단하기</span></button>
+            </div>
+            <p class="diag-fine" id="diag-report-status" aria-live="polite"></p>
+          </div>
+
+          <details class="diag-method">
+            <summary><span class="en">Methodology, scoring, and limits</span><span class="ko">측정 방법과 채점, 그리고 한계</span></summary>
+            <div class="diag-method-body">
+              <p>
+                <span class="en"><strong>What is measured.</strong> Eighteen statements in three domains of six: Task Exposure (how far your current task mix overlaps with what AI systems already do well), Human Moat (accountability, trust, context, presence, ambiguity, and tacit depth that shield work from substitution), and Adaptive Readiness (AI command, verification, learning velocity, financial buffer, market optionality, and accountable community). The design follows the task-based literature: computers substitute for rule-based routine tasks and complement nonroutine problem-solving and complex communication (Autor, Levy &amp; Murnane, 2003); occupational exposure measures overlap between AI capabilities and required abilities without presuming displacement (Felten, Raj &amp; Seamans, 2021); LLM exposure is estimated task by task (Eloundou et al., 2024); and exposure must be read together with complementarity (Cazzaniga et al., IMF, 2024).</span>
+                <span class="ko"><strong>무엇을 측정합니까.</strong> 여섯 문항씩 세 영역, 총 열여덟 문항입니다. 과제 노출도는 지금 하시는 일의 구성이 AI가 이미 잘하는 일과 얼마나 겹치는지를, 인간적 방패는 책임과 신뢰와 맥락과 현존과 모호함 속 판단과 암묵적 깊이가 일을 대체로부터 얼마나 지키는지를, 적응 준비도는 AI 지휘와 검증과 학습 속도와 재정 완충과 시장 선택지와 책임 있는 공동체를 측정합니다. 설계는 과제 기반 연구를 따릅니다. 컴퓨터는 규칙 기반의 반복 과제를 대체하고 비반복적 문제 해결과 복잡한 의사소통을 보완하며(Autor, Levy &amp; Murnane, 2003), 직업 노출도는 대체를 전제하지 않고 AI 역량과 요구 능력의 겹침을 측정하고(Felten, Raj &amp; Seamans, 2021), 대규모 언어모델 노출도는 과제 단위로 추정되며(Eloundou 외, 2024), 노출도는 보완 가능성과 함께 읽어야 합니다(Cazzaniga 외, IMF, 2024).</span>
+              </p>
+              <p>
+                <span class="en"><strong>Scoring, in the open.</strong> Each domain is the mean of its six answers, rescaled to 0–100. The Survival Pressure Index is a transparent policy composite, not a hidden formula: 45% Task Exposure + 30% (100 − Human Moat) + 25% (100 − Adaptive Readiness). Bands are provisional screening bands set by content judgment (under 35 lower, 35–54 moderate, 55–74 high, 75 and above severe). They are not norms: no percentile is claimed, because no norming sample exists yet, and inventing one would be exactly the kind of false precision this Institute exists to refuse.</span>
+                <span class="ko"><strong>채점은 공개되어 있습니다.</strong> 각 영역은 여섯 응답의 평균을 0에서 100으로 환산한 값입니다. 생존 압력 지수는 숨은 공식이 아니라 투명한 정책 가중 합성 점수입니다. 과제 노출도 45% 더하기 인간적 방패의 부족분 30% 더하기 적응 준비도의 부족분 25%입니다. 구간은 내용 판단으로 정한 잠정적 선별 구간입니다(35 미만 낮음, 35–54 보통, 55–74 높음, 75 이상 심각). 이것은 규준이 아닙니다. 규준 표본이 아직 없으므로 백분위를 주장하지 않으며, 없는 규준을 지어내는 것은 이 학교가 거부하기 위해 존재하는 바로 그 거짓 정밀함입니다.</span>
+              </p>
+              <p>
+                <span class="en"><strong>Limits, stated plainly.</strong> This is a self-report screening of your current task mix over roughly the last three months. Self-report can flatter or frighten; a calendar audit and income records, which Gate 1 inside the school requires, correct it. One score cannot see your employer&rsquo;s finances, your industry&rsquo;s adoption speed, regulation, or your calling. Following the Standards for Educational and Psychological Testing (AERA, APA &amp; NCME, 2014), this screening is offered for one use only: deciding what to redesign first and whether to seek formation. It must not be used to hire, fire, admit, or rank people.</span>
+                <span class="ko"><strong>한계를 분명히 말씀드립니다.</strong> 이것은 최근 약 3개월 동안의 일 구성에 대한 자가 보고 선별 진단입니다. 자가 보고는 실제보다 좋게도, 두렵게도 보일 수 있으며, 학교 안 첫 번째 게이트에서 요구하는 일정 감사와 수입 기록이 이를 바로잡습니다. 하나의 점수는 고용주의 재무 상태나 산업의 도입 속도, 규제, 그리고 소명을 볼 수 없습니다. 교육·심리 검사 표준(AERA, APA &amp; NCME, 2014)에 따라 이 선별 진단은 하나의 용도로만 제공됩니다. 무엇을 먼저 다시 설계할지와 형성을 구할지를 결정하는 것입니다. 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다.</span>
+              </p>
+              <p>
+                <span class="en"><strong>Validation roadmap.</strong> Before any stronger claim is made, the Institute will run cognitive interviews in English and Korean, pilot the items, report internal-consistency reliability and the three-domain factor structure, test measurement invariance and differential item functioning across language, role, age, and gender, estimate test–retest stability, and check scores against real 90-, 180-, and 365-day outcomes. Until that evidence exists, treat this as a well-built screening instrument, not a finished test. Retake it after 90 days of deliberate redesign; the distance travelled is the point.</span>
+                <span class="ko"><strong>타당화 계획입니다.</strong> 더 강한 주장을 하기 전에, Institute는 영어와 한국어로 인지 인터뷰를 실시하고 문항을 시범 적용하며, 내적 일관성 신뢰도와 세 영역 요인 구조를 보고하고, 언어와 역할과 연령과 성별에 걸친 측정 동일성과 차별 문항 기능을 검정하며, 검사-재검사 안정성을 추정하고, 점수를 실제 90일과 180일과 365일 성과와 대조하겠습니다. 그 증거가 생기기 전까지 이것은 완성된 검사가 아니라 잘 지어진 선별 도구로 보아 주십시오. 의도적인 재설계 90일 뒤에 다시 진단하십시오. 이동한 거리가 핵심입니다.</span>
+              </p>
+              <ul class="diag-refs">
+                <li>Autor, D. H., Levy, F., &amp; Murnane, R. J. (2003). The skill content of recent technological change. <em>Quarterly Journal of Economics, 118</em>(4), 1279–1333. <a href="https://EconPapers.repec.org/RePEc:nbr:nberwo:8337" target="_blank" rel="noopener">NBER Working Paper 8337</a></li>
+                <li>Felten, E., Raj, M., &amp; Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence. <em>Strategic Management Journal, 42</em>(12), 2195–2217. <a href="https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3286" target="_blank" rel="noopener">doi.org/10.1002/smj.3286</a></li>
+                <li>Eloundou, T., Manning, S., Mishkin, P., &amp; Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. <em>Science, 384</em>(6702), 1306–1308. <a href="https://ar5iv.labs.arxiv.org/html/2303.10130" target="_blank" rel="noopener">arXiv:2303.10130</a></li>
+                <li>Cazzaniga, M., et al. (2024). Gen-AI: Artificial intelligence and the future of work. IMF Staff Discussion Note SDN/2024/001. <a href="https://www.imf.org/-/media/files/news/seminars/2024/12th-statistical-forum/p2sessioniinov20marina-tavaresgenaiartificial-intelligence-and-the-future-of-work.pdf" target="_blank" rel="noopener">IMF presentation of the study</a></li>
+                <li>American Educational Research Association, American Psychological Association, &amp; National Council on Measurement in Education. (2014). <em>Standards for Educational and Psychological Testing.</em></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -944,8 +1402,8 @@
         <span class="ko">같은 불입니다. 삶마다 다른 <em>전선</em>입니다.</span>
       </h2>
       <p class="lede reveal">
-        <span class="en">A seventeen-year-old, an executive, and a global online learner do not face the same threat, so they are not given the same survival path. The pillars and modules are shared; the diagnosis, the gates, and the proof are fitted to the life.</span>
-        <span class="ko">열일곱 살 학생과 임원과 전 세계 온라인 학습자는 같은 위협을 마주하지 않으므로, 같은 생존 경로를 받지 않습니다. 기둥과 모듈은 함께 나누되, 진단과 게이트와 증거는 각 삶에 맞게 조정됩니다.</span>
+        <span class="en">A student, a working professional or business owner, and a global online learner do not face the same threat, so they are not given the same survival path. The pillars and modules are shared; the diagnosis, the gates, and the proof are fitted to the life.</span>
+        <span class="ko">학생과 직장인·자영업자, 그리고 전 세계 온라인 학습자는 같은 위협을 마주하지 않으므로, 같은 생존 경로를 받지 않습니다. 기둥과 모듈은 함께 나누되, 진단과 게이트와 증거는 각 삶에 맞게 조정됩니다.</span>
       </p>
       <div class="track-grid">
         <article class="track reveal">
@@ -954,9 +1412,9 @@
           <p><span class="en">Identity before performance, first real work and first earned income, a portfolio instead of only grades, and AI used as a tutor and tool rather than a substitute for thinking.</span><span class="ko">성과보다 먼저 정체성을 세우고, 첫 실제 일과 첫 번 수입을 경험하며, 성적만이 아닌 포트폴리오를 만들고, AI를 생각의 대체물이 아니라 교사와 도구로 사용합니다.</span></p>
         </article>
         <article class="track reveal">
-          <p class="t-for"><span class="en">Executive</span><span class="ko">임원</span></p>
+          <p class="t-for"><span class="en">Professionals, executives &amp; owners</span><span class="ko">직장인·임원·자영업자</span></p>
           <h3><span class="en">When experience is automated</span><span class="ko">경험이 자동화될 때</span></h3>
-          <p><span class="en">An honest audit of role, income concentration, and debt; work redesigned around judgment and trust; a second stream tested while the first still stands.</span><span class="ko">직무와 수입 집중도와 부채를 정직하게 감사하고, 판단력과 신뢰를 중심으로 일을 다시 설계하며, 첫 수입원이 서 있을 때 두 번째 수입원을 시험합니다.</span></p>
+          <p><span class="en">For the ordinary employee and the self-employed as much as the executive: an honest audit of your role or business, income concentration, and debt; work redesigned around judgment and trust; a second stream tested while the first still stands.</span><span class="ko">임원만이 아니라 평범한 직장인과 자영업자를 위한 길입니다. 직무나 사업과 수입 집중도와 부채를 정직하게 감사하고, 판단력과 신뢰를 중심으로 일을 다시 설계하며, 첫 수입원이 서 있을 때 두 번째 수입원을 시험합니다.</span></p>
         </article>
         <article class="track reveal">
           <p class="t-for"><span class="en">Online Global</span><span class="ko">온라인 글로벌</span></p>
@@ -1026,15 +1484,96 @@
           <span class="ko">누가복음 12:49 (개역개정)</span>
         </cite>
       </p>
+      <div class="invite-cta reveal">
+        <a class="btn btn-crimson" href="#apply"><span class="en">Apply for the founding cohort</span><span class="ko">첫 코호트에 지원하기</span></a>
+        <a class="btn" href="#diagnostic"><span class="en">Free AI-exposure diagnostic</span><span class="ko">무료 AI 대체 진단받기</span></a>
+      </div>
       <p class="invite-note reveal">
         <strong><span class="en">About this page.</span><span class="ko">이 페이지에 대하여.</span></strong>
-        <span class="en"> This is the public introduction to Consuming Fire Institute, published so that anyone may read about the school and share it. Enrolment, payment, and student sign in do not take place on this page, and no learning records are kept here. Those belong to the school itself, and are opened to students through the Institute directly.</span>
-        <span class="ko"> 이 페이지는 누구나 학교를 읽고 나눌 수 있도록 공개된 Consuming Fire Institute의 소개 페이지입니다. 등록과 결제와 학생 로그인은 이 페이지에서 이루어지지 않으며, 학습 기록도 이곳에 저장되지 않습니다. 그것들은 학교 자체에 속하며, Institute를 통해 학생에게 직접 열립니다.</span>
+        <span class="en"> This is the public introduction to Consuming Fire Institute. Your application to the founding cohort begins below; payment and student sign in do not take place on this page, and no learning records are kept here. Those belong to the school itself, and are opened to students through the Institute directly.</span>
+        <span class="ko"> 이 페이지는 Consuming Fire Institute의 공개 소개 페이지입니다. 첫 코호트 지원은 아래에서 시작하시며, 결제와 학생 로그인은 이 페이지에서 이루어지지 않고 학습 기록도 이곳에 저장되지 않습니다. 그것들은 학교 자체에 속하며, Institute를 통해 학생에게 직접 열립니다.</span>
       </p>
     </div>
   </section>
 
+  <!-- APPLY -->
+  <section class="apply" id="apply">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label"><span class="en">Apply</span><span class="ko">지원하기</span></span>
+      </div>
+      <div class="apply-grid">
+        <div class="reveal">
+          <h2>
+            <span class="en">Prepare your founding-cohort <em>application</em>.</span>
+            <span class="ko">첫 코호트 <em>지원서</em>를 준비하십시오.</span>
+          </h2>
+          <p class="lede">
+            <span class="en">Twenty-four seats, one year, English or Korean, about three hours a week, online with a weekly live cohort. No payment is taken now. Online submission is not open on this page yet, so prepare your application here and keep it ready to send the moment it opens.</span>
+            <span class="ko">24자리, 1년, 영어 또는 한국어, 주 약 3시간, 온라인과 주간 실시간 코호트입니다. 지금은 어떤 결제도 받지 않습니다. 이 페이지의 온라인 접수는 아직 열리지 않았으므로, 이곳에서 지원서를 준비해 접수 시작과 함께 바로 보내실 수 있게 해 두십시오.</span>
+          </p>
+          <ul class="apply-steps">
+            <li><b>1.</b><span><strong><span class="en">Diagnose, free.</span><span class="ko">무료로 진단하십시오.</span></strong> <span class="en">Four minutes above; your profile and full report can travel with your application.</span><span class="ko">위에서 4분이면 됩니다. 프로필과 전체 보고서가 지원서와 함께 갑니다.</span></span></li>
+            <li><b>2.</b><span><strong><span class="en">Tell us who you are.</span><span class="ko">어떤 분이신지 알려 주십시오.</span></strong> <span class="en">Your track, the route you are considering, and what survival question you bring.</span><span class="ko">트랙과 고려 중이신 경로, 그리고 안고 오신 생존의 질문입니다.</span></span></li>
+            <li><b>3.</b><span><strong><span class="en">Keep it ready to send.</span><span class="ko">보내실 수 있게 준비하십시오.</span></strong> <span class="en">Copy it or download it as a file. The submission address will be announced here when enrolment opens.</span><span class="ko">복사하거나 파일로 내려받으십시오. 접수 주소는 등록이 열릴 때 이곳에 안내합니다.</span></span></li>
+          </ul>
+        </div>
+        <form class="apply-form reveal" id="apply-form" novalidate>
+          <div class="diag-attached" id="diag-attached"></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="apply-name"><span class="en">Full name</span><span class="ko">이름</span></label>
+              <input id="apply-name" name="name" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="apply-email"><span class="en">Email</span><span class="ko">이메일</span></label>
+              <input id="apply-email" name="email" type="email" autocomplete="email" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="apply-track"><span class="en">Your track</span><span class="ko">트랙</span></label>
+              <select id="apply-track" name="track">
+                <option value="youth">Youth</option>
+                <option value="professional">Professionals, executives &amp; owners</option>
+                <option value="global">Online Global</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="apply-route"><span class="en">Route you are considering</span><span class="ko">고려 중이신 경로</span></label>
+              <select id="apply-route" name="route">
+                <option value="flagship">Flagship, one year</option>
+                <option value="module">Module by module</option>
+                <option value="scholarship">Scholarship review</option>
+                <option value="undecided">Undecided</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="apply-message"><span class="en">What survival question do you bring?</span><span class="ko">안고 오신 생존의 질문은 무엇입니까</span></label>
+            <textarea id="apply-message" name="message"></textarea>
+          </div>
+          <div class="apply-actions">
+            <button type="button" class="btn btn-crimson" id="apply-copy"><span class="en">Copy my application</span><span class="ko">지원서 복사하기</span></button>
+            <button type="button" class="btn btn-ink" id="apply-download"><span class="en">Download application</span><span class="ko">지원서 내려받기</span></button>
+          </div>
+          <p class="apply-status" id="apply-status" role="status"></p>
+          <p class="apply-fine">
+            <span class="en">Nothing you type here is stored or submitted on this page yet. Copy or download your application and keep it ready; no payment is taken at this stage.</span>
+            <span class="ko">이곳에 쓰신 내용은 아직 이 페이지에 저장되거나 접수되지 않습니다. 지원서를 복사하거나 내려받아 준비해 두십시오. 이 단계에서는 어떤 결제도 받지 않습니다.</span>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<nav class="sticky-cta" id="sticky-cta" aria-label="Apply">
+  <a class="sc-apply" href="#apply"><span class="en">Apply now</span><span class="ko">지원하기</span></a>
+  <a class="sc-diag" href="#diagnostic"><span class="en">Free AI diagnostic</span><span class="ko">무료 AI 진단</span></a>
+</nav>
 
 <footer>
   <div class="wrap footer-inner">
@@ -1057,19 +1596,928 @@
     var root = document.documentElement;
     var btnEn = document.getElementById("btn-en");
     var btnKo = document.getElementById("btn-ko");
-    function setLang(lang) {
-      root.setAttribute("lang", lang);
-      btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-      btnKo.setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
-      btnEn.textContent = lang === "ko" ? "영어" : "EN";
-      btnKo.textContent = lang === "ko" ? "한국어" : "KO";
-      document.querySelector(".nav").setAttribute("aria-label", lang === "ko" ? "섹션" : "Sections");
-      document.querySelector(".langtoggle").setAttribute("aria-label", lang === "ko" ? "언어" : "Language");
+    function lang() { return root.getAttribute("lang") === "ko" ? "ko" : "en"; }
+
+    /* ---------------- diagnostic: CFI AI Survival Diagnostic, Screening Form A v2.0 ----------------
+       18 scored items, three domains of six (Task Exposure, Human Moat, Adaptive Readiness),
+       one unscored role item and one unscored confidence item. Scoring is published on the page. */
+    var SCALE = {
+      en: ["Not at all true", "Slightly true", "Somewhat true", "Mostly true", "Completely true"],
+      ko: ["전혀 그렇지 않습니다", "조금 그렇습니다", "어느 정도 그렇습니다", "대체로 그렇습니다", "완전히 그렇습니다"]
+    };
+    var DOMAINS = {
+      E: { nameEn: "Task Exposure", nameKo: "과제 노출도",
+           subEn: "Higher means more of your task mix overlaps with what AI already does well.",
+           subKo: "높을수록 일의 구성이 AI가 이미 잘하는 일과 더 많이 겹칩니다.",
+           moduleEn: "the Job module's AI-exposure audit and role redesign, with AI Competency woven through every week",
+           moduleKo: "일(Job) 모듈의 AI 노출 감사와 직무 재설계, 그리고 매주 관통하는 AI역량" },
+      M: { nameEn: "Human Moat", nameKo: "인간적 방패",
+           subEn: "Higher means accountability, trust, context, and presence shield your work.",
+           subKo: "높을수록 책임과 신뢰와 맥락과 현존이 일을 지킵니다.",
+           moduleEn: "Identity and Self-Denial, where discernment, character, and service are formed and verified under pressure",
+           moduleKo: "분별력과 인격과 섬김이 압박 속에서 형성되고 검증되는 정체성(Identity)과 자기부인(Self-Denial) 모듈" },
+      R: { nameEn: "Adaptive Readiness", nameKo: "적응 준비도",
+           subEn: "Higher means you can command AI, learn fast, and withstand a shock.",
+           subKo: "높을수록 AI를 지휘하고 빠르게 배우며 충격을 견딜 수 있습니다.",
+           moduleEn: "Money and AI Competency, where reserves, a second income stream, and daily AI command are built with evidence gates",
+           moduleKo: "비상자금과 두 번째 수입원과 매일의 AI 지휘를 증거 게이트와 함께 세우는 돈(Money)과 AI역량 모듈" }
+    };
+    var QUESTIONS = [
+      /* ---- E: Task Exposure ---- */
+      { d: "E",
+        en: "Most of my tasks follow steps I could write down in advance, in much the same order each time.",
+        ko: "제 일의 대부분은 미리 적어 둘 수 있는 단계를 매번 거의 같은 순서로 따릅니다.",
+        fEn: "Repeatable procedure", fKo: "반복 가능한 절차",
+        whyEn: "Work that can be written as a procedure can be taught to a machine. Routine tasks are the first thing computer capital substitutes for.",
+        whyKo: "절차로 적을 수 있는 일은 기계에게 가르칠 수 있습니다. 반복 과제는 컴퓨터 자본이 가장 먼저 대체하는 것입니다.",
+        actEn: "List every recurring task for one week. Mark the three most procedural, and claim the exceptions, the judgment calls, and the people those procedures serve.",
+        actKo: "한 주 동안 반복되는 일을 모두 적으십시오. 가장 절차적인 세 가지를 표시하고, 예외 상황과 판단이 필요한 지점과 그 절차가 섬기는 사람을 맡으십시오." },
+      { d: "E",
+        en: "My main output is text, numbers, code, images, or other files that can be sent without me being there.",
+        ko: "제 일의 주요 결과물은 글과 숫자와 코드와 이미지처럼 제가 없어도 보낼 수 있는 파일입니다.",
+        fEn: "Digital-only output", fKo: "디지털뿐인 결과물",
+        whyEn: "Anything that lives entirely on a screen can be imitated at near-zero cost. Language and code work carries the highest measured exposure to large language models.",
+        whyKo: "화면 안에만 사는 것은 거의 공짜로 흉내 낼 수 있습니다. 언어와 코드 작업은 대규모 언어모델에 대한 노출도가 가장 높게 측정됩니다.",
+        actEn: "Attach your name to verification, not production: become the person who checks, signs, and answers for the output, in the room where it is used.",
+        actKo: "생산이 아니라 검증에 이름을 거십시오. 결과물이 쓰이는 자리에서 확인하고 서명하고 책임지는 사람이 되십시오." },
+      { d: "E",
+        en: "Whether my work is correct can usually be checked against fixed rules, templates, or criteria.",
+        ko: "제 일이 맞는지 틀린지는 대개 고정된 규칙이나 양식이나 기준으로 확인할 수 있습니다.",
+        fEn: "Rule-checkable correctness", fKo: "규칙으로 확인 가능한 정확성",
+        whyEn: "If a rulebook can judge it, a model can learn the rulebook. Cheap verification is what makes automation safe for an employer to adopt.",
+        whyKo: "규칙집으로 판단할 수 있다면 모델이 그 규칙집을 배울 수 있습니다. 값싼 검증이 고용주가 자동화를 안심하고 도입하게 만듭니다.",
+        actEn: "Move one step upstream: help set the criteria, handle the cases the criteria cannot settle, and document the reasoning only you can give.",
+        actKo: "한 단계 위로 이동하십시오. 기준을 정하는 일에 참여하고, 기준이 해결하지 못하는 사례를 맡고, 그분만이 줄 수 있는 근거를 기록하십시오." },
+      { d: "E",
+        en: "Another competent person, given my files and instructions, could produce work of similar quality within a few weeks.",
+        ko: "유능한 다른 사람이 제 파일과 지침을 받으면 몇 주 안에 비슷한 품질의 일을 만들 수 있습니다.",
+        fEn: "Easy substitutability", fKo: "쉬운 대체 가능성",
+        whyEn: "When quality does not depend on who does the work, the work competes on price, and the machine is cheaper than any person.",
+        whyKo: "품질이 누가 하느냐에 달려 있지 않으면 일은 가격으로 경쟁하게 되고, 기계는 어떤 사람보다 쌉니다.",
+        actEn: "Build one asset a substitute cannot download: a named relationship, a body of verified results, or judgment in a niche you know deeply.",
+        actKo: "대체자가 내려받을 수 없는 자산 하나를 세우십시오. 이름 있는 관계, 검증된 결과의 기록, 또는 깊이 아는 좁은 분야에서의 판단력입니다." },
+      { d: "E",
+        en: "My work draws mainly on information that is already recorded digitally and follows patterns from past cases.",
+        ko: "제 일은 주로 이미 디지털로 기록된 정보에 기대며, 과거 사례의 패턴을 따릅니다.",
+        fEn: "Pattern-based information work", fKo: "패턴 기반 정보 작업",
+        whyEn: "Recorded data plus recurring patterns is exactly the diet models are trained on. The past, in digital form, is the machine's home ground.",
+        whyKo: "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거는 기계의 홈그라운드입니다.",
+        actEn: "Go where the data is not: first-hand observation, unrecorded context, and new situations with no precedent in the archive.",
+        actKo: "데이터가 없는 곳으로 가십시오. 직접 관찰과 기록되지 않은 맥락과, 보관소에 전례가 없는 새로운 상황입니다." },
+      { d: "E",
+        en: "Errors in my output are easy for someone else, or a system, to detect quickly.",
+        ko: "제 결과물의 오류는 다른 사람이나 시스템이 빠르게 발견하기 쉽습니다.",
+        fEn: "Cheap error detection", fKo: "값싼 오류 탐지",
+        whyEn: "Where mistakes are cheap to catch, employers can let machines draft and humans merely check, then need fewer humans. Where mistakes are costly and hard to see, human judgment stays priced in.",
+        whyKo: "실수를 잡는 비용이 싸면 고용주는 기계가 초안을 쓰고 사람은 확인만 하게 할 수 있고, 그러면 필요한 사람은 줄어듭니다. 실수가 비싸고 보기 어려울 때 인간의 판단력은 가격 안에 남습니다.",
+        actEn: "Take responsibility for the errors that are expensive and hard to detect. That responsibility is a moat; routine checking is not.",
+        actKo: "비싸고 발견하기 어려운 오류에 대한 책임을 맡으십시오. 그 책임이 방패이며, 일상적인 확인은 방패가 아닙니다." },
+      /* ---- M: Human Moat ---- */
+      { d: "M",
+        en: "I personally answer for decisions whose consequences cannot be undone by editing a file.",
+        ko: "파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
+        fEn: "Irreversible accountability", fKo: "되돌릴 수 없는 책임",
+        whyEn: "Where someone else carries the consequences, your role is easier to automate away. Accountability is a signature no model can sign.",
+        whyKo: "다른 누군가가 결과를 짊어지는 자리에서는 그분의 역할이 자동화로 사라지기 쉽습니다. 책임은 어떤 모델도 서명할 수 없는 서명입니다.",
+        sEn: "You carry consequences that cannot be edited away. That accountability is priced into your work in a way output alone never is.",
+        sKo: "고쳐서 지울 수 없는 결과를 짊어지십니다. 그 책임은 결과물만으로는 결코 얻을 수 없는 방식으로 일의 가격 안에 들어갑니다.",
+        actEn: "Volunteer for one decision with real consequences each month, and keep a written record of your reasoning and its fruit.",
+        actKo: "매달 실제 결과가 따르는 결정 하나를 자원해서 맡고, 근거와 열매를 기록으로 남기십시오." },
+      { d: "M",
+        en: "Named people come to me, rather than to whoever is available, because of a relationship built over time.",
+        ko: "이름 있는 사람들이 아무나 가능한 사람이 아니라, 오랜 시간 쌓인 관계 때문에 저를 찾습니다.",
+        fEn: "Named trust", fKo: "이름 있는 신뢰",
+        whyEn: "Anonymous, interchangeable work is bought by price. Work sought by name is bought by trust, and trust cannot be generated on demand.",
+        whyKo: "익명의 교체 가능한 일은 가격으로 삽니다. 이름으로 찾는 일은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+        sEn: "People seek you by name. That trust compounds when it is verified over time and under pressure.",
+        sKo: "사람들이 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다.",
+        actEn: "Serve five named people so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
+        actKo: "이번 분기에 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오." },
+      { d: "M",
+        en: "Good work in my role requires reading unspoken context: history, politics, emotion, or timing.",
+        ko: "제 역할에서 좋은 일을 하려면 역사와 정치와 감정과 타이밍 같은 말해지지 않은 맥락을 읽어야 합니다.",
+        fEn: "Reading unspoken context", fKo: "말해지지 않은 맥락 읽기",
+        whyEn: "Work needing little context moves to a machine easily. Context is where imitation fails and presence begins.",
+        whyKo: "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 맥락은 흉내가 실패하고 현존이 시작되는 자리입니다.",
+        sEn: "You read situations and people, not only data. Machines summarise what was said; you hear what was meant.",
+        sKo: "데이터만이 아니라 상황과 사람을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다.",
+        actEn: "Before your next three important meetings, write down the unspoken history and stakes. Afterwards, check what you read correctly.",
+        actKo: "다음 중요한 회의 세 번 전에, 말해지지 않은 역사와 이해관계를 적으십시오. 회의 뒤에는 무엇을 정확히 읽었는지 확인하십시오." },
+      { d: "M",
+        en: "Being physically present, with my hands, eyes, or voice in the room, changes the quality of the result.",
+        ko: "손과 눈과 목소리로 직접 그 자리에 있는 것이 결과의 품질을 바꿉니다.",
+        fEn: "Embodied presence", fKo: "몸으로 하는 현존",
+        whyEn: "Little of your value currently requires your presence. Embodied service to named people builds a livelihood machines cannot enter.",
+        whyKo: "지금은 그분의 현존이 필요한 가치가 적습니다. 이름 있는 사람을 몸으로 섬기는 일은 기계가 들어올 수 없는 생계를 세웁니다.",
+        sEn: "Your presence itself carries value. Embodied work is among the last things automation can reach.",
+        sKo: "현존 자체가 가치를 지니십니다. 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다.",
+        actEn: "Add one in-person act of service to your week, for a named person, that no file could replace.",
+        actKo: "파일이 대신할 수 없는, 이름 있는 사람을 위한 대면 섬김 하나를 한 주에 더하십시오." },
+      { d: "M",
+        en: "I regularly decide between defensible options where evidence is incomplete and values conflict.",
+        ko: "증거가 불완전하고 가치가 충돌하는 상황에서, 각각 옹호 가능한 선택지 사이에서 정기적으로 결정합니다.",
+        fEn: "Judgment under ambiguity", fKo: "모호함 속 판단",
+        whyEn: "Where every answer is already defensible by rule, a model suffices. Discernment is needed precisely where rules run out.",
+        whyKo: "모든 답이 이미 규칙으로 옹호 가능한 곳에서는 모델로 충분합니다. 분별력은 정확히 규칙이 다하는 곳에서 필요합니다.",
+        sEn: "You decide where evidence runs out and values conflict. That discernment, tested by Word, prayer, community, and fruit, is the school's first pillar.",
+        sKo: "증거가 다하고 가치가 충돌하는 곳에서 결정하십니다. 말씀과 기도와 공동체와 열매로 검증되는 그 분별력이 이 학교의 첫 번째 기둥입니다.",
+        actEn: "Keep a decision journal: the options, the values in conflict, what you chose, and what happened. Review it monthly with someone who will challenge you.",
+        actKo: "결정 일지를 쓰십시오. 선택지와 충돌하는 가치와 고른 것과 일어난 일을 적고, 도전해 줄 사람과 매달 검토하십시오." },
+      { d: "M",
+        en: "My effectiveness depends on hard-won knowledge of a specific field, place, or community that outsiders rarely have.",
+        ko: "제 효과성은 외부인이 드물게 가진, 특정 분야나 장소나 공동체에 대한 어렵게 얻은 지식에 달려 있습니다.",
+        fEn: "Tacit domain depth", fKo: "암묵적 분야 깊이",
+        whyEn: "General skill competes with everyone, including models trained on everyone. Depth in one field, place, or community is scarce by definition.",
+        whyKo: "일반적인 기술은 모두를 상대로, 모두에게 훈련된 모델까지 상대로 경쟁합니다. 한 분야와 장소와 공동체에서의 깊이는 정의상 희소합니다.",
+        sEn: "Your depth in a specific field, place, or community is scarce. Scarcity that serves real people is durable value.",
+        sKo: "특정 분야와 장소와 공동체에서의 깊이는 희소합니다. 실제 사람을 섬기는 희소함은 오래가는 가치입니다.",
+        actEn: "Name the one field, place, or community where you will be deep rather than broad, and spend two hours a week inside it, with its people.",
+        actKo: "넓기보다 깊어질 분야나 장소나 공동체 하나를 이름 붙이고, 매주 두 시간을 그 사람들 안에서 보내십시오." },
+      /* ---- R: Adaptive Readiness ---- */
+      { d: "R",
+        en: "I use AI tools every week to produce work I actually use, not only to experiment.",
+        ko: "실험만이 아니라 실제로 쓰는 일을 만들기 위해 매주 AI 도구를 사용합니다.",
+        fEn: "Weekly AI command", fKo: "매주의 AI 지휘",
+        whyEn: "Exposure becomes displacement mainly for those who compete with the machine. Those who command it weekly turn the same exposure into leverage.",
+        whyKo: "노출은 주로 기계와 경쟁하는 사람에게 대체가 됩니다. 매주 기계를 지휘하는 사람은 같은 노출을 지렛대로 바꿉니다.",
+        sEn: "You already command AI in real work. That turns exposure from a threat into leverage.",
+        sKo: "이미 실제 일에서 AI를 지휘하십니다. 그것은 노출을 위협에서 지렛대로 바꿉니다.",
+        actEn: "Put AI to work on your most procedural task this week, under your verification, and measure the hours it returns to you.",
+        actKo: "이번 주에 가장 절차적인 일에, 그분의 검증 아래 AI를 일하게 하고, 돌려받는 시간을 측정하십시오." },
+      { d: "R",
+        en: "When AI gives me an answer, I have a reliable way to test whether it is wrong.",
+        ko: "AI가 답을 줄 때, 그 답이 틀렸는지 시험할 믿을 만한 방법이 있습니다.",
+        fEn: "Verification discipline", fKo: "검증의 훈련",
+        whyEn: "Unverified AI output is a liability dressed as speed. The person who can test the machine's answer is the person the machine cannot replace.",
+        whyKo: "검증되지 않은 AI 결과물은 속도로 위장한 부채입니다. 기계의 답을 시험할 수 있는 사람이 기계가 대체할 수 없는 사람입니다.",
+        sEn: "You can test the machine's answer. Verification is the psychometric heart of this school: verifying what AI can't fake.",
+        sKo: "기계의 답을 시험하실 수 있습니다. 검증은 이 학교의 심리측정적 심장입니다. AI가 위조할 수 없는 것을 검증하는 일입니다.",
+        actEn: "Build a personal test set: ten questions in your field whose answers you know cold. Run every new tool against it before trusting it.",
+        actKo: "개인 시험 세트를 만드십시오. 답을 확실히 아는 자기 분야의 질문 열 개입니다. 새 도구를 신뢰하기 전에 그 세트로 시험하십시오." },
+      { d: "R",
+        en: "In the last twelve months, I learned a new tool or skill and used it in real work.",
+        ko: "지난 12개월 안에 새로운 도구나 기술을 배워 실제 일에 사용했습니다.",
+        fEn: "Learning velocity", fKo: "학습 속도",
+        whyEn: "The half-life of a fixed skill set is shrinking. A demonstrated learning cycle in the last year is evidence you can run the next one.",
+        whyKo: "고정된 기술 묶음의 반감기는 짧아지고 있습니다. 지난 1년의 학습 사이클은 다음 사이클도 돌릴 수 있다는 증거입니다.",
+        sEn: "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt again.",
+        sKo: "최근에 완성한 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다.",
+        actEn: "Choose one skill adjacent to your exposed tasks, learn it in public over four weeks, and ship something real with it.",
+        actKo: "노출된 일과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 실제 결과물을 내십시오." },
+      { d: "R",
+        en: "I could cover my essential costs for at least three months without my main income.",
+        ko: "주 수입이 없어도 최소 3개월 동안 필수 비용을 감당할 수 있습니다.",
+        fEn: "Financial buffer", fKo: "재정 완충",
+        whyEn: "Exposure is survivable with a buffer and dangerous without one. Reserves buy the time that redesign requires.",
+        whyKo: "노출은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 비상자금은 재설계에 필요한 시간을 삽니다.",
+        sEn: "You have a buffer. It buys you the one thing transition requires: time to redesign without panic.",
+        sKo: "완충이 있습니다. 그것은 전환에 필요한 단 하나, 공포 없이 재설계할 시간을 삽니다.",
+        actEn: "Open a separate reserve account this week and automate a first transfer, however small. Then map essential costs honestly.",
+        actKo: "이번 주에 별도의 비상자금 계좌를 열고, 아무리 작아도 첫 자동 이체를 설정하십시오. 그다음 필수 비용을 정직하게 지도 그리십시오." },
+      { d: "R",
+        en: "People outside my current employer or main client would pay for something I can do.",
+        ko: "현재 고용주나 주요 고객 밖의 사람들이 제가 할 수 있는 일에 돈을 낼 것입니다.",
+        fEn: "Market optionality", fKo: "시장 선택지",
+        whyEn: "A single buyer for your work is a single point of failure. A second market, even a small one, changes every negotiation and every shock.",
+        whyKo: "일의 구매자가 하나뿐이면 실패 지점도 하나입니다. 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
+        sEn: "A market beyond your main buyer exists. Optionality is quiet power in an exposed economy.",
+        sKo: "주 구매자 너머의 시장이 있습니다. 선택지는 노출된 경제에서 조용한 힘입니다.",
+        actEn: "Interview five potential buyers outside your current income source. Ask what problem they would pay to have solved this quarter.",
+        actKo: "현재 수입원 밖의 잠재 구매자 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오." },
+      { d: "R",
+        en: "People who know my work challenge me honestly and hold me to commitments I make.",
+        ko: "제 일을 아는 사람들이 정직하게 도전하고, 제가 한 약속을 지키도록 붙듭니다.",
+        fEn: "Accountable community", fKo: "책임 있는 공동체",
+        whyEn: "Private resolve decays; witnessed commitment holds. Formation, like verification, needs other eyes.",
+        whyKo: "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 형성은 검증처럼 다른 눈이 필요합니다.",
+        sEn: "You are known and challenged by people who watch your work. That community is a survival asset, not a luxury.",
+        sKo: "일을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다.",
+        actEn: "Ask one person who knows your work to review your 30-day plan and check your fruit at the end of the month.",
+        actKo: "일을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 열매를 확인해 달라고 부탁하십시오." }
+    ];
+    var ROLES = [
+      { id: "student", en: "Student", ko: "학생",
+        plan90En: "Prove direction before graduation: one portfolio artefact, judged by someone outside your school, that shows work AI cannot fake.",
+        plan90Ko: "졸업 전에 방향을 증명하십시오. 학교 밖 사람이 판단하는, AI가 위조할 수 없는 일을 보여 주는 포트폴리오 결과물 하나입니다." },
+      { id: "professional", en: "Working professional", ko: "직장인",
+        plan90En: "Bring your employer a redesigned role: the exposed tasks you have handed to AI under your verification, and the judgment work you now own.",
+        plan90Ko: "고용주에게 재설계된 직무를 가져가십시오. 검증 아래 AI에 넘긴 노출 과제와, 이제 그분이 소유한 판단의 일입니다." },
+      { id: "executive", en: "Executive or manager", ko: "임원·관리자",
+        plan90En: "Redesign one team's workflow around human judgment, and report the result, in hours and quality, to whoever signs your budget.",
+        plan90Ko: "한 팀의 업무 흐름을 인간의 판단을 중심으로 재설계하고, 시간과 품질로 결과를 예산 결재자에게 보고하십시오." },
+      { id: "owner", en: "Business owner or self-employed", ko: "자영업자·사업자",
+        plan90En: "Win one paying customer for the redesigned offer, at a price that does not compete with a machine.",
+        plan90Ko: "재설계된 제안으로, 기계와 가격 경쟁하지 않는 가격에, 돈 내는 고객 한 명을 얻으십시오." },
+      { id: "transition", en: "Between roles, or unsure", ko: "전환기이거나 아직 모르겠습니다",
+        plan90En: "Complete ten honest interviews and one small paid pilot, however modest, so the next direction rests on evidence, not anxiety.",
+        plan90Ko: "정직한 인터뷰 열 건과, 아무리 작아도 유료 파일럿 하나를 완성하십시오. 다음 방향이 불안이 아니라 증거 위에 서도록 말입니다." }
+    ];
+    var CONFIDENCE = {
+      en: ["Rough guess", "Partly accurate", "Mostly accurate", "Very accurate"],
+      ko: ["대략적인 추측입니다", "부분적으로 정확합니다", "대체로 정확합니다", "매우 정확합니다"]
+    };
+    var BANDS = [
+      { max: 34, titleEn: "Lower survival pressure", titleKo: "생존 압력이 낮습니다",
+        textEn: "Your task mix, shields, and readiness currently hold together. Protection is not permanent; it must be deepened and verified before the market tests it.",
+        textKo: "일의 구성과 방패와 준비도가 지금은 함께 서 있습니다. 보호는 영원하지 않습니다. 시장이 시험하기 전에 깊어지고 검증되어야 합니다." },
+      { max: 54, titleEn: "Moderate survival pressure", titleKo: "생존 압력이 보통입니다",
+        textEn: "A real share of your work is exposed, and your shields or readiness are only partly built. The next few years decide which side grows.",
+        textKo: "일의 실제 상당 부분이 노출되어 있고, 방패나 준비도는 부분적으로만 세워져 있습니다. 앞으로 몇 년이 어느 쪽이 커질지를 결정합니다." },
+      { max: 74, titleEn: "High survival pressure", titleKo: "생존 압력이 높습니다",
+        textEn: "Exposure is high, or shields and readiness are thin, or both. This describes tasks and buffers, not a person. Tasks can be redesigned, and a person can be formed for different work.",
+        textKo: "노출도가 높거나, 방패와 준비도가 얇거나, 둘 다입니다. 이것은 사람이 아니라 일과 완충을 설명합니다. 일은 재설계할 수 있고, 사람은 다른 일을 위해 형성될 수 있습니다." },
+      { max: 100, titleEn: "Severe survival pressure", titleKo: "생존 압력이 심각합니다",
+        textEn: "Most of your task mix sits where machines are strongest, with thin shields and little buffer. Waiting is the riskiest option. Treat this as a summons, not a sentence.",
+        textKo: "일의 구성 대부분이 기계가 가장 강한 자리에 있고, 방패는 얇고 완충은 적습니다. 기다리는 것이 가장 위험한 선택입니다. 이것을 판결이 아니라 부르심으로 받으십시오." }
+    ];
+    var TYPES = [
+      { titleEn: "Exposed and under-shielded", titleKo: "노출되고 방패가 부족합니다",
+        textEn: "Your tasks overlap heavily with what AI does well, while accountability, trust, presence, readiness, or buffer are still thin. This is the profile the IMF would call high exposure with low complementarity, where displacement risk is real. It is also the profile with the most to gain from deliberate redesign, because every shield built moves you into a different category.",
+        textKo: "일의 구성이 AI가 잘하는 일과 크게 겹치는 반면, 책임과 신뢰와 현존과 준비도와 완충은 아직 얇습니다. IMF의 언어로 말하면 노출도는 높고 보완 가능성은 낮아 대체 위험이 실제인 프로필입니다. 동시에 의도적인 재설계로 얻을 것이 가장 많은 프로필이기도 합니다. 세우는 방패마다 다른 범주로 이동하기 때문입니다." },
+      { titleEn: "Exposed but complemented", titleKo: "노출되었으나 보완되고 있습니다",
+        textEn: "Your tasks are exposed, but your moat and readiness are strong enough that AI is more likely to augment you than replace you. This is the high-exposure, high-complementarity profile. The work now is to deepen verification, keep learning faster than the tools change, and convert leverage into reserves and optionality.",
+        textKo: "일은 노출되어 있으나 방패와 준비도가 충분히 강해, AI가 대체하기보다 증강할 가능성이 더 큽니다. 노출도는 높고 보완 가능성도 높은 프로필입니다. 이제 할 일은 검증을 깊게 하고, 도구가 바뀌는 속도보다 빠르게 배우며, 지렛대를 비상자금과 선택지로 바꾸는 것입니다." },
+      { titleEn: "Sheltered but fragile", titleKo: "가려져 있으나 연약합니다",
+        textEn: "Your current tasks are not where machines are strongest, yet your shields, readiness, or buffer are thin. The danger here is complacency: shelter can erode quietly, and a shock, whether technological, economic, or personal, would find little reserve. Build from shelter, before you need to build from emergency.",
+        textKo: "지금의 일은 기계가 가장 강한 자리에 있지 않으나, 방패와 준비도와 완충이 얇습니다. 이곳의 위험은 안주입니다. 가림막은 조용히 닳을 수 있고, 기술적이든 경제적이든 개인적이든 충격이 오면 비상자금이 거의 없음을 발견하게 됩니다. 비상 상황에서 세워야 하기 전에, 가려진 자리에서 세우십시오." },
+      { titleEn: "Protected and adaptive", titleKo: "보호되고 적응하고 있습니다",
+        textEn: "Your task mix leans on trust, context, presence, and judgment, and you command AI rather than compete with it. This is a strong position. The calling now is stewardship: verify your strength under pressure, build a second stream from strength, and help others redesign before their exposure becomes an emergency.",
+        textKo: "일의 구성이 신뢰와 맥락과 현존과 판단력에 기대고 있으며, AI와 경쟁하지 않고 지휘하십니다. 강한 위치입니다. 이제의 부르심은 청지기직입니다. 압박 속에서 강점을 검증하고, 강점에서 두 번째 수입원을 세우며, 다른 사람들이 노출이 비상 상황이 되기 전에 재설계하도록 도우십시오." }
+    ];
+    var DIAG_UI = {
+      en: { step: function (i, n) { return "Question " + i + " of " + n; },
+            roleStep: "Before we begin", roleQ: "Which best describes your situation today?",
+            roleHint: "This does not change your score. It shapes your plan.",
+            confStep: "Last check", confQ: "How accurately do your answers describe your typical week over the last three months?",
+            confHint: "Honesty here protects the interpretation.",
+            hint: "Think of your typical week over the last three months.",
+            answerLabel: "Answer",
+            domainOf: function (name) { return name; },
+            yourAnswer: "You answered",
+            gapTitle: "Your thinnest shield",
+            means: function (e, m, r) {
+              return "Task Exposure " + e + ", Human Moat " + m + ", Adaptive Readiness " + r + ". Read the three together: exposure says how much of your current task mix machines can already do or draft; the moat says how far accountability, trust, context, and presence shield that work from substitution; readiness says how fast you could redesign, and how long you could withstand a shock while doing it. A single number would hide exactly the pattern you need to act on, which is why this report leads with a profile, not a verdict.";
+            },
+            planWhen: ["Days 1–30 · Redesign", "Days 31–60 · Build the shield", "Days 61–90 · Prove it in the market"],
+            planTitles: ["Start with your strongest exposure driver", "Strengthen your thinnest shield", "Produce evidence an outsider can judge"],
+            moduleMap: function (domainName, moduleText) {
+              return "<strong>Where this is trained.</strong> Your weakest domain is " + domainName + ". In the flagship year that is " + moduleText + ", inside a 24-person cohort, with gates judged on evidence: diagnosis at entry, real work in the market, and outcomes tracked at 90, 180, and 365 days after commissioning.";
+            },
+            caution: "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your calendar and your income records, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+            copied: "Your full analysis report is copied. Keep it, act on the 30-day step, and retake the diagnostic in 90 days.",
+            copyBlocked: "Copy was blocked by the browser. Please use the download instead.",
+            downloaded: "Your full analysis report has downloaded. Keep it with your application; the distance you travel from this baseline is the point.",
+            attached: function (s, b, e, m, r, t) {
+              return "<strong>Diagnostic attached.</strong> Survival pressure " + s + " / 100 (" + b + "). Task Exposure " + e + ", Human Moat " + m + ", Adaptive Readiness " + r + ". Profile: " + t + ". It will travel with your application.";
+            } },
+      ko: { step: function (i, n) { return n + "문항 중 " + i + "번"; },
+            roleStep: "시작하기 전에", roleQ: "오늘의 상황을 가장 잘 설명하는 것은 무엇입니까?",
+            roleHint: "점수는 바뀌지 않습니다. 계획을 빚는 데 쓰입니다.",
+            confStep: "마지막 확인", confQ: "답하신 내용이 지난 3개월 동안의 전형적인 한 주를 얼마나 정확히 설명합니까?",
+            confHint: "이곳에서의 정직함이 해석을 지킵니다.",
+            hint: "지난 3개월 동안의 전형적인 한 주를 떠올리십시오.",
+            answerLabel: "답변",
+            domainOf: function (name) { return name; },
+            yourAnswer: "응답",
+            gapTitle: "가장 얇은 방패",
+            means: function (e, m, r) {
+              return "과제 노출도 " + e + ", 인간적 방패 " + m + ", 적응 준비도 " + r + "입니다. 세 가지를 함께 읽으십시오. 노출도는 지금 일의 구성 중 기계가 이미 할 수 있거나 초안을 쓸 수 있는 정도를, 방패는 책임과 신뢰와 맥락과 현존이 그 일을 대체로부터 얼마나 지키는지를, 준비도는 얼마나 빨리 재설계할 수 있고 그 동안 충격을 얼마나 견딜 수 있는지를 말합니다. 하나의 숫자는 행동해야 할 바로 그 패턴을 숨기므로, 이 보고서는 판결이 아니라 프로필로 시작합니다.";
+            },
+            planWhen: ["1–30일 · 재설계", "31–60일 · 방패 세우기", "61–90일 · 시장에서 증명"],
+            planTitles: ["가장 강한 노출 요인부터 시작하십시오", "가장 얇은 방패를 강화하십시오", "외부 사람이 판단할 수 있는 증거를 만드십시오"],
+            moduleMap: function (domainName, moduleText) {
+              return "<strong>이것이 훈련되는 자리입니다.</strong> 가장 약한 영역은 " + domainName + "입니다. 플래그십 1년에서는 " + moduleText + "에서, 24명 코호트 안에서, 증거로 판단받는 게이트와 함께 훈련합니다. 입학할 때 진단하고, 시장에서 실제 일을 하며, 파송 후 90일과 180일과 365일에 성과를 추적합니다.";
+            },
+            caution: "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 일정표와 수입 기록으로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+            copied: "전체 분석 보고서가 복사되었습니다. 간직하시고, 30일 단계를 실행하시고, 90일 뒤에 다시 진단하십시오.",
+            copyBlocked: "브라우저가 복사를 막았습니다. 내려받기를 사용해 주십시오.",
+            downloaded: "전체 분석 보고서가 내려받아졌습니다. 지원서와 함께 간직하십시오. 이 기준선에서 이동한 거리가 핵심입니다.",
+            attached: function (s, b, e, m, r, t) {
+              return "<strong>진단 결과가 첨부되었습니다.</strong> 생존 압력 " + s + " / 100 (" + b + "). 과제 노출도 " + e + ", 인간적 방패 " + m + ", 적응 준비도 " + r + ". 프로필: " + t + ". 지원서와 함께 갑니다.";
+            } }
+    };
+
+    var answers = new Array(QUESTIONS.length).fill(null);
+    var phase = "role"; /* role -> items -> confidence -> done */
+    var current = 0;
+    var roleIndex = null;
+    var confidence = null;
+    var diagResult = null;
+
+    var quizEl = document.getElementById("diag-quiz");
+    var resultEl = document.getElementById("diag-result");
+    var qEl = document.getElementById("diag-question");
+    var optsEl = document.getElementById("diag-options");
+    var stepEl = document.getElementById("diag-step-label");
+    var hintEl = document.getElementById("diag-hint");
+    var backBtn = document.getElementById("diag-back");
+    var barEl = document.getElementById("diag-progressbar");
+    var fillEl = document.getElementById("diag-progress-fill");
+    var domainLabelEl = document.getElementById("diag-domain-label");
+
+    function renderOptions(labels, selected, onChoose, extraClass) {
+      optsEl.innerHTML = "";
+      optsEl.className = "diag-options" + (extraClass ? " " + extraClass : "");
+      labels.forEach(function (label, value) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "diag-opt";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", selected === value ? "true" : "false");
+        b.textContent = label;
+        b.addEventListener("click", function () { onChoose(value); });
+        optsEl.appendChild(b);
+      });
+    }
+
+    function renderQuestion() {
+      var L = lang();
+      var ui = DIAG_UI[L];
+      optsEl.setAttribute("aria-label", ui.answerLabel);
+      var done = answers.filter(function (a) { return a !== null; }).length;
+      fillEl.style.width = (done / QUESTIONS.length * 100) + "%";
+      barEl.setAttribute("aria-valuenow", String(done));
+      barEl.setAttribute("aria-valuemax", String(QUESTIONS.length));
+      if (phase === "role") {
+        stepEl.textContent = ui.roleStep;
+        domainLabelEl.textContent = L === "ko" ? "AI 생존 진단 · 선별형 A" : "AI Survival Diagnostic · Screening Form A";
+        qEl.textContent = ui.roleQ;
+        hintEl.textContent = ui.roleHint;
+        backBtn.disabled = true;
+        renderOptions(ROLES.map(function (r) { return r[L]; }), roleIndex, chooseRole, "role-options");
+      } else if (phase === "confidence") {
+        stepEl.textContent = ui.confStep;
+        domainLabelEl.textContent = L === "ko" ? "응답 정확도 확인" : "Response accuracy check";
+        qEl.textContent = ui.confQ;
+        hintEl.textContent = ui.confHint;
+        backBtn.disabled = false;
+        renderOptions(CONFIDENCE[L], confidence, chooseConfidence, "");
+      } else {
+        var q = QUESTIONS[current];
+        stepEl.textContent = ui.step(current + 1, QUESTIONS.length);
+        domainLabelEl.textContent = ui.domainOf(L === "ko" ? DOMAINS[q.d].nameKo : DOMAINS[q.d].nameEn);
+        qEl.textContent = q[L];
+        hintEl.textContent = ui.hint;
+        backBtn.disabled = false;
+        renderOptions(SCALE[L], answers[current], choose, "");
+      }
+    }
+
+    var advancing = false;
+    function advance(fn) {
+      if (advancing) { renderQuestion(); return; }
+      advancing = true;
+      renderQuestion();
+      window.setTimeout(function () { advancing = false; fn(); }, 180);
+    }
+    function chooseRole(value) {
+      roleIndex = value;
+      advance(function () { phase = "items"; current = 0; renderQuestion(); });
+    }
+    function choose(value) {
+      answers[current] = value;
+      advance(function () {
+        if (current < QUESTIONS.length - 1) { current += 1; renderQuestion(); }
+        else { phase = "confidence"; renderQuestion(); }
+      });
+    }
+    function chooseConfidence(value) {
+      confidence = value;
+      advance(showResult);
+    }
+
+    backBtn.addEventListener("click", function () {
+      if (phase === "confidence") { phase = "items"; current = QUESTIONS.length - 1; }
+      else if (phase === "items" && current > 0) { current -= 1; }
+      else if (phase === "items" && current === 0) { phase = "role"; }
+      renderQuestion();
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName || "")) { return; }
+      if (quizEl.style.display === "none") { return; }
+      var rect = quizEl.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) { return; }
+      var n = parseInt(ev.key, 10);
+      if (!n || n < 1 || n > 5) { return; }
+      var buttons = optsEl.querySelectorAll(".diag-opt");
+      if (buttons[n - 1]) { buttons[n - 1].click(); }
+    });
+
+    function domainScore(d) {
+      var items = QUESTIONS.map(function (q, i) { return { q: q, a: answers[i] }; })
+        .filter(function (x) { return x.q.d === d; });
+      var mean = items.reduce(function (s, x) { return s + x.a; }, 0) / items.length;
+      return Math.round(mean / 4 * 100);
+    }
+
+    function computeResult() {
+      var domains = { E: domainScore("E"), M: domainScore("M"), R: domainScore("R") };
+      var score = Math.round(0.45 * domains.E + 0.30 * (100 - domains.M) + 0.25 * (100 - domains.R));
+      var bandIndex = BANDS.findIndex(function (b) { return score <= b.max; });
+      var shield = (domains.M + domains.R) / 2;
+      var typeIndex = domains.E >= 55 ? (shield >= 55 ? 1 : 0) : (shield >= 55 ? 3 : 2);
+      var exposureItems = QUESTIONS.map(function (q, i) { return { i: i, a: answers[i] }; })
+        .filter(function (x) { return QUESTIONS[x.i].d === "E"; })
+        .sort(function (a, b) { return b.a - a.a; });
+      var drivers = exposureItems.filter(function (x) { return x.a >= 2; }).slice(0, 3).map(function (x) { return x.i; });
+      if (drivers.length === 0) { drivers = [exposureItems[0].i]; }
+      var shieldItems = QUESTIONS.map(function (q, i) { return { i: i, a: answers[i] }; })
+        .filter(function (x) { return QUESTIONS[x.i].d !== "E"; })
+        .sort(function (a, b) { return b.a - a.a; });
+      var strengths = shieldItems.filter(function (x) { return x.a >= 3; }).slice(0, 2).map(function (x) { return x.i; });
+      var gap = shieldItems[shieldItems.length - 1].i;
+      var weakestDomain = domains.E >= 55 && (100 - domains.E) <= Math.min(domains.M, domains.R)
+        ? "E" : (domains.M <= domains.R ? "M" : "R");
+      return { score: score, bandIndex: bandIndex, typeIndex: typeIndex, domains: domains,
+               drivers: drivers, strengths: strengths, gap: gap, weakestDomain: weakestDomain,
+               roleIndex: roleIndex, confidence: confidence };
+    }
+
+    function factorOf(i, L) { return L === "ko" ? QUESTIONS[i].fKo : QUESTIONS[i].fEn; }
+    function answerLabel(i, L) { return SCALE[L][answers[i]]; }
+
+    function listItem(i, L, bodyText, showAnswer) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = factorOf(i, L);
+      if (showAnswer) {
+        var tag = document.createElement("span");
+        tag.className = "diag-answer-tag";
+        tag.textContent = DIAG_UI[L].yourAnswer + ": " + answerLabel(i, L);
+        strong.appendChild(tag);
+      }
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(bodyText));
+      return li;
+    }
+
+    function renderResult() {
+      var L = lang();
+      var ui = DIAG_UI[L];
+      var band = BANDS[diagResult.bandIndex];
+      var type = TYPES[diagResult.typeIndex];
+      var d = diagResult.domains;
+      document.getElementById("diag-score-num").textContent = String(diagResult.score);
+      document.getElementById("diag-band-title").textContent = L === "ko" ? band.titleKo : band.titleEn;
+      document.getElementById("diag-band-text").textContent = L === "ko" ? band.textKo : band.textEn;
+      document.getElementById("diag-meter-fill").style.width = diagResult.score + "%";
+      document.getElementById("diag-type-title").textContent = L === "ko" ? type.titleKo : type.titleEn;
+      document.getElementById("diag-type-text").textContent = L === "ko" ? type.textKo : type.textEn;
+      document.getElementById("diag-means").textContent = ui.means(d.E, d.M, d.R);
+
+      var domainsEl = document.getElementById("diag-domains");
+      domainsEl.innerHTML = "";
+      ["E", "M", "R"].forEach(function (key) {
+        var row = document.createElement("div");
+        row.className = "diag-domain-row";
+        var name = document.createElement("div");
+        name.className = "diag-domain-name";
+        name.textContent = L === "ko" ? DOMAINS[key].nameKo : DOMAINS[key].nameEn;
+        var sub = document.createElement("small");
+        sub.textContent = L === "ko" ? DOMAINS[key].subKo : DOMAINS[key].subEn;
+        name.appendChild(sub);
+        var bar = document.createElement("div");
+        bar.className = "diag-domain-bar";
+        var fill = document.createElement("div");
+        fill.className = "diag-domain-fill fill-" + key.toLowerCase();
+        fill.style.width = d[key] + "%";
+        bar.appendChild(fill);
+        var scoreEl = document.createElement("div");
+        scoreEl.className = "diag-domain-score";
+        scoreEl.textContent = String(d[key]);
+        var of = document.createElement("small");
+        of.textContent = "/ 100";
+        scoreEl.appendChild(of);
+        row.appendChild(name); row.appendChild(bar); row.appendChild(scoreEl);
+        domainsEl.appendChild(row);
+      });
+
+      var driversEl = document.getElementById("diag-drivers");
+      driversEl.innerHTML = "";
+      diagResult.drivers.forEach(function (i) {
+        driversEl.appendChild(listItem(i, L, L === "ko" ? QUESTIONS[i].whyKo : QUESTIONS[i].whyEn, true));
+      });
+
+      var strengthsEl = document.getElementById("diag-strengths");
+      strengthsEl.innerHTML = "";
+      if (diagResult.strengths.length === 0) {
+        var li0 = document.createElement("li");
+        var s0 = document.createElement("strong");
+        s0.textContent = L === "ko" ? "아직 강하게 서 있는 방패가 없습니다" : "No shield is standing strongly yet";
+        li0.appendChild(s0);
+        li0.appendChild(document.createTextNode(L === "ko"
+          ? "신뢰와 맥락과 현존과 준비도 중 강하게 서 있는 것이 아직 없습니다. 바로 그것을 세우는 것이 이 학교의 형성입니다. 아래 가장 얇은 방패부터 시작하십시오."
+          : "None of trust, context, presence, or readiness is standing strongly yet. Building exactly those is the formation this school exists to give. Begin with the thinnest shield below."));
+        strengthsEl.appendChild(li0);
+      } else {
+        diagResult.strengths.forEach(function (i) {
+          strengthsEl.appendChild(listItem(i, L, L === "ko" ? QUESTIONS[i].sKo : QUESTIONS[i].sEn, true));
+        });
+      }
+      var gapItem = listItem(diagResult.gap, L,
+        (L === "ko" ? QUESTIONS[diagResult.gap].whyKo : QUESTIONS[diagResult.gap].whyEn) + " " +
+        (L === "ko" ? QUESTIONS[diagResult.gap].actKo : QUESTIONS[diagResult.gap].actEn), true);
+      gapItem.querySelector("strong").firstChild.textContent =
+        ui.gapTitle + " · " + factorOf(diagResult.gap, L);
+      strengthsEl.appendChild(gapItem);
+
+      var planEl = document.getElementById("diag-plan");
+      planEl.innerHTML = "";
+      var role = ROLES[diagResult.roleIndex === null ? 4 : diagResult.roleIndex];
+      var planBodies = [
+        L === "ko" ? QUESTIONS[diagResult.drivers[0]].actKo : QUESTIONS[diagResult.drivers[0]].actEn,
+        L === "ko" ? QUESTIONS[diagResult.gap].actKo : QUESTIONS[diagResult.gap].actEn,
+        L === "ko" ? role.plan90Ko : role.plan90En
+      ];
+      planBodies.forEach(function (body, idx) {
+        var li = document.createElement("li");
+        var when = document.createElement("span");
+        when.className = "dp-when";
+        when.textContent = ui.planWhen[idx];
+        var cell = document.createElement("div");
+        var strong = document.createElement("strong");
+        strong.textContent = ui.planTitles[idx];
+        cell.appendChild(strong);
+        cell.appendChild(document.createTextNode(body));
+        li.appendChild(when); li.appendChild(cell);
+        planEl.appendChild(li);
+      });
+
+      var wd = diagResult.weakestDomain;
+      document.getElementById("diag-module-map").innerHTML = ui.moduleMap(
+        L === "ko" ? DOMAINS[wd].nameKo : DOMAINS[wd].nameEn,
+        L === "ko" ? DOMAINS[wd].moduleKo : DOMAINS[wd].moduleEn);
+
+      var cautionEl = document.getElementById("diag-caution");
+      if (diagResult.confidence !== null && diagResult.confidence <= 1) {
+        cautionEl.textContent = ui.caution;
+        cautionEl.classList.add("show");
+      } else {
+        cautionEl.textContent = "";
+        cautionEl.classList.remove("show");
+      }
+      document.getElementById("diag-report-status").textContent = "";
+      renderAttached();
+    }
+
+    function showResult() {
+      diagResult = computeResult();
+      phase = "done";
+      quizEl.style.display = "none";
+      resultEl.classList.add("show");
+      renderResult();
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("diag-retake").addEventListener("click", function () {
+      answers = new Array(QUESTIONS.length).fill(null);
+      phase = "role";
+      current = 0;
+      roleIndex = null;
+      confidence = null;
+      diagResult = null;
+      resultEl.classList.remove("show");
+      quizEl.style.display = "";
+      renderAttached();
+      renderQuestion();
+      document.getElementById("diagnostic").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* ---- full analysis report: download and copy ---- */
+    function buildReport() {
+      var L = lang();
+      var ui = DIAG_UI[L];
+      var band = BANDS[diagResult.bandIndex];
+      var type = TYPES[diagResult.typeIndex];
+      var d = diagResult.domains;
+      var role = ROLES[diagResult.roleIndex === null ? 4 : diagResult.roleIndex];
+      var dateStr = new Date().toISOString().slice(0, 10);
+      var lines = [];
+      function itemLine(i) {
+        return "- " + factorOf(i, L) + " (" + ui.yourAnswer + ": " + answerLabel(i, L) + "): " +
+          (L === "ko" ? QUESTIONS[i].whyKo : QUESTIONS[i].whyEn);
+      }
+      if (L === "ko") {
+        lines.push("Consuming Fire Institute — AI 생존 진단 전체 분석 보고서");
+        lines.push("선별형 A v2.0 · " + dateStr + " · 상황: " + role.ko +
+          " · 응답 정확도: " + CONFIDENCE.ko[diagResult.confidence === null ? 2 : diagResult.confidence]);
+        lines.push("");
+        lines.push("생존 압력 지수: " + diagResult.score + " / 100 (" + band.titleKo + ")");
+        lines.push(band.textKo);
+        lines.push("");
+        lines.push("프로필 유형: " + type.titleKo);
+        lines.push(type.textKo);
+        lines.push("");
+        lines.push("세 영역 프로필");
+        lines.push("- 과제 노출도: " + d.E + " / 100. " + DOMAINS.E.subKo);
+        lines.push("- 인간적 방패: " + d.M + " / 100. " + DOMAINS.M.subKo);
+        lines.push("- 적응 준비도: " + d.R + " / 100. " + DOMAINS.R.subKo);
+        lines.push("");
+        lines.push("이 결과를 읽는 법");
+        lines.push(ui.means(d.E, d.M, d.R));
+        lines.push("이것은 일자리를 잃을 확률이 아니고, 다른 사람들과 비교한 백분위도 아니며, 그분의 가치에 대한 판단도 아닙니다. 노출도는 일의 구성을 설명하며, 노출된 일은 대체될 수도 있지만 증강될 수도 있습니다. IMF는 전 세계 고용의 약 40%가 AI에 노출되어 있고 선진국에서는 약 60%에 이르며, 노출된 일의 대략 절반은 대체가 아니라 보완될 가능성이 있다고 추정합니다.");
+        lines.push("");
+        lines.push("가장 강한 노출 요인");
+        diagResult.drivers.forEach(function (i) { lines.push(itemLine(i)); });
+        lines.push("");
+        lines.push("강한 방패");
+        if (diagResult.strengths.length === 0) { lines.push("- 아직 강하게 서 있는 방패가 없습니다."); }
+        diagResult.strengths.forEach(function (i) {
+          lines.push("- " + factorOf(i, L) + " (" + ui.yourAnswer + ": " + answerLabel(i, L) + "): " + QUESTIONS[i].sKo);
+        });
+        lines.push("");
+        lines.push("가장 얇은 방패");
+        lines.push(itemLine(diagResult.gap));
+        lines.push("  대응: " + QUESTIONS[diagResult.gap].actKo);
+        lines.push("");
+        lines.push("30일 · 60일 · 90일 대응 계획");
+        lines.push(ui.planWhen[0] + " — " + ui.planTitles[0] + ": " + QUESTIONS[diagResult.drivers[0]].actKo);
+        lines.push(ui.planWhen[1] + " — " + ui.planTitles[1] + ": " + QUESTIONS[diagResult.gap].actKo);
+        lines.push(ui.planWhen[2] + " — " + ui.planTitles[2] + ": " + role.plan90Ko);
+        lines.push("");
+        lines.push("문항별 응답 기록");
+        QUESTIONS.forEach(function (q, i) {
+          lines.push((i + 1) + ". [" + DOMAINS[q.d].nameKo + "] " + q.ko + " — " + SCALE.ko[answers[i]]);
+        });
+        lines.push("");
+        lines.push("측정 방법과 한계");
+        lines.push("열여덟 문항, 여섯 문항씩 세 영역입니다. 각 영역 점수는 여섯 응답의 평균을 0–100으로 환산한 값입니다. 생존 압력 지수 = 과제 노출도 45% + (100 − 인간적 방패) 30% + (100 − 적응 준비도) 25%의 투명한 정책 가중 합성 점수입니다. 구간(35 미만 낮음, 35–54 보통, 55–74 높음, 75 이상 심각)은 내용 판단으로 정한 잠정적 선별 구간이며 규준이 아닙니다. 규준 표본이 아직 없으므로 백분위를 주장하지 않습니다.");
+        lines.push("이것은 최근 약 3개월의 일 구성에 대한 자가 보고 선별 진단입니다. 교육·심리 검사 표준(AERA, APA & NCME, 2014)에 따라 하나의 용도, 곧 무엇을 먼저 다시 설계할지와 형성을 구할지를 결정하는 데만 사용하십시오. 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다. 타당화 계획: 영어·한국어 인지 인터뷰, 시범 적용, 내적 일관성 신뢰도와 요인 구조, 측정 동일성과 차별 문항 기능, 검사-재검사 안정성, 90·180·365일 실제 성과와의 대조. 의도적인 재설계 90일 뒤에 다시 진단하십시오.");
+        lines.push("");
+        lines.push("참고문헌");
+      } else {
+        lines.push("Consuming Fire Institute — AI Survival Diagnostic, Full Analysis Report");
+        lines.push("Screening Form A v2.0 · " + dateStr + " · Situation: " + role.en +
+          " · Response accuracy: " + CONFIDENCE.en[diagResult.confidence === null ? 2 : diagResult.confidence]);
+        lines.push("");
+        lines.push("Survival Pressure Index: " + diagResult.score + " / 100 (" + band.titleEn + ")");
+        lines.push(band.textEn);
+        lines.push("");
+        lines.push("Profile type: " + type.titleEn);
+        lines.push(type.textEn);
+        lines.push("");
+        lines.push("Three-domain profile");
+        lines.push("- Task Exposure: " + d.E + " / 100. " + DOMAINS.E.subEn);
+        lines.push("- Human Moat: " + d.M + " / 100. " + DOMAINS.M.subEn);
+        lines.push("- Adaptive Readiness: " + d.R + " / 100. " + DOMAINS.R.subEn);
+        lines.push("");
+        lines.push("How to read this result");
+        lines.push(ui.means(d.E, d.M, d.R));
+        lines.push("It is not a probability that you will lose your job, not a percentile against other people, and not a judgment of your worth. Exposure describes tasks, and exposed tasks can be augmented as well as displaced. The IMF estimates almost 40% of global employment is exposed to AI, rising to about 60% in advanced economies, with roughly half of exposed work potentially complemented rather than replaced.");
+        lines.push("");
+        lines.push("Strongest exposure drivers");
+        diagResult.drivers.forEach(function (i) { lines.push(itemLine(i)); });
+        lines.push("");
+        lines.push("Strongest shields");
+        if (diagResult.strengths.length === 0) { lines.push("- No shield is standing strongly yet."); }
+        diagResult.strengths.forEach(function (i) {
+          lines.push("- " + factorOf(i, L) + " (" + ui.yourAnswer + ": " + answerLabel(i, L) + "): " + QUESTIONS[i].sEn);
+        });
+        lines.push("");
+        lines.push("Thinnest shield");
+        lines.push(itemLine(diagResult.gap));
+        lines.push("  Response: " + QUESTIONS[diagResult.gap].actEn);
+        lines.push("");
+        lines.push("30 · 60 · 90-day response plan");
+        lines.push(ui.planWhen[0] + " — " + ui.planTitles[0] + ": " + QUESTIONS[diagResult.drivers[0]].actEn);
+        lines.push(ui.planWhen[1] + " — " + ui.planTitles[1] + ": " + QUESTIONS[diagResult.gap].actEn);
+        lines.push(ui.planWhen[2] + " — " + ui.planTitles[2] + ": " + role.plan90En);
+        lines.push("");
+        lines.push("Item-by-item response record");
+        QUESTIONS.forEach(function (q, i) {
+          lines.push((i + 1) + ". [" + DOMAINS[q.d].nameEn + "] " + q.en + " — " + SCALE.en[answers[i]]);
+        });
+        lines.push("");
+        lines.push("Methodology and limits");
+        lines.push("Eighteen items, three domains of six. Each domain score is the mean of its six answers rescaled to 0–100. Survival Pressure Index = 45% Task Exposure + 30% (100 − Human Moat) + 25% (100 − Adaptive Readiness), a transparent policy composite. Bands (under 35 lower, 35–54 moderate, 55–74 high, 75 and above severe) are provisional screening bands set by content judgment, not norms; no percentile is claimed because no norming sample exists yet.");
+        lines.push("This is a self-report screening of your task mix over roughly the last three months. Following the Standards for Educational and Psychological Testing (AERA, APA & NCME, 2014), use it for one purpose only: deciding what to redesign first and whether to seek formation. Do not use it to hire, fire, admit, or rank people. Validation roadmap: cognitive interviews in English and Korean, piloting, internal-consistency reliability and factor structure, measurement invariance and differential item functioning, test–retest stability, and checking against real 90-, 180-, and 365-day outcomes. Retake after 90 days of deliberate redesign.");
+        lines.push("");
+        lines.push("References");
+      }
+      lines.push("Autor, D. H., Levy, F., & Murnane, R. J. (2003). The skill content of recent technological change. Quarterly Journal of Economics, 118(4), 1279–1333. https://EconPapers.repec.org/RePEc:nbr:nberwo:8337");
+      lines.push("Felten, E., Raj, M., & Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence. Strategic Management Journal, 42(12), 2195–2217. https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3286");
+      lines.push("Eloundou, T., Manning, S., Mishkin, P., & Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. Science, 384(6702), 1306–1308. https://ar5iv.labs.arxiv.org/html/2303.10130");
+      lines.push("Cazzaniga, M., et al. (2024). Gen-AI: Artificial intelligence and the future of work. IMF Staff Discussion Note SDN/2024/001.");
+      lines.push("American Educational Research Association, American Psychological Association, & National Council on Measurement in Education. (2014). Standards for Educational and Psychological Testing.");
+      lines.push("");
+      lines.push(L === "ko"
+        ? "Consuming Fire Institute — Igniting Minds. Forming Lives. Serving the World."
+        : "Consuming Fire Institute — Igniting Minds. Forming Lives. Serving the World.");
+      return lines.join("\n");
+    }
+
+    document.getElementById("diag-download").addEventListener("click", function () {
+      if (!diagResult) { return; }
+      var blob = new Blob([buildReport()], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "cfi-ai-survival-diagnostic-report.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      document.getElementById("diag-report-status").textContent = DIAG_UI[lang()].downloaded;
+    });
+
+    document.getElementById("diag-copy").addEventListener("click", function () {
+      if (!diagResult) { return; }
+      var L = lang();
+      var statusEl = document.getElementById("diag-report-status");
+      function done() { statusEl.textContent = DIAG_UI[L].copied; }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = buildReport();
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) { statusEl.textContent = DIAG_UI[L].copyBlocked; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildReport()).then(done, fallback);
+      } else { fallback(); }
+    });
+
+    /* ---------------- application ---------------- */
+    var attachedEl = document.getElementById("diag-attached");
+    function bandTitle() {
+      var band = BANDS[diagResult.bandIndex];
+      return lang() === "ko" ? band.titleKo : band.titleEn;
+    }
+    function renderAttached() {
+      if (!diagResult) {
+        attachedEl.classList.remove("show");
+        attachedEl.innerHTML = "";
+        return;
+      }
+      var typeTitle = lang() === "ko" ? TYPES[diagResult.typeIndex].titleKo : TYPES[diagResult.typeIndex].titleEn;
+      attachedEl.innerHTML = DIAG_UI[lang()].attached(diagResult.score, bandTitle(),
+        diagResult.domains.E, diagResult.domains.M, diagResult.domains.R, typeTitle);
+      attachedEl.classList.add("show");
+    }
+
+    var TRACKS = {
+      en: { youth: "Youth", professional: "Professionals, executives & owners", global: "Online Global", unsure: "Not sure yet" },
+      ko: { youth: "청소년", professional: "직장인·임원·자영업자", global: "온라인 글로벌", unsure: "아직 모르겠습니다" }
+    };
+    var ROUTES = {
+      en: { flagship: "Flagship, one year", module: "Module by module", scholarship: "Scholarship review", undecided: "Undecided" },
+      ko: { flagship: "플래그십 1년 과정", module: "모듈별 수강", scholarship: "장학 심사", undecided: "아직 정하지 못했습니다" }
+    };
+    var PLACEHOLDERS = {
+      en: { name: "Your name", email: "you@example.com", message: "For example: my work is being automated and I do not know what to build next." },
+      ko: { name: "성함을 적어 주십시오", email: "you@example.com", message: "예를 들어: 제 일이 자동화되고 있는데 다음에 무엇을 세워야 할지 모르겠습니다." }
+    };
+
+    function refreshFormLanguage() {
+      var L = lang();
+      var trackSel = document.getElementById("apply-track");
+      var routeSel = document.getElementById("apply-route");
+      Array.prototype.forEach.call(trackSel.options, function (o) { o.textContent = TRACKS[L][o.value]; });
+      Array.prototype.forEach.call(routeSel.options, function (o) { o.textContent = ROUTES[L][o.value]; });
+      document.getElementById("apply-name").placeholder = PLACEHOLDERS[L].name;
+      document.getElementById("apply-email").placeholder = PLACEHOLDERS[L].email;
+      document.getElementById("apply-message").placeholder = PLACEHOLDERS[L].message;
+      document.getElementById("sticky-cta").setAttribute("aria-label", L === "ko" ? "지원하기" : "Apply");
+    }
+
+    function buildApplication() {
+      var L = lang();
+      var name = document.getElementById("apply-name").value.trim();
+      var email = document.getElementById("apply-email").value.trim();
+      var track = TRACKS[L][document.getElementById("apply-track").value];
+      var route = ROUTES[L][document.getElementById("apply-route").value];
+      var message = document.getElementById("apply-message").value.trim();
+      var lines = [];
+      if (L === "ko") {
+        lines.push("Consuming Fire Institute 첫 코호트 지원서");
+        lines.push("");
+        lines.push("이름: " + name);
+        lines.push("이메일: " + email);
+        lines.push("트랙: " + track);
+        lines.push("고려 중인 경로: " + route);
+        if (diagResult) {
+          lines.push("무료 AI 생존 진단 (선별형 A): 생존 압력 " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("세 영역: 과제 노출도 " + diagResult.domains.E + ", 인간적 방패 " + diagResult.domains.M + ", 적응 준비도 " + diagResult.domains.R);
+          lines.push("프로필 유형: " + TYPES[diagResult.typeIndex].titleKo);
+          lines.push("주요 노출 요인: " + diagResult.drivers.map(function (i) { return QUESTIONS[i].fKo; }).join(", "));
+          lines.push("가장 얇은 방패: " + QUESTIONS[diagResult.gap].fKo);
+        }
+        lines.push("");
+        lines.push("안고 온 생존의 질문:");
+        lines.push(message || "(아직 적지 않았습니다)");
+        lines.push("");
+        lines.push("등록금과 개강일이 확정되면 대기자에게 먼저 알려 주십시오. 이 단계에서는 결제가 이루어지지 않았음을 이해합니다.");
+      } else {
+        lines.push("Consuming Fire Institute founding cohort application");
+        lines.push("");
+        lines.push("Name: " + name);
+        lines.push("Email: " + email);
+        lines.push("Track: " + track);
+        lines.push("Route considered: " + route);
+        if (diagResult) {
+          lines.push("Free AI Survival Diagnostic (Screening Form A): survival pressure " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("Three domains: Task Exposure " + diagResult.domains.E + ", Human Moat " + diagResult.domains.M + ", Adaptive Readiness " + diagResult.domains.R);
+          lines.push("Profile type: " + TYPES[diagResult.typeIndex].titleEn);
+          lines.push("Main exposure factors: " + diagResult.drivers.map(function (i) { return QUESTIONS[i].fEn; }).join(", "));
+          lines.push("Thinnest shield: " + QUESTIONS[diagResult.gap].fEn);
+        }
+        lines.push("");
+        lines.push("The survival question I bring:");
+        lines.push(message || "(not written yet)");
+        lines.push("");
+        lines.push("Please notify me first when tuition and the start date are confirmed. I understand no payment is taken at this stage.");
+      }
+      return lines.join("\n");
+    }
+
+    var statusEl = document.getElementById("apply-status");
+    function setStatus(text, ok) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("ok", !!ok);
+    }
+    function validate() {
+      var L = lang();
+      var name = document.getElementById("apply-name").value.trim();
+      var email = document.getElementById("apply-email").value.trim();
+      if (!name || !email || email.indexOf("@") < 1) {
+        setStatus(L === "ko"
+          ? "이름과 올바른 이메일을 적어 주십시오. 그래야 Institute가 답할 수 있습니다."
+          : "Please add your name and a valid email, so the Institute can reply.", false);
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("apply-copy").addEventListener("click", function () {
+      if (!validate()) { return; }
+      var text = buildApplication();
+      var L = lang();
+      function done() {
+        setStatus(L === "ko"
+          ? "지원서가 복사되었습니다. 접수가 열리면 바로 보내실 수 있게 간직해 주십시오."
+          : "Your application is copied. Keep it ready to send when submission opens.", true);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) {
+          setStatus(L === "ko"
+            ? "복사가 막혔습니다. 아래 내려받기를 사용해 주십시오."
+            : "Copy was blocked. Please use the download instead.", false);
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+
+    document.getElementById("apply-download").addEventListener("click", function () {
+      if (!validate()) { return; }
+      var L = lang();
+      var blob = new Blob([buildApplication()], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "consuming-fire-institute-application.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      setStatus(L === "ko"
+        ? "지원서 파일이 내려받아졌습니다. 접수가 열리면 보내 주십시오."
+        : "Your application file has downloaded, ready to send when submission opens.", true);
+    });
+
+    /* ---------------- language ---------------- */
+    function setLang(next) {
+      root.setAttribute("lang", next);
+      btnEn.setAttribute("aria-pressed", next === "en" ? "true" : "false");
+      btnKo.setAttribute("aria-pressed", next === "ko" ? "true" : "false");
+      btnEn.textContent = next === "ko" ? "영어" : "EN";
+      btnKo.textContent = next === "ko" ? "한국어" : "KO";
+      document.querySelector(".nav").setAttribute("aria-label", next === "ko" ? "섹션" : "Sections");
+      document.querySelector(".langtoggle").setAttribute("aria-label", next === "ko" ? "언어" : "Language");
       document.title = "Consuming Fire Institute";
+      renderQuestion();
+      if (diagResult) { renderResult(); }
+      refreshFormLanguage();
+      setStatus("", true);
     }
     btnEn.addEventListener("click", function () { setLang("en"); });
     btnKo.addEventListener("click", function () { setLang("ko"); });
 
+    /* ---------------- chrome ---------------- */
     var topbar = document.getElementById("topbar");
     function onScroll() {
       if (window.scrollY > 40) { topbar.classList.add("scrolled"); }
@@ -1092,6 +2540,22 @@
     } else {
       revealEls.forEach(function (el) { el.classList.add("in"); });
     }
+
+    /* hide the mobile action bar while the visitor is already at the
+       diagnostic or the application form */
+    var sticky = document.getElementById("sticky-cta");
+    if ("IntersectionObserver" in window) {
+      var visible = {};
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
+        sticky.classList.toggle("hidden-bar", !!(visible.diagnostic || visible.apply));
+      }, { threshold: 0.18 });
+      sio.observe(document.getElementById("diagnostic"));
+      sio.observe(document.getElementById("apply"));
+    }
+
+    renderQuestion();
+    refreshFormLanguage();
   })();
 </script>
 </body>
