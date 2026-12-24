@@ -317,7 +317,7 @@
      "name": "Does the free diagnostic decide admission?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The diagnostic is a self-report screening that shows where your work is exposed and what to redesign first. It is not a percentile, not a probability of losing your job, and it must not be used to hire, fire, admit, or rank people. You may attach it to your application if you wish."
+      "text": "No. The diagnostic is a self-report screening that shows where your work is exposed and what to redesign first. It is not a percentile, not a probability of losing your job, and it must not be used to hire, fire, admit, or rank people. Twelve of its eighteen questions are fitted to your situation, so scores are not directly comparable across roles. You may attach it to your application if you wish."
      }
     },
     {
@@ -918,6 +918,11 @@
     .diag-options .diag-opt:last-child{grid-column:span 2}
     .diag-options.role-options .diag-opt:last-child{grid-column:span 2}
   }
+  .diag-options.role-options{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:760px){
+    .diag-options.role-options{grid-template-columns:repeat(2,1fr)}
+    .diag-options.role-options .diag-opt:last-child{grid-column:span 1}
+  }
   .diag-type{
     margin-top:44px;border-top:1px solid rgba(243,234,217,.22);padding-top:34px;
     display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;
@@ -1306,8 +1311,8 @@
         <span class="ko">내 일이 AI에 얼마나 대체될지, <em>무료로 진단받으십시오.</em></span>
       </h2>
       <p class="lede reveal">
-        <span class="en">Eighteen questions, about four minutes, designed by an AI psychometrician and grounded in the task-based research on AI and work. You will receive a three-domain profile (Task Exposure, Human Moat, Adaptive Readiness), a profile type, your strongest drivers and thinnest shield, a 30 · 60 · 90-day response plan, and a full analysis report you can download. No sign-up, and nothing you answer is stored on this page.</span>
-        <span class="ko">열여덟 가지 질문, 약 4분, AI 심리측정 전문가가 AI와 일에 관한 과제 기반 연구에 근거해 설계했습니다. 과제 노출도와 인간적 방패와 적응 준비도의 세 영역 프로필과 프로필 유형, 가장 강한 노출 요인과 가장 얇은 방패, 30일·60일·90일 대응 계획, 그리고 내려받으실 수 있는 전체 분석 보고서를 받으십니다. 가입은 필요 없고, 답하신 내용은 이 페이지에 저장되지 않습니다.</span>
+        <span class="en">Eighteen questions fitted to your situation — student, professional, executive, owner, online global, or in transition — about four minutes, designed by an AI psychometrician and grounded in the task-based research on AI and work. You will receive a three-domain profile (Task Exposure, Human Moat, Adaptive Readiness), a profile type, your strongest drivers and thinnest shield, a 30 · 60 · 90-day response plan, and a full analysis report you can download. No sign-up, and nothing you answer is stored on this page.</span>
+        <span class="ko">학생과 직장인과 임원과 자영업자와 온라인 글로벌과 전환기 중 그분의 상황에 맞춘 열여덟 가지 질문, 약 4분, AI 심리측정 전문가가 AI와 일에 관한 과제 기반 연구에 근거해 설계했습니다. 과제 노출도와 인간적 방패와 적응 준비도의 세 영역 프로필과 프로필 유형, 가장 강한 노출 요인과 가장 얇은 방패, 30일·60일·90일 대응 계획, 그리고 내려받으실 수 있는 전체 분석 보고서를 받으십니다. 가입은 필요 없고, 답하신 내용은 이 페이지에 저장되지 않습니다.</span>
       </p>
 
       <div class="diag-shell reveal">
@@ -1368,8 +1373,8 @@
               <div>
                 <h4><span class="en">What this does not mean</span><span class="ko">이것이 뜻하지 않는 것</span></h4>
                 <p>
-                  <span class="en">It is not a probability that you will lose your job, not a percentile against other people, and not a judgment of your worth. Exposure describes tasks, and exposed tasks can be augmented as well as displaced. The IMF estimates almost 40% of global employment is exposed to AI, rising to about 60% in advanced economies, with roughly half of exposed work potentially complemented rather than replaced. Which half you land in is partly a matter of design, and design can be learned.</span>
-                  <span class="ko">일자리를 잃을 확률이 아니고, 다른 사람들과 비교한 백분위도 아니며, 그분의 가치에 대한 판단도 아닙니다. 노출도는 일의 구성을 설명하며, 노출된 일은 대체될 수도 있지만 증강될 수도 있습니다. IMF는 전 세계 고용의 약 40%가 AI에 노출되어 있고 선진국에서는 약 60%에 이르며, 노출된 일의 대략 절반은 대체가 아니라 보완될 가능성이 있다고 추정합니다. 어느 쪽에 서게 되는지는 부분적으로 설계의 문제이며, 설계는 배울 수 있습니다.</span>
+                  <span class="en">It is not a probability that you will lose your job — or, for a student, your direction — not a percentile against other people, and not a judgment of your worth. Because twelve of the eighteen questions are fitted to your situation, scores are not directly comparable across roles. Exposure describes tasks, and exposed tasks can be augmented as well as displaced. The IMF estimates almost 40% of global employment is exposed to AI, rising to about 60% in advanced economies, with roughly half of exposed work potentially complemented rather than replaced. Which half you land in is partly a matter of design, and design can be learned.</span>
+                  <span class="ko">일자리를 잃을 확률이 아니고(학생에게는 방향을 잃을 확률도 아니며), 다른 사람들과 비교한 백분위도 아니고, 그분의 가치에 대한 판단도 아닙니다. 열여덟 문항 중 열두 문항이 상황에 맞추어져 있으므로, 점수를 직군끼리 직접 비교할 수는 없습니다. 노출도는 일의 구성을 설명하며, 노출된 일은 대체될 수도 있지만 증강될 수도 있습니다. IMF는 전 세계 고용의 약 40%가 AI에 노출되어 있고 선진국에서는 약 60%에 이르며, 노출된 일의 대략 절반은 대체가 아니라 보완될 가능성이 있다고 추정합니다. 어느 쪽에 서게 되는지는 부분적으로 설계의 문제이며, 설계는 배울 수 있습니다.</span>
                 </p>
               </div>
             </div>
@@ -1404,8 +1409,8 @@
             <summary><span class="en">Methodology, scoring, and limits</span><span class="ko">측정 방법과 채점, 그리고 한계</span></summary>
             <div class="diag-method-body">
               <p>
-                <span class="en"><strong>What is measured.</strong> Eighteen statements in three domains of six: Task Exposure (how far your current task mix overlaps with what AI systems already do well), Human Moat (accountability, trust, context, presence, ambiguity, and tacit depth that shield work from substitution), and Adaptive Readiness (AI command, verification, learning velocity, financial buffer, market optionality, and accountable community). The design follows the task-based literature: computers substitute for rule-based routine tasks and complement nonroutine problem-solving and complex communication (Autor, Levy &amp; Murnane, 2003); occupational exposure measures overlap between AI capabilities and required abilities without presuming displacement (Felten, Raj &amp; Seamans, 2021); LLM exposure is estimated task by task (Eloundou et al., 2024); and exposure must be read together with complementarity (Cazzaniga et al., IMF, 2024).</span>
-                <span class="ko"><strong>무엇을 측정합니까.</strong> 여섯 문항씩 세 영역, 총 열여덟 문항입니다. 과제 노출도는 지금 하시는 일의 구성이 AI가 이미 잘하는 일과 얼마나 겹치는지를, 인간적 방패는 책임과 신뢰와 맥락과 직접 함께 있는 존재감과 모호함 속 판단과 암묵적 깊이가 일을 대체로부터 얼마나 지키는지를, 적응 준비도는 AI 지휘와 검증과 학습 속도와 재정 완충과 시장 선택지와 책임 있는 공동체를 측정합니다. 설계는 과제 기반 연구를 따릅니다. 컴퓨터는 규칙 기반의 반복 과제를 대체하고 비반복적 문제 해결과 복잡한 의사소통을 보완하며(Autor, Levy &amp; Murnane, 2003), 직업 노출도는 대체를 전제하지 않고 AI 역량과 요구 능력의 겹침을 측정하고(Felten, Raj &amp; Seamans, 2021), 대규모 언어모델 노출도는 과제 단위로 추정되며(Eloundou 외, 2024), 노출도는 보완 가능성과 함께 읽어야 합니다(Cazzaniga 외, IMF, 2024).</span>
+                <span class="en"><strong>What is measured.</strong> Eighteen statements in three domains of six: Task Exposure (how far your current task mix overlaps with what AI systems already do well), Human Moat (accountability, trust, context, presence, ambiguity, and tacit depth that shield work from substitution), and Adaptive Readiness (AI command, verification, learning velocity, financial buffer, market optionality, and accountable community). Six items are a common core shared by every situation; twelve are written for the situation you chose, so a student is asked about coursework, a major, a portfolio, and a first income opportunity, never about an employer, a main client, a main income, or three months of essential costs. The design follows the task-based literature: computers substitute for rule-based routine tasks and complement nonroutine problem-solving and complex communication (Autor, Levy &amp; Murnane, 2003); occupational exposure measures overlap between AI capabilities and required abilities without presuming displacement (Felten, Raj &amp; Seamans, 2021); LLM exposure is estimated task by task (Eloundou et al., 2024); and exposure must be read together with complementarity (Cazzaniga et al., IMF, 2024).</span>
+                <span class="ko"><strong>무엇을 측정합니까.</strong> 여섯 문항씩 세 영역, 총 열여덟 문항입니다. 과제 노출도는 지금 하시는 일의 구성이 AI가 이미 잘하는 일과 얼마나 겹치는지를, 인간적 방패는 책임과 신뢰와 맥락과 직접 함께 있는 존재감과 모호함 속 판단과 암묵적 깊이가 일을 대체로부터 얼마나 지키는지를, 적응 준비도는 AI 지휘와 검증과 학습 속도와 재정 완충과 시장 선택지와 책임 있는 공동체를 측정합니다. 여섯 문항은 모든 상황이 공유하는 공통 핵심이고, 열두 문항은 고르신 상황을 위해 쓰였습니다. 그래서 학생에게는 고용주나 주요 고객이나 주 수입이나 3개월 필수 비용이 아니라 과제와 전공과 포트폴리오와 첫 수입의 기회를 묻습니다. 설계는 과제 기반 연구를 따릅니다. 컴퓨터는 규칙 기반의 반복 과제를 대체하고 비반복적 문제 해결과 복잡한 의사소통을 보완하며(Autor, Levy &amp; Murnane, 2003), 직업 노출도는 대체를 전제하지 않고 AI 역량과 요구 능력의 겹침을 측정하고(Felten, Raj &amp; Seamans, 2021), 대규모 언어모델 노출도는 과제 단위로 추정되며(Eloundou 외, 2024), 노출도는 보완 가능성과 함께 읽어야 합니다(Cazzaniga 외, IMF, 2024).</span>
               </p>
               <p>
                 <span class="en"><strong>Scoring, in the open.</strong> Each domain is the mean of its six answers, rescaled to 0–100. The Survival Pressure Index is a transparent policy composite, not a hidden formula: 45% Task Exposure + 30% (100 − Human Moat) + 25% (100 − Adaptive Readiness). Bands are provisional screening bands set by content judgment (under 35 lower, 35–54 moderate, 55–74 high, 75 and above severe). They are not norms: no percentile is claimed, because no norming sample exists yet, and inventing one would be exactly the kind of false precision this Institute exists to refuse.</span>
@@ -1414,6 +1419,10 @@
               <p>
                 <span class="en"><strong>Limits, stated plainly.</strong> This is a self-report screening of your current task mix over roughly the last three months. Self-report can flatter or frighten; a calendar audit and income records, which Gate 1 inside the school requires, correct it. One score cannot see your employer&rsquo;s finances, your industry&rsquo;s adoption speed, regulation, or the direction of your life. Following the Standards for Educational and Psychological Testing (AERA, APA &amp; NCME, 2014), this screening is offered for one use only: deciding what to redesign first and whether to seek formation. It must not be used to hire, fire, admit, or rank people.</span>
                 <span class="ko"><strong>한계를 분명히 말씀드립니다.</strong> 이것은 최근 약 3개월 동안의 일 구성에 대한 자가 보고 선별 진단입니다. 자가 보고는 실제보다 좋게도, 두렵게도 보일 수 있으며, 학교 안 첫 번째 게이트에서 요구하는 일정 감사와 수입 기록이 이를 바로잡습니다. 하나의 점수는 고용주의 재무 상태나 산업의 도입 속도, 규제, 그리고 삶의 방향을 볼 수 없습니다. 교육·심리 검사 표준(AERA, APA &amp; NCME, 2014)에 따라 이 선별 진단은 하나의 용도로만 제공됩니다. 무엇을 먼저 다시 설계할지와 형성을 구할지를 결정하는 것입니다. 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다.</span>
+              </p>
+              <p>
+                <span class="en"><strong>Role-fitted forms, and a limit that follows.</strong> Because twelve of the eighteen items differ by situation, a score is a reading inside your situation, not a ruler across situations: a student's 60 and an executive's 60 were earned on different questions and must not be compared directly, ranked, or averaged together. The six common-core items and the published 45/30/25 weighting keep the three domains recognisable across forms, but item difficulty across forms has not yet been calibrated or equated, and no norm or percentile is claimed for any form. Retaking the same form after 90 days is the intended comparison: your distance travelled, on the same questions.</span>
+                <span class="ko"><strong>직군 맞춤 양식과, 그에 따르는 한계입니다.</strong> 열여덟 문항 중 열두 문항이 상황마다 다르므로, 점수는 상황 안에서의 읽음이지 상황을 건너는 자가 아닙니다. 학생의 60점과 임원의 60점은 서로 다른 문항에서 얻은 것이어서 직접 비교하거나 서열을 매기거나 함께 평균 내서는 안 됩니다. 여섯 공통 핵심 문항과 공개된 45/30/25 가중치는 세 영역을 양식 사이에서 알아볼 수 있게 유지하지만, 양식 사이의 문항 난이도는 아직 보정되거나 동등화되지 않았고, 어떤 양식에 대해서도 규준이나 백분위를 주장하지 않습니다. 의도된 비교는 90일 뒤 같은 양식을 다시 푸는 것입니다. 같은 문항에서 이동한 거리입니다.</span>
               </p>
               <p>
                 <span class="en"><strong>Validation roadmap.</strong> Before any stronger claim is made, the Institute will run cognitive interviews in English and Korean, pilot the items, report internal-consistency reliability and the three-domain factor structure, test measurement invariance and differential item functioning across language, role, age, and gender, estimate test–retest stability, and check scores against real 90-, 180-, and 365-day outcomes. Until that evidence exists, treat this as a well-built screening instrument, not a finished test. Retake it after 90 days of deliberate redesign; the distance travelled is the point.</span>
@@ -1898,7 +1907,7 @@
         </details>
         <details class="faq reveal">
           <summary><span><span class="en">Does the free diagnostic decide admission?</span><span class="ko">무료 진단이 입학을 결정합니까?</span></span><span class="f-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-body"><p><span class="en">No. The diagnostic is a self-report screening that shows where your work is exposed and what to redesign first. It is not a percentile, not a probability of losing your job, and it must not be used to hire, fire, admit, or rank people. You may attach it to your application if you wish.</span><span class="ko">아닙니다. 진단은 일의 어디가 노출되어 있고 무엇을 먼저 다시 설계해야 하는지 보여 주는 자가 보고 선별 진단입니다. 백분위도, 일자리를 잃을 확률도 아니며, 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다. 원하시면 지원서에 첨부하실 수 있습니다.</span></p></div>
+          <div class="faq-body"><p><span class="en">No. The diagnostic is a self-report screening that shows where your work is exposed and what to redesign first. It is not a percentile, not a probability of losing your job, and it must not be used to hire, fire, admit, or rank people. Twelve of its eighteen questions are fitted to your situation, so scores are not directly comparable across roles. You may attach it to your application if you wish.</span><span class="ko">아닙니다. 진단은 일의 어디가 노출되어 있고 무엇을 먼저 다시 설계해야 하는지 보여 주는 자가 보고 선별 진단입니다. 백분위도, 일자리를 잃을 확률도 아니며, 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다. 열여덟 문항 중 열두 문항이 상황에 맞추어져 있으므로 점수를 직군끼리 직접 비교할 수는 없습니다. 원하시면 지원서에 첨부하실 수 있습니다.</span></p></div>
         </details>
         <details class="faq reveal">
           <summary><span><span class="en">What happens after I submit my application?</span><span class="ko">지원서를 제출하면 어떻게 됩니까?</span></span><span class="f-plus" aria-hidden="true">+</span></summary>
@@ -2109,8 +2118,9 @@
     var btnKo = document.getElementById("btn-ko");
     function lang() { return root.getAttribute("lang") === "ko" ? "ko" : "en"; }
 
-    /* ---------------- diagnostic: CFI AI Survival Diagnostic, Screening Form A v2.0 ----------------
+    /* ---------------- diagnostic: CFI AI Survival Diagnostic, Screening Form A v2.1 (role-fitted forms) ----------------
        18 scored items, three domains of six (Task Exposure, Human Moat, Adaptive Readiness),
+       six common-core items plus twelve items fitted to the chosen situation,
        one unscored role item and one unscored confidence item. Scoring is published on the page. */
     var SCALE = {
       en: ["Not at all true", "Slightly true", "Somewhat true", "Mostly true", "Completely true"],
@@ -2133,196 +2143,1310 @@
            moduleEn: "Money and AI Competency, where reserves, a second income stream, and daily AI command are built with evidence gates",
            moduleKo: "비상자금과 두 번째 수입원과 매일의 AI 지휘를 증거 게이트와 함께 세우는 돈(Money)과 AI역량 모듈" }
     };
-    var QUESTIONS = [
-      /* ---- E: Task Exposure ---- */
-      { d: "E",
-        en: "Most of my tasks follow steps I could write down in advance, in much the same order each time.",
-        ko: "제 일의 대부분은 미리 적어 둘 수 있는 단계를 매번 거의 같은 순서로 따릅니다.",
-        fEn: "Repeatable procedure", fKo: "반복 가능한 절차",
-        whyEn: "Work that can be written as a procedure can be taught to a machine. Routine tasks are the first thing computer capital substitutes for.",
-        whyKo: "절차로 적을 수 있는 일은 기계에게 가르칠 수 있습니다. 반복 과제는 컴퓨터 자본이 가장 먼저 대체하는 것입니다.",
-        actEn: "List every recurring task for one week. Mark the three most procedural, and claim the exceptions, the judgment calls, and the people those procedures serve.",
-        actKo: "한 주 동안 반복되는 일을 모두 적으십시오. 가장 절차적인 세 가지를 표시하고, 예외 상황과 판단이 필요한 지점과 그 절차가 섬기는 사람을 맡으십시오." },
-      { d: "E",
-        en: "My main output is text, numbers, code, images, or other files that can be sent without me being there.",
-        ko: "제 일의 주요 결과물은 글과 숫자와 코드와 이미지처럼 제가 없어도 보낼 수 있는 파일입니다.",
-        fEn: "Digital-only output", fKo: "디지털뿐인 결과물",
-        whyEn: "Anything that lives entirely on a screen can be imitated at near-zero cost. Language and code work carries the highest measured exposure to large language models.",
-        whyKo: "화면 안에만 사는 것은 거의 공짜로 흉내 낼 수 있습니다. 언어와 코드 작업은 대규모 언어모델에 대한 노출도가 가장 높게 측정됩니다.",
-        actEn: "Attach your name to verification, not production: become the person who checks, signs, and answers for the output, in the room where it is used.",
-        actKo: "생산이 아니라 검증에 이름을 거십시오. 결과물이 쓰이는 자리에서 확인하고 서명하고 책임지는 사람이 되십시오." },
-      { d: "E",
-        en: "Whether my work is correct can usually be checked against fixed rules, templates, or criteria.",
-        ko: "제 일이 맞는지 틀린지는 대개 고정된 규칙이나 양식이나 기준으로 확인할 수 있습니다.",
-        fEn: "Rule-checkable correctness", fKo: "규칙으로 확인 가능한 정확성",
-        whyEn: "If a rulebook can judge it, a model can learn the rulebook. Cheap verification is what makes automation safe for an employer to adopt.",
-        whyKo: "규칙집으로 판단할 수 있다면 모델이 그 규칙집을 배울 수 있습니다. 값싼 검증이 고용주가 자동화를 안심하고 도입하게 만듭니다.",
-        actEn: "Move one step upstream: help set the criteria, handle the cases the criteria cannot settle, and document the reasoning only you can give.",
-        actKo: "한 단계 위로 이동하십시오. 기준을 정하는 일에 참여하고, 기준이 해결하지 못하는 사례를 맡고, 그분만이 줄 수 있는 근거를 기록하십시오." },
-      { d: "E",
-        en: "Another competent person, given my files and instructions, could produce work of similar quality within a few weeks.",
-        ko: "유능한 다른 사람이 제 파일과 지침을 받으면 몇 주 안에 비슷한 품질의 일을 만들 수 있습니다.",
-        fEn: "Easy substitutability", fKo: "쉬운 대체 가능성",
-        whyEn: "When quality does not depend on who does the work, the work competes on price, and the machine is cheaper than any person.",
-        whyKo: "품질이 누가 하느냐에 달려 있지 않으면 일은 가격으로 경쟁하게 되고, 기계는 어떤 사람보다 쌉니다.",
-        actEn: "Build one asset a substitute cannot download: a named relationship, a body of verified results, or judgment in a niche you know deeply.",
-        actKo: "대체자가 내려받을 수 없는 자산 하나를 세우십시오. 이름 있는 관계, 검증된 결과의 기록, 또는 깊이 아는 좁은 분야에서의 판단력입니다." },
-      { d: "E",
-        en: "My work draws mainly on information that is already recorded digitally and follows patterns from past cases.",
-        ko: "제 일은 주로 이미 디지털로 기록된 정보에 기대며, 과거 사례의 패턴을 따릅니다.",
-        fEn: "Pattern-based information work", fKo: "패턴 기반 정보 작업",
-        whyEn: "Recorded data plus recurring patterns is exactly the diet models are trained on. The past, in digital form, is the machine's home ground.",
-        whyKo: "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거는 기계의 홈그라운드입니다.",
-        actEn: "Go where the data is not: first-hand observation, unrecorded context, and new situations with no precedent in the archive.",
-        actKo: "데이터가 없는 곳으로 가십시오. 직접 관찰과 기록되지 않은 맥락과, 보관소에 전례가 없는 새로운 상황입니다." },
-      { d: "E",
-        en: "Errors in my output are easy for someone else, or a system, to detect quickly.",
-        ko: "제 결과물의 오류는 다른 사람이나 시스템이 빠르게 발견하기 쉽습니다.",
-        fEn: "Cheap error detection", fKo: "값싼 오류 탐지",
-        whyEn: "Where mistakes are cheap to catch, employers can let machines draft and humans merely check, then need fewer humans. Where mistakes are costly and hard to see, human judgment stays priced in.",
-        whyKo: "실수를 잡는 비용이 싸면 고용주는 기계가 초안을 쓰고 사람은 확인만 하게 할 수 있고, 그러면 필요한 사람은 줄어듭니다. 실수가 비싸고 보기 어려울 때 인간의 판단력은 가격 안에 남습니다.",
-        actEn: "Take responsibility for the errors that are expensive and hard to detect. That responsibility is a moat; routine checking is not.",
-        actKo: "비싸고 발견하기 어려운 오류에 대한 책임을 맡으십시오. 그 책임이 방패이며, 일상적인 확인은 방패가 아닙니다." },
-      /* ---- M: Human Moat ---- */
-      { d: "M",
-        en: "I personally answer for decisions whose consequences cannot be undone by editing a file.",
-        ko: "파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
-        fEn: "Irreversible accountability", fKo: "되돌릴 수 없는 책임",
-        whyEn: "Where someone else carries the consequences, your role is easier to automate away. Accountability is a signature no model can sign.",
-        whyKo: "다른 누군가가 결과를 짊어지는 자리에서는 그분의 역할이 자동화로 사라지기 쉽습니다. 책임은 어떤 모델도 서명할 수 없는 서명입니다.",
-        sEn: "You carry consequences that cannot be edited away. That accountability is priced into your work in a way output alone never is.",
-        sKo: "고쳐서 지울 수 없는 결과를 짊어지십니다. 그 책임은 결과물만으로는 결코 얻을 수 없는 방식으로 일의 가격 안에 들어갑니다.",
-        actEn: "Volunteer for one decision with real consequences each month, and keep a written record of your reasoning and its fruit.",
-        actKo: "매달 실제 결과가 따르는 결정 하나를 자원해서 맡고, 근거와 결과를 기록으로 남기십시오." },
-      { d: "M",
-        en: "Named people come to me, rather than to whoever is available, because of a relationship built over time.",
-        ko: "이름 있는 사람들이 아무나 가능한 사람이 아니라, 오랜 시간 쌓인 관계 때문에 저를 찾습니다.",
-        fEn: "Named trust", fKo: "이름 있는 신뢰",
-        whyEn: "Anonymous, interchangeable work is bought by price. Work sought by name is bought by trust, and trust cannot be generated on demand.",
-        whyKo: "익명의 교체 가능한 일은 가격으로 삽니다. 이름으로 찾는 일은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
-        sEn: "People seek you by name. That trust compounds when it is verified over time and under pressure.",
-        sKo: "사람들이 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다.",
-        actEn: "Serve five named people so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
-        actKo: "이번 분기에 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오." },
-      { d: "M",
-        en: "Good work in my role requires reading unspoken context: history, politics, emotion, or timing.",
-        ko: "제 역할에서 좋은 일을 하려면 역사와 정치와 감정과 타이밍 같은 말해지지 않은 맥락을 읽어야 합니다.",
-        fEn: "Reading unspoken context", fKo: "말해지지 않은 맥락 읽기",
-        whyEn: "Work needing little context moves to a machine easily. Context is where imitation fails and presence begins.",
-        whyKo: "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 맥락은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
-        sEn: "You read situations and people, not only data. Machines summarise what was said; you hear what was meant.",
-        sKo: "데이터만이 아니라 상황과 사람을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다.",
-        actEn: "Before your next three important meetings, write down the unspoken history and stakes. Afterwards, check what you read correctly.",
-        actKo: "다음 중요한 회의 세 번 전에, 말해지지 않은 역사와 이해관계를 적으십시오. 회의 뒤에는 무엇을 정확히 읽었는지 확인하십시오." },
-      { d: "M",
-        en: "Being physically present, with my hands, eyes, or voice in the room, changes the quality of the result.",
-        ko: "손과 눈과 목소리로 직접 그 자리에 있는 것이 결과의 품질을 바꿉니다.",
-        fEn: "Embodied presence", fKo: "몸으로 직접 함께하는 일",
-        whyEn: "Little of your value currently requires your presence. Embodied service to named people builds a livelihood machines cannot enter.",
-        whyKo: "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 이름 있는 사람을 몸으로 섬기는 일은 기계가 들어올 수 없는 생계를 세웁니다.",
-        sEn: "Your presence itself carries value. Embodied work is among the last things automation can reach.",
-        sKo: "직접 계시는 것 자체가 가치를 지니십니다. 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다.",
-        actEn: "Add one in-person act of service to your week, for a named person, that no file could replace.",
-        actKo: "파일이 대신할 수 없는, 이름 있는 사람을 위한 대면 섬김 하나를 한 주에 더하십시오." },
-      { d: "M",
-        en: "I regularly decide between defensible options where evidence is incomplete and values conflict.",
-        ko: "증거가 불완전하고 가치가 충돌하는 상황에서, 각각 옹호 가능한 선택지 사이에서 정기적으로 결정합니다.",
-        fEn: "Judgment under ambiguity", fKo: "모호함 속 판단",
-        whyEn: "Where every answer is already defensible by rule, a model suffices. Discernment is needed precisely where rules run out.",
-        whyKo: "모든 답이 이미 규칙으로 옹호 가능한 곳에서는 모델로 충분합니다. 분별력은 정확히 규칙이 다하는 곳에서 필요합니다.",
-        sEn: "You decide where evidence runs out and values conflict. That discernment, tested against the Bible, in prayer, with people around you, and by actual results, is the school's first pillar.",
-        sKo: "증거가 다하고 가치가 충돌하는 곳에서 결정하십니다. 성경과 기도와 곁의 사람들, 그리고 실제 결과로 검증되는 그 분별력이 이 학교의 첫 번째 기둥입니다.",
-        actEn: "Keep a decision journal: the options, the values in conflict, what you chose, and what happened. Review it monthly with someone who will challenge you.",
-        actKo: "결정 일지를 쓰십시오. 선택지와 충돌하는 가치와 고른 것과 일어난 일을 적고, 도전해 줄 사람과 매달 검토하십시오." },
-      { d: "M",
-        en: "My effectiveness depends on hard-won knowledge of a specific field, place, or community that outsiders rarely have.",
-        ko: "제 효과성은 외부인이 드물게 가진, 특정 분야나 장소나 공동체에 대한 어렵게 얻은 지식에 달려 있습니다.",
-        fEn: "Tacit domain depth", fKo: "암묵적 분야 깊이",
-        whyEn: "General skill competes with everyone, including models trained on everyone. Depth in one field, place, or community is scarce by definition.",
-        whyKo: "일반적인 기술은 모두를 상대로, 모두에게 훈련된 모델까지 상대로 경쟁합니다. 한 분야와 장소와 공동체에서의 깊이는 정의상 희소합니다.",
-        sEn: "Your depth in a specific field, place, or community is scarce. Scarcity that serves real people is durable value.",
-        sKo: "특정 분야와 장소와 공동체에서의 깊이는 희소합니다. 실제 사람을 섬기는 희소함은 오래가는 가치입니다.",
-        actEn: "Name the one field, place, or community where you will be deep rather than broad, and spend two hours a week inside it, with its people.",
-        actKo: "넓기보다 깊어질 분야나 장소나 공동체 하나를 이름 붙이고, 매주 두 시간을 그 사람들 안에서 보내십시오." },
-      /* ---- R: Adaptive Readiness ---- */
-      { d: "R",
-        en: "I use AI tools every week to produce work I actually use, not only to experiment.",
-        ko: "실험만이 아니라 실제로 쓰는 일을 만들기 위해 매주 AI 도구를 사용합니다.",
-        fEn: "Weekly AI command", fKo: "매주의 AI 지휘",
-        whyEn: "Exposure becomes displacement mainly for those who compete with the machine. Those who command it weekly turn the same exposure into leverage.",
-        whyKo: "노출은 주로 기계와 경쟁하는 사람에게 대체가 됩니다. 매주 기계를 지휘하는 사람은 같은 노출을 지렛대로 바꿉니다.",
-        sEn: "You already command AI in real work. That turns exposure from a threat into leverage.",
-        sKo: "이미 실제 일에서 AI를 지휘하십니다. 그것은 노출을 위협에서 지렛대로 바꿉니다.",
-        actEn: "Put AI to work on your most procedural task this week, under your verification, and measure the hours it returns to you.",
-        actKo: "이번 주에 가장 절차적인 일에, 그분의 검증 아래 AI를 일하게 하고, 돌려받는 시간을 측정하십시오." },
-      { d: "R",
-        en: "When AI gives me an answer, I have a reliable way to test whether it is wrong.",
-        ko: "AI가 답을 줄 때, 그 답이 틀렸는지 시험할 믿을 만한 방법이 있습니다.",
-        fEn: "Verification discipline", fKo: "검증의 훈련",
-        whyEn: "Unverified AI output is a liability dressed as speed. The person who can test the machine's answer is the person the machine cannot replace.",
-        whyKo: "검증되지 않은 AI 결과물은 속도로 위장한 부채입니다. 기계의 답을 시험할 수 있는 사람이 기계가 대체할 수 없는 사람입니다.",
-        sEn: "You can test the machine's answer. Verification is the psychometric heart of this school: verifying what AI can't fake.",
-        sKo: "기계의 답을 시험하실 수 있습니다. 검증은 이 학교의 심리측정적 심장입니다. AI가 위조할 수 없는 것을 검증하는 일입니다.",
-        actEn: "Build a personal test set: ten questions in your field whose answers you know cold. Run every new tool against it before trusting it.",
-        actKo: "개인 시험 세트를 만드십시오. 답을 확실히 아는 자기 분야의 질문 열 개입니다. 새 도구를 신뢰하기 전에 그 세트로 시험하십시오." },
-      { d: "R",
-        en: "In the last twelve months, I learned a new tool or skill and used it in real work.",
-        ko: "지난 12개월 안에 새로운 도구나 기술을 배워 실제 일에 사용했습니다.",
-        fEn: "Learning velocity", fKo: "학습 속도",
-        whyEn: "The half-life of a fixed skill set is shrinking. A demonstrated learning cycle in the last year is evidence you can run the next one.",
-        whyKo: "고정된 기술 묶음의 반감기는 짧아지고 있습니다. 지난 1년의 학습 사이클은 다음 사이클도 돌릴 수 있다는 증거입니다.",
-        sEn: "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt again.",
-        sKo: "최근에 완성한 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다.",
-        actEn: "Choose one skill adjacent to your exposed tasks, learn it in public over four weeks, and ship something real with it.",
-        actKo: "노출된 일과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 실제 결과물을 내십시오." },
-      { d: "R",
-        en: "I could cover my essential costs for at least three months without my main income.",
-        ko: "주 수입이 없어도 최소 3개월 동안 필수 비용을 감당할 수 있습니다.",
-        fEn: "Financial buffer", fKo: "재정 완충",
-        whyEn: "Exposure is survivable with a buffer and dangerous without one. Reserves buy the time that redesign requires.",
-        whyKo: "노출은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 비상자금은 재설계에 필요한 시간을 삽니다.",
-        sEn: "You have a buffer. It buys you the one thing transition requires: time to redesign without panic.",
-        sKo: "완충이 있습니다. 그것은 전환에 필요한 단 하나, 공포 없이 재설계할 시간을 삽니다.",
-        actEn: "Open a separate reserve account this week and automate a first transfer, however small. Then map essential costs honestly.",
-        actKo: "이번 주에 별도의 비상자금 계좌를 열고, 아무리 작아도 첫 자동 이체를 설정하십시오. 그다음 필수 비용을 정직하게 지도 그리십시오." },
-      { d: "R",
-        en: "People outside my current employer or main client would pay for something I can do.",
-        ko: "현재 고용주나 주요 고객 밖의 사람들이 제가 할 수 있는 일에 돈을 낼 것입니다.",
-        fEn: "Market optionality", fKo: "시장 선택지",
-        whyEn: "A single buyer for your work is a single point of failure. A second market, even a small one, changes every negotiation and every shock.",
-        whyKo: "일의 구매자가 하나뿐이면 실패 지점도 하나입니다. 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
-        sEn: "A market beyond your main buyer exists. Optionality is quiet power in an exposed economy.",
-        sKo: "주 구매자 너머의 시장이 있습니다. 선택지는 노출된 경제에서 조용한 힘입니다.",
-        actEn: "Interview five potential buyers outside your current income source. Ask what problem they would pay to have solved this quarter.",
-        actKo: "현재 수입원 밖의 잠재 구매자 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오." },
-      { d: "R",
-        en: "People who know my work challenge me honestly and hold me to commitments I make.",
-        ko: "제 일을 아는 사람들이 정직하게 도전하고, 제가 한 약속을 지키도록 붙듭니다.",
-        fEn: "Accountable community", fKo: "책임 있는 공동체",
-        whyEn: "Private resolve decays; witnessed commitment holds. Formation, like verification, needs other eyes.",
-        whyKo: "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 형성은 검증처럼 다른 눈이 필요합니다.",
-        sEn: "You are known and challenged by people who watch your work. That community is a survival asset, not a luxury.",
-        sKo: "일을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다.",
-        actEn: "Ask one person who knows your work to review your 30-day plan and check your fruit at the end of the month.",
-        actKo: "일을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오." }
-    ];
+    /* Role-fitted forms (v2.1): six common-core items shared by every situation
+       (E1, E3, M5, M6, R1, R2) plus twelve situation items written for the chosen
+       role, so a student is never asked about an employer, a main client, a main
+       income, or three months of essential costs. Domains, item count, and the
+       published 45/30/25 scoring are unchanged. Because twelve items differ by
+       role, scores are not directly comparable across roles; see methodology. */
+    var FORM_SLOTS = [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6"
+];
+    var ROLE_SLOTS = [
+  "E2",
+  "E4",
+  "E5",
+  "E6",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "R3",
+  "R4",
+  "R5",
+  "R6"
+];
+    var COMMON_ITEMS = {
+  "E1": {
+    "d": "E",
+    "en": "Most of my tasks follow steps I could write down in advance, in much the same order each time.",
+    "ko": "제 일의 대부분은 미리 적어 둘 수 있는 단계를 매번 거의 같은 순서로 따릅니다.",
+    "fEn": "Repeatable procedure",
+    "fKo": "반복 가능한 절차",
+    "whyEn": "Work that can be written as a procedure can be taught to a machine. Routine tasks are the first thing computer capital substitutes for.",
+    "whyKo": "절차로 적을 수 있는 일은 기계에게 가르칠 수 있습니다. 반복 과제는 컴퓨터 자본이 가장 먼저 대체하는 것입니다.",
+    "actEn": "List every recurring task for one week. Mark the three most procedural, and claim the exceptions, the judgment calls, and the people those procedures serve.",
+    "actKo": "한 주 동안 반복되는 일을 모두 적으십시오. 가장 절차적인 세 가지를 표시하고, 예외 상황과 판단이 필요한 지점과 그 절차가 섬기는 사람을 맡으십시오."
+  },
+  "E3": {
+    "d": "E",
+    "en": "Whether my work is correct can usually be checked against fixed rules, templates, or criteria.",
+    "ko": "제 일이 맞는지 틀린지는 대개 고정된 규칙이나 양식이나 기준으로 확인할 수 있습니다.",
+    "fEn": "Rule-checkable correctness",
+    "fKo": "규칙으로 확인 가능한 정확성",
+    "whyEn": "If a rulebook can judge it, a model can learn the rulebook. Cheap verification is what makes automation safe to adopt.",
+    "whyKo": "규칙집으로 판단할 수 있다면 모델이 그 규칙집을 배울 수 있습니다. 값싼 검증이 자동화를 안심하고 도입하게 만듭니다.",
+    "actEn": "Move one step upstream: help set the criteria, handle the cases the criteria cannot settle, and document the reasoning only you can give.",
+    "actKo": "한 단계 위로 이동하십시오. 기준을 정하는 일에 참여하고, 기준이 해결하지 못하는 사례를 맡고, 그분만이 줄 수 있는 근거를 기록하십시오."
+  },
+  "M5": {
+    "d": "M",
+    "en": "I regularly decide between defensible options where evidence is incomplete and values conflict.",
+    "ko": "증거가 불완전하고 가치가 충돌하는 상황에서, 각각 옹호 가능한 선택지 사이에서 정기적으로 결정합니다.",
+    "fEn": "Judgment under ambiguity",
+    "fKo": "모호함 속 판단",
+    "whyEn": "Where every answer is already defensible by rule, a model suffices. Discernment is needed precisely where rules run out.",
+    "whyKo": "모든 답이 이미 규칙으로 옹호 가능한 곳에서는 모델로 충분합니다. 분별력은 정확히 규칙이 다하는 곳에서 필요합니다.",
+    "actEn": "Keep a decision journal: the options, the values in conflict, what you chose, and what happened. Review it monthly with someone who will challenge you.",
+    "actKo": "결정 일지를 쓰십시오. 선택지와 충돌하는 가치와 고른 것과 일어난 일을 적고, 도전해 줄 사람과 매달 검토하십시오.",
+    "sEn": "You decide where evidence runs out and values conflict. That discernment, tested against the Bible, in prayer, with people around you, and by actual results, is the school's first pillar.",
+    "sKo": "증거가 다하고 가치가 충돌하는 곳에서 결정하십니다. 성경과 기도와 곁의 사람들, 그리고 실제 결과로 검증되는 그 분별력이 이 학교의 첫 번째 기둥입니다."
+  },
+  "M6": {
+    "d": "M",
+    "en": "My effectiveness depends on hard-won knowledge of a specific field, place, or community that outsiders rarely have.",
+    "ko": "제 효과성은 외부인이 드물게 가진, 특정 분야나 장소나 공동체에 대한 어렵게 얻은 지식에 달려 있습니다.",
+    "fEn": "Tacit domain depth",
+    "fKo": "암묵적 분야 깊이",
+    "whyEn": "General skill competes with everyone, including models trained on everyone. Depth in one field, place, or community is scarce by definition.",
+    "whyKo": "일반적인 기술은 모두를 상대로, 모두에게 훈련된 모델까지 상대로 경쟁합니다. 한 분야와 장소와 공동체에서의 깊이는 정의상 희소합니다.",
+    "actEn": "Name the one field, place, or community where you will be deep rather than broad, and spend two hours a week inside it, with its people.",
+    "actKo": "넓기보다 깊어질 분야나 장소나 공동체 하나를 이름 붙이고, 매주 두 시간을 그 사람들 안에서 보내십시오.",
+    "sEn": "Your depth in a specific field, place, or community is scarce. Scarcity that serves real people is durable value.",
+    "sKo": "특정 분야와 장소와 공동체에서의 깊이는 희소합니다. 실제 사람을 섬기는 희소함은 오래가는 가치입니다."
+  },
+  "R1": {
+    "d": "R",
+    "en": "I use AI tools every week to produce work I actually use, not only to experiment.",
+    "ko": "실험만이 아니라 실제로 쓰는 일을 만들기 위해 매주 AI 도구를 사용합니다.",
+    "fEn": "Weekly AI command",
+    "fKo": "매주의 AI 지휘",
+    "whyEn": "Exposure becomes displacement mainly for those who compete with the machine. Those who command it weekly turn the same exposure into leverage.",
+    "whyKo": "노출은 주로 기계와 경쟁하는 사람에게 대체가 됩니다. 매주 기계를 지휘하는 사람은 같은 노출을 지렛대로 바꿉니다.",
+    "actEn": "Put AI to work on your most procedural task this week, under your verification, and measure the hours it returns to you.",
+    "actKo": "이번 주에 가장 절차적인 일에, 그분의 검증 아래 AI를 일하게 하고, 돌려받는 시간을 측정하십시오.",
+    "sEn": "You already command AI in real work. That turns exposure from a threat into leverage.",
+    "sKo": "이미 실제 일에서 AI를 지휘하십니다. 그것은 노출을 위협에서 지렛대로 바꿉니다."
+  },
+  "R2": {
+    "d": "R",
+    "en": "When AI gives me an answer, I have a reliable way to test whether it is wrong.",
+    "ko": "AI가 답을 줄 때, 그 답이 틀렸는지 시험할 믿을 만한 방법이 있습니다.",
+    "fEn": "Verification discipline",
+    "fKo": "검증의 훈련",
+    "whyEn": "Unverified AI output is a liability dressed as speed. The person who can test the machine's answer is the person the machine cannot replace.",
+    "whyKo": "검증되지 않은 AI 결과물은 속도로 위장한 부채입니다. 기계의 답을 시험할 수 있는 사람이 기계가 대체할 수 없는 사람입니다.",
+    "actEn": "Build a personal test set: ten questions in your field whose answers you know cold. Run every new tool against it before trusting it.",
+    "actKo": "개인 시험 세트를 만드십시오. 답을 확실히 아는 자기 분야의 질문 열 개입니다. 새 도구를 신뢰하기 전에 그 세트로 시험하십시오.",
+    "sEn": "You can test the machine's answer. Verification is the psychometric heart of this school: verifying what AI can't fake.",
+    "sKo": "기계의 답을 시험하실 수 있습니다. 검증은 이 학교의 심리측정적 심장입니다. AI가 위조할 수 없는 것을 검증하는 일입니다."
+  }
+};
+    var ROLE_ITEMS = {
+  "student": [
+    {
+      "d": "E",
+      "en": "Most of my coursework is handed in as files — essays, problem sets, slides — that could be sent without me being there.",
+      "ko": "제 과제의 대부분은 글과 문제 풀이와 발표 자료처럼 제가 없어도 보낼 수 있는 파일로 제출됩니다.",
+      "fEn": "File-only coursework",
+      "fKo": "파일뿐인 과제 제출",
+      "whyEn": "Coursework that lives entirely in a file can be drafted by a model at near-zero cost, so the file alone no longer proves that you learned anything.",
+      "whyKo": "파일 안에만 사는 과제는 모델이 거의 공짜로 초안을 쓸 수 있으므로, 파일만으로는 무엇을 배웠는지 더 이상 증명되지 않습니다.",
+      "actEn": "For your next assignment, keep a process record — your questions, drafts, and corrections — and be ready to explain it aloud. The record and the explanation are the proof.",
+      "actKo": "다음 과제에서는 질문과 초안과 고친 과정을 기록으로 남기고, 말로 설명할 준비를 하십시오. 그 기록과 설명이 증거입니다."
+    },
+    {
+      "d": "E",
+      "en": "A classmate with my notes and the same instructions could produce coursework or exam answers of similar quality within a few weeks.",
+      "ko": "제 노트와 같은 지침을 받은 친구가 몇 주 안에 비슷한 품질의 과제나 시험 답안을 만들 수 있습니다.",
+      "fEn": "Interchangeable coursework",
+      "fKo": "교체 가능한 과제 실력",
+      "whyEn": "When quality does not depend on who did the studying, grades compete with every other student and with the model. What is yours alone is what cannot be copied.",
+      "whyKo": "품질이 누가 공부했느냐에 달려 있지 않으면 성적은 다른 모든 학생과, 그리고 모델과 경쟁하게 됩니다. 복사할 수 없는 것이 그분만의 것입니다.",
+      "actEn": "Build one thing a classmate cannot download: your own question, your own data, or experience from serving real people, and put it in your portfolio.",
+      "actKo": "친구가 내려받을 수 없는 것 하나를 세우십시오. 그분만의 질문, 그분만의 자료, 또는 실제 사람을 섬긴 경험입니다. 그리고 포트폴리오에 넣으십시오."
+    },
+    {
+      "d": "E",
+      "en": "My studying draws mainly on past exams, worked examples, and patterns from previous years in my major.",
+      "ko": "제 공부는 주로 전공 분야의 기출문제와 예제 풀이와 지난 해의 패턴에 기대고 있습니다.",
+      "fEn": "Past-paper pattern study",
+      "fKo": "기출 패턴 중심 공부",
+      "whyEn": "Past papers plus recurring patterns is exactly the diet models are trained on. The archive, in digital form, is the machine's home ground, not yours.",
+      "whyKo": "기출문제와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거 기록은 그분이 아니라 기계의 홈그라운드입니다.",
+      "actEn": "Go where the archive is not: a new problem with no worked example, a real place, or real people whose situation no past paper describes.",
+      "actKo": "기록 보관소가 없는 곳으로 가십시오. 예제 풀이가 없는 새로운 문제, 실제 장소, 또는 어떤 기출문제도 설명하지 못하는 실제 사람들의 상황입니다."
+    },
+    {
+      "d": "E",
+      "en": "Errors in my coursework are easy for a grader, an answer key, or an automatic checker to detect quickly.",
+      "ko": "제 과제의 오류는 채점하는 분이나 정답표나 자동 채점이 빠르게 발견하기 쉽습니다.",
+      "fEn": "Easily graded errors",
+      "fKo": "쉽게 채점되는 오류",
+      "whyEn": "Where mistakes are cheap to catch, a model can draft and a checker can verify, and the student in between adds little. Where mistakes are costly and hard to see, your judgment is the point.",
+      "whyKo": "실수를 잡는 비용이 싸면 모델이 초안을 쓰고 채점기가 확인할 수 있어, 그 사이의 학생이 더하는 가치가 적어집니다. 실수가 비싸고 보기 어려울 때 그분의 판단력이 핵심이 됩니다.",
+      "actEn": "Take responsibility for one project where an error would actually cost someone something, and show how you caught what a checker would miss.",
+      "actKo": "오류가 실제로 누군가에게 손해가 되는 프로젝트 하나에 책임을 맡고, 채점기가 놓칠 것을 어떻게 잡았는지 보여 주십시오."
+    },
+    {
+      "d": "M",
+      "en": "In a team project, club, or class, I personally answer for decisions whose consequences cannot be undone by editing a file.",
+      "ko": "팀 프로젝트나 동아리나 수업에서, 파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
+      "fEn": "Named responsibility at school",
+      "fKo": "학교에서 이름 걸린 책임",
+      "whyEn": "Where someone else carries the consequences, your place is easy to fill with a tool. A name that answers for a real outcome is a signature no model can sign.",
+      "whyKo": "다른 누군가가 결과를 짊어지는 자리에서는 그분의 자리가 도구로 쉽게 채워집니다. 실제 결과에 답하는 이름은 어떤 모델도 서명할 수 없는 서명입니다.",
+      "actEn": "Volunteer for one decision with real consequences this term — a team deadline, an event, a budget of club funds — and keep a written record of your reasoning and its fruit.",
+      "actKo": "이번 학기에 실제 결과가 따르는 결정 하나를 자원해서 맡으십시오. 팀의 마감, 행사, 동아리 자금의 사용 같은 것입니다. 그리고 근거와 결과를 기록으로 남기십시오.",
+      "sEn": "You already carry consequences that cannot be edited away. That named responsibility, begun at school, is what employers and communities later trust.",
+      "sKo": "이미 고쳐서 지울 수 없는 결과를 짊어지고 계십니다. 학교에서 시작된 그 이름 걸린 책임이, 훗날 일터와 공동체가 신뢰하는 것입니다."
+    },
+    {
+      "d": "M",
+      "en": "Teachers, professors, or classmates come to me, rather than to whoever is available, because of a relationship built over time.",
+      "ko": "선생님이나 교수님이나 친구들이 아무나 가능한 사람이 아니라, 오랜 시간 쌓인 관계 때문에 저를 찾습니다.",
+      "fEn": "Sought by name at school",
+      "fKo": "학교에서 이름으로 찾음",
+      "whyEn": "Anonymous, interchangeable study is graded by score alone. Being sought by name is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 공부는 점수만으로 평가됩니다. 이름으로 찾는 것은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named people at school so well this term that they would notice your absence, and ask each what only you seem to notice.",
+      "actKo": "이번 학기에 학교에서 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오.",
+      "sEn": "People at school already seek you by name. That trust compounds when it is verified over time and under pressure.",
+      "sKo": "학교 사람들이 이미 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다."
+    },
+    {
+      "d": "M",
+      "en": "Doing well in my classes and teams requires reading unspoken context: a teacher's intent, a team's mood, timing, or emotion.",
+      "ko": "수업과 팀에서 잘하려면 선생님의 의도와 팀의 분위기와 타이밍과 감정 같은 말해지지 않은 맥락을 읽어야 합니다.",
+      "fEn": "Reading the classroom and team",
+      "fKo": "교실과 팀의 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Reading people in the room is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 그 자리의 사람을 읽는 것은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three team meetings or presentations, write down the unspoken stakes. Afterwards, check what you read correctly.",
+      "actKo": "다음 팀 회의나 발표 세 번 전에, 말해지지 않은 이해관계를 적으십시오. 그 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read teachers, teammates, and situations, not only textbooks. Machines summarise what was said; you hear what was meant.",
+      "sKo": "교과서만이 아니라 선생님과 팀원과 상황을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being physically present — in the lab, on stage, in practice, or serving people in person — changes the quality of the result.",
+      "ko": "실험실이나 무대나 연습 자리에서, 또는 사람을 직접 섬기는 자리에서 몸으로 함께 있는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Embodied presence in study",
+      "fKo": "공부에서의 몸의 현존",
+      "whyEn": "Little of your value currently requires your presence. Embodied service to named people builds a direction machines cannot enter.",
+      "whyKo": "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 이름 있는 사람을 몸으로 섬기는 일은 기계가 들어올 수 없는 방향을 세웁니다.",
+      "actEn": "Add one in-person act of service to your week, for a named person, that no file could replace.",
+      "actKo": "파일이 대신할 수 없는, 이름 있는 사람을 위한 대면 섬김 하나를 한 주에 더하십시오.",
+      "sEn": "Your presence itself carries value. Embodied work, begun while you study, is among the last things automation can reach.",
+      "sKo": "직접 계시는 것 자체가 가치를 지니십니다. 공부하는 동안 시작된 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I learned a new tool or skill and used it in real coursework or a real project.",
+      "ko": "지난 12개월 안에 새로운 도구나 기술을 배워 실제 과제나 실제 프로젝트에 사용했습니다.",
+      "fEn": "Learning used in coursework",
+      "fKo": "과제에 쓰인 학습",
+      "whyEn": "The half-life of a fixed syllabus is shrinking. A completed learning cycle in the last year is evidence you can run the next one after graduation.",
+      "whyKo": "고정된 교육과정의 반감기는 짧아지고 있습니다. 지난 1년의 완성된 학습 사이클은 졸업 뒤에도 다음 사이클을 돌릴 수 있다는 증거입니다.",
+      "actEn": "Choose one skill adjacent to your major, learn it in public over four weeks, and ship a portfolio piece with it.",
+      "actKo": "전공과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 포트폴리오 결과물을 내십시오.",
+      "sEn": "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt after school.",
+      "sKo": "최근에 완성한 학습 사이클이 있습니다. 그것은 학교를 떠난 뒤에도 적응할 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "If my allowance or part-time income shrank, I have savings or a clear family plan that would let me keep studying and living for a term.",
+      "ko": "용돈이나 아르바이트 수입이 줄어도, 한 학기 동안 공부와 생활을 이어 갈 저축이나 분명한 가족 계획이 있습니다.",
+      "fEn": "A term of breathing room",
+      "fKo": "한 학기의 여유",
+      "whyEn": "Exposure is survivable with breathing room and dangerous without it. A small reserve buys the time to choose a major and a direction without panic.",
+      "whyKo": "노출은 여유가 있으면 견딜 수 있고 없으면 위험합니다. 작은 비상금은 공포 없이 전공과 방향을 고를 시간을 삽니다.",
+      "actEn": "Open a separate savings place this week and move a first small amount into it, however small. Then write down honestly what a term actually costs you.",
+      "actKo": "이번 주에 따로 모아 둘 곳을 정하고, 아무리 작아도 첫 금액을 옮기십시오. 그다음 한 학기에 실제로 드는 것을 정직하게 적으십시오.",
+      "sEn": "You have breathing room. It buys you the one thing direction requires: time to choose without panic.",
+      "sKo": "여유가 있습니다. 그것은 방향에 필요한 단 하나, 공포 없이 고를 시간을 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "People outside my school would value something in my portfolio enough to offer a first income opportunity, an internship, or a contest place.",
+      "ko": "학교 밖 사람들이 제 포트폴리오의 무언가를 가치 있게 여겨 첫 수입의 기회나 인턴십이나 공모전 자리를 제안할 것입니다.",
+      "fEn": "Proof beyond the school gate",
+      "fKo": "학교 문 밖의 증거",
+      "whyEn": "Grades from one school are a single judge. A portfolio judged outside the school gate changes every choice about major, work, and direction.",
+      "whyKo": "한 학교의 성적은 단 하나의 심판입니다. 학교 문 밖에서 판단받는 포트폴리오는 전공과 일과 방향에 관한 모든 선택을 바꿉니다.",
+      "actEn": "Show your portfolio to three people outside your school and ask what problem they would trust you to help solve. Write down their exact words.",
+      "actKo": "포트폴리오를 학교 밖 사람 세 명에게 보여 주고, 어떤 문제를 맡기실 수 있는지 물으십시오. 그분들의 말을 그대로 적으십시오.",
+      "sEn": "A judge beyond your school already exists. Proof that travels is quiet power for a student.",
+      "sKo": "학교 너머의 심판이 이미 있습니다. 이동하는 증거는 학생에게 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my studying and my commitments — a mentor, family, or friends — challenge me honestly and hold me to them.",
+      "ko": "제 공부와 약속을 아는 사람들, 곧 멘토나 가족이나 친구들이 정직하게 도전하고 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable community in study",
+      "fKo": "공부를 붙드는 공동체",
+      "whyEn": "Private resolve decays; witnessed commitment holds. Formation, like verification, needs other eyes, especially before graduation.",
+      "whyKo": "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 형성은 검증처럼 다른 눈이 필요하며, 졸업 전에는 더욱 그렇습니다.",
+      "actEn": "Ask one person who knows your studying to review your 30-day plan and check your fruit at the end of the month.",
+      "actKo": "공부를 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged by people who watch your studying. That community is a survival asset, not a luxury.",
+      "sKo": "공부를 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ],
+  "professional": [
+    {
+      "d": "E",
+      "en": "My main output at work is reports, documents, numbers, code, or other files that can be sent without me being there.",
+      "ko": "직장에서 제 주요 결과물은 보고서와 문서와 숫자와 코드처럼 제가 없어도 보낼 수 있는 파일입니다.",
+      "fEn": "Digital-only output at work",
+      "fKo": "직장의 디지털뿐인 결과물",
+      "whyEn": "Anything that lives entirely on a screen can be imitated at near-zero cost. Language and code work carries the highest measured exposure to large language models.",
+      "whyKo": "화면 안에만 사는 것은 거의 공짜로 흉내 낼 수 있습니다. 언어와 코드 작업은 대규모 언어모델에 대한 노출도가 가장 높게 측정됩니다.",
+      "actEn": "Attach your name to verification, not production: become the person who checks, signs, and answers for the output, in the room where it is used.",
+      "actKo": "생산이 아니라 검증에 이름을 거십시오. 결과물이 쓰이는 자리에서 확인하고 서명하고 책임지는 사람이 되십시오."
+    },
+    {
+      "d": "E",
+      "en": "Another competent colleague, given my files and instructions, could produce work of similar quality within a few weeks.",
+      "ko": "유능한 다른 동료가 제 파일과 지침을 받으면 몇 주 안에 비슷한 품질의 일을 만들 수 있습니다.",
+      "fEn": "Easy substitutability in the role",
+      "fKo": "직무에서의 쉬운 대체 가능성",
+      "whyEn": "When quality does not depend on who does the work, the work competes on price, and the machine is cheaper than any person.",
+      "whyKo": "품질이 누가 하느냐에 달려 있지 않으면 일은 가격으로 경쟁하게 되고, 기계는 어떤 사람보다 쌉니다.",
+      "actEn": "Build one asset a substitute cannot download: a named relationship, a body of verified results, or judgment in a niche you know deeply.",
+      "actKo": "대체자가 내려받을 수 없는 자산 하나를 세우십시오. 이름 있는 관계, 검증된 결과의 기록, 또는 깊이 아는 좁은 분야에서의 판단력입니다."
+    },
+    {
+      "d": "E",
+      "en": "My work draws mainly on company data already recorded digitally and on patterns from past cases.",
+      "ko": "제 일은 주로 이미 디지털로 기록된 회사 데이터와 과거 사례의 패턴에 기대고 있습니다.",
+      "fEn": "Pattern-based company work",
+      "fKo": "패턴 기반 회사 업무",
+      "whyEn": "Recorded data plus recurring patterns is exactly the diet models are trained on. The past, in digital form, is the machine's home ground.",
+      "whyKo": "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거는 기계의 홈그라운드입니다.",
+      "actEn": "Go where the data is not: first-hand observation of customers and operations, unrecorded context, and new situations with no precedent in the archive.",
+      "actKo": "데이터가 없는 곳으로 가십시오. 고객과 운영의 직접 관찰과 기록되지 않은 맥락과, 보관소에 전례가 없는 새로운 상황입니다."
+    },
+    {
+      "d": "E",
+      "en": "Errors in my output are easy for my manager, a reviewer, or a system to detect quickly.",
+      "ko": "제 결과물의 오류는 상사나 검토자나 시스템이 빠르게 발견하기 쉽습니다.",
+      "fEn": "Cheap error detection at work",
+      "fKo": "직장에서의 값싼 오류 탐지",
+      "whyEn": "Where mistakes are cheap to catch, an employer can let machines draft and humans merely check, then need fewer humans. Where mistakes are costly and hard to see, human judgment stays priced in.",
+      "whyKo": "실수를 잡는 비용이 싸면 고용주는 기계가 초안을 쓰고 사람은 확인만 하게 할 수 있고, 그러면 필요한 사람은 줄어듭니다. 실수가 비싸고 보기 어려울 때 인간의 판단력은 가격 안에 남습니다.",
+      "actEn": "Take responsibility for the errors that are expensive and hard to detect. That responsibility is a moat; routine checking is not.",
+      "actKo": "비싸고 발견하기 어려운 오류에 대한 책임을 맡으십시오. 그 책임이 방패이며, 일상적인 확인은 방패가 아닙니다."
+    },
+    {
+      "d": "M",
+      "en": "I personally answer for decisions at work whose consequences cannot be undone by editing a file.",
+      "ko": "직장에서 파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
+      "fEn": "Irreversible accountability at work",
+      "fKo": "직장에서의 되돌릴 수 없는 책임",
+      "whyEn": "Where someone else carries the consequences, your role is easier to automate away. Accountability is a signature no model can sign.",
+      "whyKo": "다른 누군가가 결과를 짊어지는 자리에서는 그분의 역할이 자동화로 사라지기 쉽습니다. 책임은 어떤 모델도 서명할 수 없는 서명입니다.",
+      "actEn": "Volunteer for one decision with real consequences each month, and keep a written record of your reasoning and its fruit.",
+      "actKo": "매달 실제 결과가 따르는 결정 하나를 자원해서 맡고, 근거와 결과를 기록으로 남기십시오.",
+      "sEn": "You carry consequences that cannot be edited away. That accountability is priced into your role in a way output alone never is.",
+      "sKo": "고쳐서 지울 수 없는 결과를 짊어지십니다. 그 책임은 결과물만으로는 결코 얻을 수 없는 방식으로 직무의 가격 안에 들어갑니다."
+    },
+    {
+      "d": "M",
+      "en": "Named colleagues or customers come to me, rather than to whoever is available, because of a relationship built over time.",
+      "ko": "이름 있는 동료나 고객이 아무나 가능한 사람이 아니라, 오랜 시간 쌓인 관계 때문에 저를 찾습니다.",
+      "fEn": "Named trust at work",
+      "fKo": "직장에서의 이름 있는 신뢰",
+      "whyEn": "Anonymous, interchangeable work is bought by price. Work sought by name is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 일은 가격으로 삽니다. 이름으로 찾는 일은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named colleagues or customers so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
+      "actKo": "이번 분기에 이름 있는 동료나 고객 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오.",
+      "sEn": "People at work seek you by name. That trust compounds when it is verified over time and under pressure.",
+      "sKo": "직장 사람들이 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다."
+    },
+    {
+      "d": "M",
+      "en": "Good work in my role requires reading unspoken context: office history, politics, emotion, or timing.",
+      "ko": "제 직무에서 좋은 일을 하려면 조직의 역사와 정치와 감정과 타이밍 같은 말해지지 않은 맥락을 읽어야 합니다.",
+      "fEn": "Reading the organisation",
+      "fKo": "조직의 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Context is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 맥락은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three important meetings, write down the unspoken history and stakes. Afterwards, check what you read correctly.",
+      "actKo": "다음 중요한 회의 세 번 전에, 말해지지 않은 역사와 이해관계를 적으십시오. 회의 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read situations and people, not only data. Machines summarise what was said; you hear what was meant.",
+      "sKo": "데이터만이 아니라 상황과 사람을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being physically present with colleagues or customers, with my hands, eyes, or voice in the room, changes the quality of the result.",
+      "ko": "동료나 고객과 손과 눈과 목소리로 직접 그 자리에 있는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Embodied presence at work",
+      "fKo": "직장에서의 몸의 현존",
+      "whyEn": "Little of your value currently requires your presence. Embodied service to named people builds a livelihood machines cannot enter.",
+      "whyKo": "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 이름 있는 사람을 몸으로 섬기는 일은 기계가 들어올 수 없는 생계를 세웁니다.",
+      "actEn": "Add one in-person act of service to your week, for a named colleague or customer, that no file could replace.",
+      "actKo": "파일이 대신할 수 없는, 이름 있는 동료나 고객을 위한 대면 섬김 하나를 한 주에 더하십시오.",
+      "sEn": "Your presence itself carries value. Embodied work is among the last things automation can reach.",
+      "sKo": "직접 계시는 것 자체가 가치를 지니십니다. 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I learned a new tool or skill and used it in real work.",
+      "ko": "지난 12개월 안에 새로운 도구나 기술을 배워 실제 일에 사용했습니다.",
+      "fEn": "Learning velocity at work",
+      "fKo": "직장에서의 학습 속도",
+      "whyEn": "The half-life of a fixed skill set is shrinking. A demonstrated learning cycle in the last year is evidence you can run the next one.",
+      "whyKo": "고정된 기술 묶음의 반감기는 짧아지고 있습니다. 지난 1년의 학습 사이클은 다음 사이클도 돌릴 수 있다는 증거입니다.",
+      "actEn": "Choose one skill adjacent to your exposed tasks, learn it in public over four weeks, and ship something real with it.",
+      "actKo": "노출된 일과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 실제 결과물을 내십시오.",
+      "sEn": "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt again.",
+      "sKo": "최근에 완성한 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "I could cover my essential costs for at least three months without my main income.",
+      "ko": "주 수입이 없어도 최소 3개월 동안 필수 비용을 감당할 수 있습니다.",
+      "fEn": "Financial buffer",
+      "fKo": "재정 완충",
+      "whyEn": "Exposure is survivable with a buffer and dangerous without one. Reserves buy the time that redesign requires.",
+      "whyKo": "노출은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 비상자금은 재설계에 필요한 시간을 삽니다.",
+      "actEn": "Open a separate reserve account this week and automate a first transfer, however small. Then map essential costs honestly.",
+      "actKo": "이번 주에 별도의 비상자금 계좌를 열고, 아무리 작아도 첫 자동 이체를 설정하십시오. 그다음 필수 비용을 정직하게 지도 그리십시오.",
+      "sEn": "You have a buffer. It buys you the one thing transition requires: time to redesign without panic.",
+      "sKo": "완충이 있습니다. 그것은 전환에 필요한 단 하나, 공포 없이 재설계할 시간을 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "People outside my current employer would pay for something I can do.",
+      "ko": "현재 고용주 밖의 사람들이 제가 할 수 있는 일에 돈을 낼 것입니다.",
+      "fEn": "Market optionality beyond the employer",
+      "fKo": "고용주 너머의 시장 선택지",
+      "whyEn": "A single buyer for your work is a single point of failure. A second market, even a small one, changes every negotiation and every shock.",
+      "whyKo": "일의 구매자가 하나뿐이면 실패 지점도 하나입니다. 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
+      "actEn": "Interview five potential buyers outside your current employer. Ask what problem they would pay to have solved this quarter.",
+      "actKo": "현재 고용주 밖의 잠재 구매자 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오.",
+      "sEn": "A market beyond your employer exists. Optionality is quiet power in an exposed economy.",
+      "sKo": "고용주 너머의 시장이 있습니다. 선택지는 노출된 경제에서 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my work — a mentor, colleagues, or community — challenge me honestly and hold me to commitments I make.",
+      "ko": "제 일을 아는 사람들, 곧 멘토나 동료나 공동체가 정직하게 도전하고 제가 한 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable community at work",
+      "fKo": "일을 붙드는 공동체",
+      "whyEn": "Private resolve decays; witnessed commitment holds. Formation, like verification, needs other eyes.",
+      "whyKo": "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 형성은 검증처럼 다른 눈이 필요합니다.",
+      "actEn": "Ask one person who knows your work to review your 30-day plan and check your fruit at the end of the month.",
+      "actKo": "일을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged by people who watch your work. That community is a survival asset, not a luxury.",
+      "sKo": "일을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ],
+  "executive": [
+    {
+      "d": "E",
+      "en": "My main output is board papers, dashboards, forecasts, and decisions recorded as files that travel without me.",
+      "ko": "제 주요 결과물은 이사회 자료와 대시보드와 전망과 파일로 기록된 결정처럼 제가 없어도 이동하는 것입니다.",
+      "fEn": "File-borne executive output",
+      "fKo": "파일로 이동하는 임원의 결과물",
+      "whyEn": "Anything that lives entirely in a deck or dashboard can be drafted by a model. What cannot be drafted is the judgment that signs it and the people who must live with it.",
+      "whyKo": "발표 자료나 대시보드 안에만 사는 것은 모델이 초안을 쓸 수 있습니다. 초안으로 쓸 수 없는 것은 그것에 서명하는 판단과, 그 결과와 함께 살아야 하는 사람들입니다.",
+      "actEn": "Attach your name to verification, not production: be the executive who tests the numbers in the room and answers for them afterwards.",
+      "actKo": "생산이 아니라 검증에 이름을 거십시오. 그 자리에서 숫자를 시험하고 그 뒤에 책임지는 임원이 되십시오."
+    },
+    {
+      "d": "E",
+      "en": "Another capable executive or chief of staff, given my papers and instructions, could run my portfolio about as well within a few weeks.",
+      "ko": "유능한 다른 임원이나 참모가 제 자료와 지침을 받으면 몇 주 안에 제 영역을 비슷하게 운영할 수 있습니다.",
+      "fEn": "Replaceable executive seat",
+      "fKo": "교체 가능한 임원의 자리",
+      "whyEn": "When a seat's quality does not depend on who sits in it, the seat competes on price and politics. A machine, or a cheaper person, eventually wins that contest.",
+      "whyKo": "자리의 품질이 누가 앉느냐에 달려 있지 않으면 그 자리는 가격과 정치로 경쟁합니다. 그 경쟁에서는 결국 기계나 더 값싼 사람이 이깁니다.",
+      "actEn": "Build one asset a successor cannot download: named trust with the board and the team, a record of verified calls, or judgment in a domain you know deeply.",
+      "actKo": "후임자가 내려받을 수 없는 자산 하나를 세우십시오. 이사회와 팀과의 이름 있는 신뢰, 검증된 판단의 기록, 또는 깊이 아는 분야에서의 판단력입니다."
+    },
+    {
+      "d": "E",
+      "en": "My decisions draw mainly on recorded performance data and patterns from past quarters and past cases.",
+      "ko": "제 결정은 주로 기록된 실적 데이터와 지난 분기와 과거 사례의 패턴에 기대고 있습니다.",
+      "fEn": "Pattern-based executive decisions",
+      "fKo": "패턴 기반 임원 결정",
+      "whyEn": "Recorded data plus recurring patterns is exactly the diet models are trained on. The past, in digital form, is the machine's home ground; the unrecorded future is yours.",
+      "whyKo": "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거는 기계의 홈그라운드이고, 기록되지 않은 미래가 그분의 자리입니다.",
+      "actEn": "Go where the data is not: the floor, the customer, the unrecorded context, and the new situation with no precedent in the archive.",
+      "actKo": "데이터가 없는 곳으로 가십시오. 현장과 고객과 기록되지 않은 맥락과, 보관소에 전례가 없는 새로운 상황입니다."
+    },
+    {
+      "d": "E",
+      "en": "Errors in my decisions surface quickly in metrics, audits, or board reporting.",
+      "ko": "제 결정의 오류는 지표나 감사나 이사회 보고에서 빠르게 드러납니다.",
+      "fEn": "Quickly audited executive errors",
+      "fKo": "빠르게 감사되는 임원의 오류",
+      "whyEn": "Where mistakes are cheap to catch, boards can let machines draft and executives merely check. Where mistakes are costly and slow to surface, executive judgment stays priced in.",
+      "whyKo": "실수를 잡는 비용이 싸면 이사회는 기계가 초안을 쓰고 임원은 확인만 하게 할 수 있습니다. 실수가 비싸고 천천히 드러날 때 임원의 판단력은 가격 안에 남습니다.",
+      "actEn": "Own the decisions whose errors are expensive and hard to detect, and show the board how you test them before they are taken.",
+      "actKo": "오류가 비싸고 발견하기 어려운 결정을 소유하고, 결정이 내려지기 전에 어떻게 시험하는지 이사회에 보여 주십시오."
+    },
+    {
+      "d": "M",
+      "en": "I personally answer for decisions about people, money, and direction whose consequences cannot be undone by editing a file.",
+      "ko": "사람과 돈과 방향에 관한, 파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
+      "fEn": "Accountability for people and capital",
+      "fKo": "사람과 자본에 대한 책임",
+      "whyEn": "Where someone else carries the consequences, an executive seat is easier to automate or abolish. Accountability for real people is a signature no model can sign.",
+      "whyKo": "다른 누군가가 결과를 짊어지는 자리에서는 임원의 자리가 자동화되거나 없어지기 쉽습니다. 실제 사람에 대한 책임은 어떤 모델도 서명할 수 없는 서명입니다.",
+      "actEn": "Take one consequential decision each month fully onto your own name, and keep a written record of your reasoning and its fruit for the board.",
+      "actKo": "매달 실제 결과가 따르는 결정 하나를 온전히 그분의 이름 위에 올리고, 근거와 결과를 이사회를 위한 기록으로 남기십시오.",
+      "sEn": "You carry consequences for people and capital that cannot be edited away. That accountability is the core of the seat.",
+      "sKo": "고쳐서 지울 수 없는, 사람과 자본에 대한 결과를 짊어지십니다. 그 책임이 그 자리의 핵심입니다."
+    },
+    {
+      "d": "M",
+      "en": "Board members, my team, or partners come to me, rather than to whoever holds the title, because of trust built over time.",
+      "ko": "이사회 구성원이나 제 팀이나 파트너가 직함을 가진 아무나가 아니라, 오랜 시간 쌓인 신뢰 때문에 저를 찾습니다.",
+      "fEn": "Named trust in the boardroom",
+      "fKo": "이사회에서의 이름 있는 신뢰",
+      "whyEn": "Anonymous, interchangeable leadership is bought by price. Leadership sought by name is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 리더십은 가격으로 삽니다. 이름으로 찾는 리더십은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named people — board, team, partners — so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
+      "actKo": "이번 분기에 이사회와 팀과 파트너 중 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오.",
+      "sEn": "People seek your judgment by name. That trust compounds when it is verified over time and under pressure.",
+      "sKo": "사람들이 이름으로 그분의 판단을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다."
+    },
+    {
+      "d": "M",
+      "en": "Good executive work requires reading unspoken context: board politics, team morale, timing, and what is not in the papers.",
+      "ko": "좋은 임원의 일은 이사회의 정치와 팀의 사기와 타이밍과 자료에 없는 것 같은 말해지지 않은 맥락을 읽어야 합니다.",
+      "fEn": "Reading the board and the team",
+      "fKo": "이사회와 팀의 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Reading a room of people with real stakes is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 실제 이해관계를 가진 사람들의 방을 읽는 것은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three board or leadership meetings, write down the unspoken stakes. Afterwards, check what you read correctly.",
+      "actKo": "다음 이사회나 리더십 회의 세 번 전에, 말해지지 않은 이해관계를 적으십시오. 회의 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read boards and teams, not only dashboards. Machines summarise what was said; you hear what was meant.",
+      "sKo": "대시보드만이 아니라 이사회와 팀을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being physically present — on the floor, with the team, in front of customers — changes the quality of the result.",
+      "ko": "현장에서, 팀과 함께, 고객 앞에서 몸으로 직접 있는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Executive presence in person",
+      "fKo": "직접 함께하는 임원의 현존",
+      "whyEn": "Little of your value currently requires your presence. An executive who is known in person by the people who carry the work builds trust no dashboard can enter.",
+      "whyKo": "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 일을 짊어지는 사람들에게 직접 알려진 임원은 어떤 대시보드도 들어올 수 없는 신뢰를 세웁니다.",
+      "actEn": "Add one in-person act of service to your week, for a named person on your team, that no file could replace.",
+      "actKo": "파일이 대신할 수 없는, 팀의 이름 있는 사람을 위한 대면 섬김 하나를 한 주에 더하십시오.",
+      "sEn": "Your presence itself carries value. Embodied leadership is among the last things automation can reach.",
+      "sKo": "직접 계시는 것 자체가 가치를 지니십니다. 몸으로 하는 리더십은 자동화가 가장 마지막에 닿는 것 중 하나입니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I introduced a new tool or method and it produced a real result in my organisation.",
+      "ko": "지난 12개월 안에 새로운 도구나 방법을 도입했고, 그것이 제 조직에서 실제 결과를 냈습니다.",
+      "fEn": "Learning deployed in the organisation",
+      "fKo": "조직에 배치된 학습",
+      "whyEn": "The half-life of a fixed playbook is shrinking. A deployed learning cycle in the last year is evidence you can lead the next one.",
+      "whyKo": "고정된 운영 방식의 반감기는 짧아지고 있습니다. 지난 1년의 배치된 학습 사이클은 다음 사이클도 이끌 수 있다는 증거입니다.",
+      "actEn": "Choose one workflow adjacent to your team's exposed tasks, redesign it with AI under human verification over four weeks, and report hours and quality.",
+      "actKo": "팀의 노출 과제와 인접한 업무 흐름 하나를 골라, 인간의 검증 아래 AI로 네 주 동안 재설계하고 시간과 품질을 보고하십시오.",
+      "sEn": "You have a recent, deployed learning cycle. That is evidence, not hope, that you can lead adaptation.",
+      "sKo": "최근에 배치된 학습 사이클이 있습니다. 그것은 적응을 이끌 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "I could cover my essential costs for at least six months without my main income, and my compensation is not my only asset.",
+      "ko": "주 수입이 없어도 최소 6개월 동안 필수 비용을 감당할 수 있으며, 보상이 제 유일한 자산은 아닙니다.",
+      "fEn": "Executive financial buffer",
+      "fKo": "임원의 재정 완충",
+      "whyEn": "Exposure at the top is survivable with a buffer and dangerous without one. Reserves buy the freedom to tell the board the truth.",
+      "whyKo": "정상에서의 노출은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 비상자금은 이사회에 진실을 말할 자유를 삽니다.",
+      "actEn": "Map essential costs honestly and automate a reserve transfer this week, however the compensation is structured.",
+      "actKo": "필수 비용을 정직하게 지도 그리고, 보상 구조가 어떻든 이번 주에 비상자금 자동 이체를 설정하십시오.",
+      "sEn": "You have a buffer. It buys you the one thing executive honesty requires: freedom from panic.",
+      "sKo": "완충이 있습니다. 그것은 임원의 정직함에 필요한 단 하나, 공포로부터의 자유를 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "Other organisations, boards, or clients would pay for my judgment if I left this seat.",
+      "ko": "이 자리를 떠나면 다른 조직이나 이사회나 고객이 제 판단에 돈을 낼 것입니다.",
+      "fEn": "Optionality beyond this seat",
+      "fKo": "이 자리 너머의 선택지",
+      "whyEn": "A single buyer for your judgment is a single point of failure. A second market, even a small one, changes every negotiation and every shock.",
+      "whyKo": "판단의 구매자가 하나뿐이면 실패 지점도 하나입니다. 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
+      "actEn": "Interview five potential buyers of your judgment outside this organisation. Ask what decision they would pay to have tested this quarter.",
+      "actKo": "이 조직 밖에서 그분의 판단을 살 수 있는 사람 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 시험받고 싶은 결정이 무엇인지 물으십시오.",
+      "sEn": "A market beyond this seat exists. Optionality is quiet power at the top.",
+      "sKo": "이 자리 너머의 시장이 있습니다. 선택지는 정상에서 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my leadership — fellow executives, a mentor, or a board member — challenge me honestly and hold me to commitments I make.",
+      "ko": "제 리더십을 아는 사람들, 곧 동료 임원이나 멘토나 이사회 구성원이 정직하게 도전하고 제가 한 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable executive community",
+      "fKo": "임원을 붙드는 공동체",
+      "whyEn": "Private resolve decays; witnessed commitment holds. Formation at the top, like verification, needs other eyes.",
+      "whyKo": "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 정상에서의 형성은 검증처럼 다른 눈이 필요합니다.",
+      "actEn": "Ask one person who knows your leadership to review your 30-day plan and check your fruit at the end of the month.",
+      "actKo": "리더십을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged by people who watch your leadership. That community is a survival asset, not a luxury.",
+      "sKo": "리더십을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ],
+  "owner": [
+    {
+      "d": "E",
+      "en": "What I sell is mostly delivered as files, listings, or online orders that never require me to be there.",
+      "ko": "제가 파는 것은 대부분 파일이나 상품 등록이나 온라인 주문으로 전달되며, 제가 그 자리에 있을 필요가 없습니다.",
+      "fEn": "File-and-listing sales",
+      "fKo": "파일과 등록뿐인 판매",
+      "whyEn": "Anything sold entirely through a screen competes with every seller on earth and with models that draft listings for free. Presence and trust are what a listing cannot copy.",
+      "whyKo": "화면을 통해서만 팔리는 것은 지구상의 모든 판매자와, 등록 글을 공짜로 써 주는 모델과 경쟁합니다. 직접 함께 있음과 신뢰는 등록 글이 복사할 수 없는 것입니다.",
+      "actEn": "Attach your name to verification and service: be the owner who checks quality, answers personally, and is known in the room where the work is used.",
+      "actKo": "검증과 섬김에 이름을 거십시오. 품질을 확인하고 직접 답하며, 일이 쓰이는 자리에서 알려진 사업자가 되십시오."
+    },
+    {
+      "d": "E",
+      "en": "Another shop, freelancer, or platform seller could offer my customers about the same quality within a few weeks.",
+      "ko": "다른 가게나 프리랜서나 플랫폼 판매자가 몇 주 안에 제 고객에게 비슷한 품질을 제공할 수 있습니다.",
+      "fEn": "Interchangeable offer",
+      "fKo": "교체 가능한 제안",
+      "whyEn": "When quality does not depend on who sells it, the offer competes on price, and the machine-assisted seller is cheaper than any person.",
+      "whyKo": "품질이 누가 파느냐에 달려 있지 않으면 제안은 가격으로 경쟁하게 되고, 기계의 도움을 받는 판매자는 어떤 사람보다 쌉니다.",
+      "actEn": "Build one asset a competitor cannot download: named regulars, a record of verified results, or judgment in a niche you know deeply.",
+      "actKo": "경쟁자가 내려받을 수 없는 자산 하나를 세우십시오. 이름 있는 단골, 검증된 결과의 기록, 또는 깊이 아는 좁은 분야에서의 판단력입니다."
+    },
+    {
+      "d": "E",
+      "en": "My business runs mainly on recorded customer data, reviews, and patterns from past sales.",
+      "ko": "제 사업은 주로 기록된 고객 데이터와 리뷰와 과거 판매의 패턴으로 운영됩니다.",
+      "fEn": "Pattern-based business",
+      "fKo": "패턴 기반 사업",
+      "whyEn": "Recorded data plus recurring patterns is exactly the diet models are trained on. The past, in digital form, is the machine's home ground; the unrecorded customer in front of you is yours.",
+      "whyKo": "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이입니다. 디지털 형태의 과거는 기계의 홈그라운드이고, 눈앞의 기록되지 않은 고객이 그분의 자리입니다.",
+      "actEn": "Go where the data is not: first-hand conversation with customers, unrecorded local context, and needs no review has ever described.",
+      "actKo": "데이터가 없는 곳으로 가십시오. 고객과의 직접 대화와 기록되지 않은 지역 맥락과, 어떤 리뷰도 설명한 적 없는 필요입니다."
+    },
+    {
+      "d": "E",
+      "en": "Errors in my work show up quickly in reviews, refunds, or platform ratings.",
+      "ko": "제 일의 오류는 리뷰나 환불이나 플랫폼 평점에서 빠르게 드러납니다.",
+      "fEn": "Review-visible errors",
+      "fKo": "리뷰에 드러나는 오류",
+      "whyEn": "Where mistakes are cheap to catch, platforms can let machines draft and owners merely check. Where mistakes are costly and hard to see, an owner's judgment stays priced in.",
+      "whyKo": "실수를 잡는 비용이 싸면 플랫폼은 기계가 초안을 쓰고 사업자는 확인만 하게 할 수 있습니다. 실수가 비싸고 보기 어려울 때 사업자의 판단력은 가격 안에 남습니다.",
+      "actEn": "Take responsibility for the errors that are expensive and hard to detect, and tell customers plainly how you catch them.",
+      "actKo": "비싸고 발견하기 어려운 오류에 대한 책임을 맡고, 어떻게 잡는지 고객에게 분명히 말씀하십시오."
+    },
+    {
+      "d": "M",
+      "en": "I personally answer for rent, payroll, and promises to customers whose consequences cannot be undone by editing a file.",
+      "ko": "임대료와 급여와 고객과의 약속처럼, 파일을 고치는 것으로 되돌릴 수 없는 결과에 대해 제가 직접 책임을 집니다.",
+      "fEn": "Owner's irreversible accountability",
+      "fKo": "사업자의 되돌릴 수 없는 책임",
+      "whyEn": "Where someone else carries the consequences, a business is easier to automate away. An owner who answers for real people is a signature no model can sign.",
+      "whyKo": "다른 누군가가 결과를 짊어지는 자리에서는 사업이 자동화로 사라지기 쉽습니다. 실제 사람에 대해 답하는 사업자는 어떤 모델도 서명할 수 없는 서명입니다.",
+      "actEn": "Take one consequential promise each month fully onto your own name, and keep a written record of your reasoning and its fruit.",
+      "actKo": "매달 실제 결과가 따르는 약속 하나를 온전히 그분의 이름 위에 올리고, 근거와 결과를 기록으로 남기십시오.",
+      "sEn": "You carry rent, payroll, and promises that cannot be edited away. That accountability is priced into your business in a way listings never are.",
+      "sKo": "고쳐서 지울 수 없는 임대료와 급여와 약속을 짊어지십니다. 그 책임은 등록 글만으로는 결코 얻을 수 없는 방식으로 사업의 가격 안에 들어갑니다."
+    },
+    {
+      "d": "M",
+      "en": "Regular customers come to me by name, rather than to whoever is cheapest or available, because of a relationship built over time.",
+      "ko": "단골 고객이 가장 싸거나 가능한 아무나가 아니라, 오랜 시간 쌓인 관계 때문에 이름으로 저를 찾습니다.",
+      "fEn": "Named regulars",
+      "fKo": "이름 있는 단골",
+      "whyEn": "Anonymous, interchangeable selling is bought by price. Being sought by name is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 판매는 가격으로 삽니다. 이름으로 찾는 것은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named regulars so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
+      "actKo": "이번 분기에 이름 있는 단골 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오.",
+      "sEn": "Regulars seek you by name. That trust compounds when it is verified over time and under pressure.",
+      "sKo": "단골이 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다."
+    },
+    {
+      "d": "M",
+      "en": "Good work in my business requires reading unspoken context: a regular's situation, the neighbourhood, timing, or emotion.",
+      "ko": "제 사업에서 좋은 일을 하려면 단골의 사정과 동네의 분위기와 타이밍과 감정 같은 말해지지 않은 맥락을 읽어야 합니다.",
+      "fEn": "Reading customers and place",
+      "fKo": "고객과 장소의 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Reading people and a place is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 사람과 장소를 읽는 것은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three important customer conversations, write down the unspoken stakes. Afterwards, check what you read correctly.",
+      "actKo": "다음 중요한 고객 대화 세 번 전에, 말해지지 않은 이해관계를 적으십시오. 대화 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read customers and place, not only data. Machines summarise what was said; you hear what was meant.",
+      "sKo": "데이터만이 아니라 고객과 장소를 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being physically present in the shop, on site, or with customers changes the quality of the result.",
+      "ko": "가게나 현장에서, 또는 고객과 함께 몸으로 직접 있는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Owner's embodied presence",
+      "fKo": "사업자의 몸의 현존",
+      "whyEn": "Little of your value currently requires your presence. Embodied service to named customers builds a business machines cannot enter.",
+      "whyKo": "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 이름 있는 고객을 몸으로 섬기는 일은 기계가 들어올 수 없는 사업을 세웁니다.",
+      "actEn": "Add one in-person act of service to your week, for a named customer, that no listing could replace.",
+      "actKo": "등록 글이 대신할 수 없는, 이름 있는 고객을 위한 대면 섬김 하나를 한 주에 더하십시오.",
+      "sEn": "Your presence itself carries value. Embodied work is among the last things automation can reach.",
+      "sKo": "직접 계시는 것 자체가 가치를 지니십니다. 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I learned a new tool or skill and used it in the real business.",
+      "ko": "지난 12개월 안에 새로운 도구나 기술을 배워 실제 사업에 사용했습니다.",
+      "fEn": "Learning used in the business",
+      "fKo": "사업에 쓰인 학습",
+      "whyEn": "The half-life of a fixed way of selling is shrinking. A demonstrated learning cycle in the last year is evidence you can run the next one.",
+      "whyKo": "고정된 판매 방식의 반감기는 짧아지고 있습니다. 지난 1년의 학습 사이클은 다음 사이클도 돌릴 수 있다는 증거입니다.",
+      "actEn": "Choose one skill adjacent to your exposed tasks, learn it in public over four weeks, and ship a real offer with it.",
+      "actKo": "노출된 일과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 실제 제안을 내십시오.",
+      "sEn": "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt again.",
+      "sKo": "최근에 완성한 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "If sales stopped, I could cover rent, payroll, and essential costs for at least three months.",
+      "ko": "매출이 멈춰도 최소 3개월 동안 임대료와 급여와 필수 비용을 감당할 수 있습니다.",
+      "fEn": "Business cash buffer",
+      "fKo": "사업 현금 완충",
+      "whyEn": "Exposure is survivable with a buffer and dangerous without one. Cash reserves buy the time that redesign requires.",
+      "whyKo": "노출은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 현금 비상자금은 재설계에 필요한 시간을 삽니다.",
+      "actEn": "Open a separate reserve account this week and automate a first transfer, however small. Then map fixed costs honestly.",
+      "actKo": "이번 주에 별도의 비상자금 계좌를 열고, 아무리 작아도 첫 자동 이체를 설정하십시오. 그다음 고정비를 정직하게 지도 그리십시오.",
+      "sEn": "You have a buffer. It buys you the one thing redesign requires: time without panic.",
+      "sKo": "완충이 있습니다. 그것은 재설계에 필요한 단 하나, 공포 없는 시간을 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "Customers beyond my main client or main sales channel would pay for what I offer.",
+      "ko": "주요 고객이나 주요 판매 채널 밖의 고객이 제가 제안하는 것에 돈을 낼 것입니다.",
+      "fEn": "Optionality beyond one channel",
+      "fKo": "한 채널 너머의 선택지",
+      "whyEn": "A single channel or client is a single point of failure. A second market, even a small one, changes every negotiation and every shock.",
+      "whyKo": "채널이나 고객이 하나뿐이면 실패 지점도 하나입니다. 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
+      "actEn": "Interview five potential customers outside your main channel. Ask what problem they would pay to have solved this quarter.",
+      "actKo": "주요 채널 밖의 잠재 고객 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오.",
+      "sEn": "A market beyond your main channel exists. Optionality is quiet power for an owner.",
+      "sKo": "주요 채널 너머의 시장이 있습니다. 선택지는 사업자에게 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my business and see my numbers challenge me honestly and hold me to commitments I make.",
+      "ko": "제 사업을 알고 숫자를 보는 사람들이 정직하게 도전하고 제가 한 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable owner community",
+      "fKo": "사업자를 붙드는 공동체",
+      "whyEn": "Private resolve decays; witnessed commitment holds. Formation, like verification, needs other eyes — especially on the numbers.",
+      "whyKo": "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 형성은 검증처럼 다른 눈이 필요하며, 숫자에서는 더욱 그렇습니다.",
+      "actEn": "Ask one person who knows your business to review your 30-day plan and check your fruit at the end of the month.",
+      "actKo": "사업을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged by people who watch your business. That community is a survival asset, not a luxury.",
+      "sKo": "사업을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ],
+  "global": [
+    {
+      "d": "E",
+      "en": "My work or study is delivered as files across time zones, to people I may never meet in person.",
+      "ko": "제 일이나 공부는 시간대를 건너 파일로 전달되며, 직접 만날 일이 없을 수도 있는 사람들에게 갑니다.",
+      "fEn": "Asynchronous file delivery",
+      "fKo": "비동기 파일 전달",
+      "whyEn": "Anything delivered entirely as a file across time zones competes with every seller on earth and with models that draft for free. Verified judgment and live trust are what a file cannot copy.",
+      "whyKo": "시간대를 건너 파일로만 전달되는 것은 지구상의 모든 판매자와, 공짜로 초안을 써 주는 모델과 경쟁합니다. 검증된 판단과 살아 있는 신뢰는 파일이 복사할 수 없는 것입니다.",
+      "actEn": "Attach your name to verification and live presence: be the person who checks, answers on a call, and signs the work across the time zone.",
+      "actKo": "검증과 실시간 현존에 이름을 거십시오. 확인하고, 통화에서 답하고, 시간대를 건너 일에 서명하는 사람이 되십시오."
+    },
+    {
+      "d": "E",
+      "en": "Another person in another country, given my files and instructions, could deliver similar quality within a few weeks.",
+      "ko": "다른 나라의 다른 사람이 제 파일과 지침을 받으면 몇 주 안에 비슷한 품질을 전달할 수 있습니다.",
+      "fEn": "Global substitutability",
+      "fKo": "전 세계적 대체 가능성",
+      "whyEn": "When quality does not depend on who does the work, the work competes on global price, and the machine-assisted competitor is cheaper than any person.",
+      "whyKo": "품질이 누가 하느냐에 달려 있지 않으면 일은 전 세계 가격으로 경쟁하게 되고, 기계의 도움을 받는 경쟁자는 어떤 사람보다 쌉니다.",
+      "actEn": "Build one asset a distant substitute cannot download: named trust across borders, verified results, or judgment in a niche you know deeply.",
+      "actKo": "먼 곳의 대체자가 내려받을 수 없는 자산 하나를 세우십시오. 국경을 건넌 이름 있는 신뢰, 검증된 결과, 또는 깊이 아는 좁은 분야에서의 판단력입니다."
+    },
+    {
+      "d": "E",
+      "en": "My work draws mainly on platform data, recorded content, and patterns from past online cases.",
+      "ko": "제 일은 주로 플랫폼 데이터와 기록된 콘텐츠와 과거 온라인 사례의 패턴에 기대고 있습니다.",
+      "fEn": "Platform-pattern work",
+      "fKo": "플랫폼 패턴 기반 일",
+      "whyEn": "Recorded data plus recurring patterns is exactly the diet models are trained on, and platforms own the archive. Unrecorded context in real communities is where you stand apart.",
+      "whyKo": "기록된 데이터와 반복되는 패턴은 정확히 모델이 훈련받는 먹이이며, 보관소는 플랫폼이 소유합니다. 실제 공동체의 기록되지 않은 맥락이 그분이 구별되는 자리입니다.",
+      "actEn": "Go where the platform data is not: first-hand conversation in real communities, unrecorded context, and needs no dashboard describes.",
+      "actKo": "플랫폼 데이터가 없는 곳으로 가십시오. 실제 공동체에서의 직접 대화와 기록되지 않은 맥락과, 어떤 대시보드도 설명하지 못하는 필요입니다."
+    },
+    {
+      "d": "E",
+      "en": "Errors in my output are detected quickly by platform ratings, automatic checks, or clients in another time zone.",
+      "ko": "제 결과물의 오류는 플랫폼 평점이나 자동 검사나 다른 시간대의 고객이 빠르게 발견합니다.",
+      "fEn": "Platform-detected errors",
+      "fKo": "플랫폼이 탐지하는 오류",
+      "whyEn": "Where mistakes are cheap to catch, platforms can let machines draft and people merely check, across every time zone at once. Where mistakes are costly and hard to see, human judgment stays priced in.",
+      "whyKo": "실수를 잡는 비용이 싸면 플랫폼은 모든 시간대에서 한꺼번에 기계가 초안을 쓰고 사람은 확인만 하게 할 수 있습니다. 실수가 비싸고 보기 어려울 때 인간의 판단력은 가격 안에 남습니다.",
+      "actEn": "Take responsibility for the errors that are expensive and hard to detect, and show clients plainly how you catch them.",
+      "actKo": "비싸고 발견하기 어려운 오류에 대한 책임을 맡고, 어떻게 잡는지 고객에게 분명히 보여 주십시오."
+    },
+    {
+      "d": "M",
+      "en": "I personally answer across borders for promises whose consequences cannot be undone by editing a file.",
+      "ko": "파일을 고치는 것으로 되돌릴 수 없는 약속에 대해 국경을 건너 제가 직접 책임을 집니다.",
+      "fEn": "Cross-border accountability",
+      "fKo": "국경을 건넌 책임",
+      "whyEn": "Where someone else carries the consequences, online work is easy to automate or outsource. A name that answers across borders is a signature no model can sign.",
+      "whyKo": "다른 누군가가 결과를 짊어지는 자리에서는 온라인 일이 자동화되거나 외주로 넘어가기 쉽습니다. 국경을 건너 답하는 이름은 어떤 모델도 서명할 수 없는 서명입니다.",
+      "actEn": "Take one consequential promise each month fully onto your own name, and keep a written record of your reasoning and its fruit.",
+      "actKo": "매달 실제 결과가 따르는 약속 하나를 온전히 그분의 이름 위에 올리고, 근거와 결과를 기록으로 남기십시오.",
+      "sEn": "You carry consequences across borders that cannot be edited away. That accountability is priced into your work in a way files never are.",
+      "sKo": "고쳐서 지울 수 없는, 국경을 건넌 결과를 짊어지십니다. 그 책임은 파일만으로는 결코 얻을 수 없는 방식으로 일의 가격 안에 들어갑니다."
+    },
+    {
+      "d": "M",
+      "en": "Clients, students, or partners in other places come to me by name, despite the time difference, because of trust built over time.",
+      "ko": "다른 곳의 고객이나 학생이나 파트너가 시차에도 불구하고, 오랜 시간 쌓인 신뢰 때문에 이름으로 저를 찾습니다.",
+      "fEn": "Named trust across time zones",
+      "fKo": "시간대를 건넌 이름 있는 신뢰",
+      "whyEn": "Anonymous, interchangeable online work is bought by price. Work sought by name across time zones is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 온라인 일은 가격으로 삽니다. 시간대를 건너 이름으로 찾는 일은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named people across your time zones so well this quarter that they would notice your absence, and ask each what only you seem to notice.",
+      "actKo": "이번 분기에 시간대를 건너 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오.",
+      "sEn": "People seek you by name across time zones. That trust compounds when it is verified over time and under pressure.",
+      "sKo": "사람들이 시간대를 건너 이름으로 그분을 찾습니다. 그 신뢰는 시간과 압박 속에서 검증될 때 복리로 자랍니다."
+    },
+    {
+      "d": "M",
+      "en": "Good work online requires reading unspoken context across cultures and languages: what is meant, not only what is written.",
+      "ko": "온라인에서 좋은 일을 하려면 문화와 언어를 건너 말해지지 않은 맥락, 곧 쓰인 것만이 아니라 뜻한 것을 읽어야 합니다.",
+      "fEn": "Reading across cultures",
+      "fKo": "문화를 건넌 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Reading what people mean across cultures is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 문화를 건너 사람들이 뜻한 것을 읽는 것은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three important calls across cultures, write down the unspoken stakes. Afterwards, check what you read correctly.",
+      "actKo": "문화를 건너는 다음 중요한 통화 세 번 전에, 말해지지 않은 이해관계를 적으십시오. 통화 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read people across cultures, not only messages. Machines translate what was said; you hear what was meant.",
+      "sKo": "메시지만이 아니라 문화를 건너 사람을 읽으십니다. 기계는 말해진 것을 번역하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being live and present — on a call, in a class, face to face on screen — changes the quality of the result.",
+      "ko": "통화나 수업에서 화면으로 얼굴을 마주하며 실시간으로 함께 있는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Live presence online",
+      "fKo": "온라인 실시간 현존",
+      "whyEn": "Little of your value currently requires your live presence. Real-time service to named people builds trust that asynchronous files cannot enter.",
+      "whyKo": "지금은 그분의 실시간 현존이 필요한 가치가 적습니다. 이름 있는 사람을 실시간으로 섬기는 일은 비동기 파일이 들어올 수 없는 신뢰를 세웁니다.",
+      "actEn": "Add one live act of service to your week, for a named person in another time zone, that no file could replace.",
+      "actKo": "파일이 대신할 수 없는, 다른 시간대의 이름 있는 사람을 위한 실시간 섬김 하나를 한 주에 더하십시오.",
+      "sEn": "Your live presence itself carries value. Real-time work is among the last things automation can reach.",
+      "sKo": "실시간 현존 자체가 가치를 지니십니다. 실시간 일은 자동화가 가장 마지막에 닿는 것 중 하나입니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I learned a new tool or skill and used it in real online work or study.",
+      "ko": "지난 12개월 안에 새로운 도구나 기술을 배워 실제 온라인 일이나 공부에 사용했습니다.",
+      "fEn": "Learning used online",
+      "fKo": "온라인에 쓰인 학습",
+      "whyEn": "The half-life of a fixed online skill set is shrinking. A demonstrated learning cycle in the last year is evidence you can run the next one.",
+      "whyKo": "고정된 온라인 기술 묶음의 반감기는 짧아지고 있습니다. 지난 1년의 학습 사이클은 다음 사이클도 돌릴 수 있다는 증거입니다.",
+      "actEn": "Choose one skill adjacent to your exposed tasks, learn it in public over four weeks, and ship something real with it.",
+      "actKo": "노출된 일과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 실제 결과물을 내십시오.",
+      "sEn": "You have a recent, completed learning cycle. That is evidence, not hope, that you can adapt again.",
+      "sKo": "최근에 완성한 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "If one platform or one country's income stopped, I could cover essential costs for at least three months.",
+      "ko": "한 플랫폼이나 한 나라에서의 수입이 멈춰도 최소 3개월 동안 필수 비용을 감당할 수 있습니다.",
+      "fEn": "Buffer across platforms and currencies",
+      "fKo": "플랫폼과 통화를 건넌 완충",
+      "whyEn": "Exposure is survivable with a buffer and dangerous without one, and a single platform or currency is a single point of failure. Reserves buy redesign time.",
+      "whyKo": "노출은 완충이 있으면 견딜 수 있고 없으면 위험하며, 플랫폼이나 통화가 하나뿐이면 실패 지점도 하나입니다. 비상자금은 재설계할 시간을 삽니다.",
+      "actEn": "Open a separate reserve account this week and automate a first transfer, however small. Then map essential costs and payment routes honestly.",
+      "actKo": "이번 주에 별도의 비상자금 계좌를 열고, 아무리 작아도 첫 자동 이체를 설정하십시오. 그다음 필수 비용과 결제 경로를 정직하게 지도 그리십시오.",
+      "sEn": "You have a buffer across platforms. It buys you the one thing transition requires: time to redesign without panic.",
+      "sKo": "플랫폼을 건넌 완충이 있습니다. 그것은 전환에 필요한 단 하나, 공포 없이 재설계할 시간을 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "People beyond my main platform or main market would pay for something I can do, in more than one country.",
+      "ko": "주요 플랫폼이나 주요 시장 밖의 사람들이, 한 나라를 넘어, 제가 할 수 있는 일에 돈을 낼 것입니다.",
+      "fEn": "Optionality across markets",
+      "fKo": "시장을 건넌 선택지",
+      "whyEn": "A single platform or market is a single point of failure. A second market, even a small one in another country, changes every negotiation and every shock.",
+      "whyKo": "플랫폼이나 시장이 하나뿐이면 실패 지점도 하나입니다. 다른 나라의 작은 두 번째 시장이라도 모든 협상과 모든 충격을 바꿉니다.",
+      "actEn": "Interview five potential buyers outside your main platform and market. Ask what problem they would pay to have solved this quarter.",
+      "actKo": "주요 플랫폼과 시장 밖의 잠재 구매자 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오.",
+      "sEn": "A market beyond your main platform exists. Optionality across borders is quiet power.",
+      "sKo": "주요 플랫폼 너머의 시장이 있습니다. 국경을 건넌 선택지는 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my work across time zones — a mentor or an online community — challenge me honestly and hold me to commitments I make.",
+      "ko": "시간대를 건너 제 일을 아는 사람들, 곧 멘토나 온라인 공동체가 정직하게 도전하고 제가 한 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable community across time zones",
+      "fKo": "시간대를 건넌 공동체",
+      "whyEn": "Private resolve decays, and isolation online decays it faster. Witnessed commitment holds; formation needs other eyes, even across time zones.",
+      "whyKo": "혼자만의 결심은 썩고, 온라인의 고립은 그것을 더 빨리 썩게 합니다. 증인이 있는 약속은 버티며, 형성은 시간대를 건너서라도 다른 눈이 필요합니다.",
+      "actEn": "Ask one person who knows your work to review your 30-day plan and check your fruit at the end of the month, on a live call.",
+      "actKo": "일을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 실시간 통화로 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged across time zones. That community is a survival asset, not a luxury.",
+      "sKo": "시간대를 건너 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ],
+  "transition": [
+    {
+      "d": "E",
+      "en": "The work I know best was mostly delivered as files and documents that could be sent without me being there.",
+      "ko": "제가 가장 잘 아는 일은 대부분 제가 없어도 보낼 수 있는 파일과 문서로 전달되었습니다.",
+      "fEn": "File-borne past work",
+      "fKo": "파일로 전달된 지난 일",
+      "whyEn": "Anything that lived entirely on a screen can be imitated at near-zero cost. A next direction built only on file production competes with the model on its home ground.",
+      "whyKo": "화면 안에만 살았던 것은 거의 공짜로 흉내 낼 수 있습니다. 파일 생산만으로 세운 다음 방향은 모델의 홈그라운드에서 모델과 경쟁합니다.",
+      "actEn": "Attach your name to verification and presence in the next direction: be the person who checks, signs, and answers in the room.",
+      "actKo": "다음 방향에서는 검증과 현존에 이름을 거십시오. 확인하고 서명하고 그 자리에서 답하는 사람이 되십시오."
+    },
+    {
+      "d": "E",
+      "en": "Another person with a similar history could offer employers or clients about the same quality within a few weeks.",
+      "ko": "비슷한 이력을 가진 다른 사람이 몇 주 안에 고용주나 고객에게 비슷한 품질을 제공할 수 있습니다.",
+      "fEn": "Interchangeable history",
+      "fKo": "교체 가능한 이력",
+      "whyEn": "When quality does not depend on who does the work, the work competes on price, and the machine-assisted competitor is cheaper than any person.",
+      "whyKo": "품질이 누가 하느냐에 달려 있지 않으면 일은 가격으로 경쟁하게 되고, 기계의 도움을 받는 경쟁자는 어떤 사람보다 쌉니다.",
+      "actEn": "Build one asset a similar history cannot download: named relationships, verified recent results, or judgment in a niche you know deeply.",
+      "actKo": "비슷한 이력이 내려받을 수 없는 자산 하나를 세우십시오. 이름 있는 관계, 검증된 최근 결과, 또는 깊이 아는 좁은 분야에서의 판단력입니다."
+    },
+    {
+      "d": "E",
+      "en": "My plan for what is next draws mainly on patterns from my past roles and past cases.",
+      "ko": "다음에 대한 제 계획은 주로 지난 역할과 과거 사례의 패턴에 기대고 있습니다.",
+      "fEn": "Past-pattern planning",
+      "fKo": "과거 패턴 중심 계획",
+      "whyEn": "Recorded patterns from the past are exactly what models are trained on. A direction copied from the archive competes with the machine; a direction tested in new situations does not.",
+      "whyKo": "과거의 기록된 패턴은 정확히 모델이 훈련받는 것입니다. 보관소에서 복사한 방향은 기계와 경쟁하고, 새로운 상황에서 시험된 방향은 그렇지 않습니다.",
+      "actEn": "Go where your archive is not: a new setting, unrecorded context, and people whose problem no past case describes.",
+      "actKo": "그분의 보관소가 없는 곳으로 가십시오. 새로운 환경과 기록되지 않은 맥락과, 어떤 과거 사례도 설명하지 못하는 문제를 가진 사람들입니다."
+    },
+    {
+      "d": "E",
+      "en": "Gaps and weaknesses in my history are easy for screening software or a reviewer to spot quickly.",
+      "ko": "제 이력의 공백과 약점은 심사 소프트웨어나 검토자가 빠르게 발견하기 쉽습니다.",
+      "fEn": "Easily screened gaps",
+      "fKo": "쉽게 심사되는 공백",
+      "whyEn": "Where weaknesses are cheap to screen, filters decide before a person ever meets you. Evidence judged by a named human is how a transition escapes the filter.",
+      "whyKo": "약점을 심사하는 비용이 싸면, 사람을 만나기도 전에 필터가 결정합니다. 이름 있는 사람이 판단하는 증거가 전환이 필터를 벗어나는 길입니다.",
+      "actEn": "Produce one piece of recent, verified work and put it in front of a named person who can judge it, rather than only into application portals.",
+      "actKo": "최근의 검증된 결과물 하나를 만들어, 지원 포털에만 넣지 말고 판단할 수 있는 이름 있는 사람 앞에 놓으십시오."
+    },
+    {
+      "d": "M",
+      "en": "Even between roles, I personally answer for decisions about family, money, and direction that cannot be undone by editing a file.",
+      "ko": "역할과 역할 사이에서도, 가족과 돈과 방향에 관한, 파일을 고치는 것으로 되돌릴 수 없는 결정에 대해 제가 직접 책임을 집니다.",
+      "fEn": "Accountability between roles",
+      "fKo": "역할 사이에서의 책임",
+      "whyEn": "A title can pause; accountability does not. The consequences you still carry are a signature no model can sign, and they are the seed of the next role.",
+      "whyKo": "직함은 멈출 수 있어도 책임은 멈추지 않습니다. 여전히 짊어지는 결과는 어떤 모델도 서명할 수 없는 서명이며, 다음 역할의 씨앗입니다.",
+      "actEn": "Take one consequential decision this month fully onto your own name, and keep a written record of your reasoning and its fruit.",
+      "actKo": "이번 달에 실제 결과가 따르는 결정 하나를 온전히 그분의 이름 위에 올리고, 근거와 결과를 기록으로 남기십시오.",
+      "sEn": "You still carry consequences that cannot be edited away. That accountability, without a title, is exactly what the next role will trust.",
+      "sKo": "여전히 고쳐서 지울 수 없는 결과를 짊어지십니다. 직함 없이도 지는 그 책임이 바로 다음 역할이 신뢰할 것입니다."
+    },
+    {
+      "d": "M",
+      "en": "Named people still come to me for particular things, rather than to whoever is available, because of a relationship built over time.",
+      "ko": "이름 있는 사람들이 여전히 아무나 가능한 사람이 아니라, 오랜 시간 쌓인 관계 때문에 특정한 일로 저를 찾습니다.",
+      "fEn": "Named trust without a title",
+      "fKo": "직함 없는 이름 있는 신뢰",
+      "whyEn": "Anonymous, interchangeable work is bought by price. Being sought by name, even without a title, is bought by trust, and trust cannot be generated on demand.",
+      "whyKo": "익명의 교체 가능한 일은 가격으로 삽니다. 직함이 없어도 이름으로 찾는 것은 신뢰로 사며, 신뢰는 주문해서 만들 수 없습니다.",
+      "actEn": "Serve five named people so well this quarter that they would notice your absence, and ask each what only you seem to notice. Their answers map your next direction.",
+      "actKo": "이번 분기에 이름 있는 다섯 사람을, 그분이 없으면 알아챌 만큼 잘 섬기십시오. 그리고 각자에게 그분만이 알아채는 것이 무엇인지 물으십시오. 그 답이 다음 방향의 지도가 됩니다.",
+      "sEn": "People seek you by name without a title. That trust is the strongest evidence for where to go next.",
+      "sKo": "사람들이 직함 없이도 이름으로 그분을 찾습니다. 그 신뢰는 다음에 어디로 갈지에 대한 가장 강한 증거입니다."
+    },
+    {
+      "d": "M",
+      "en": "I read unspoken context well: people's situations, timing, emotion, and what is not being said about a change.",
+      "ko": "저는 사람들의 사정과 타이밍과 감정과, 변화에 대해 말해지지 않는 것 같은 맥락을 잘 읽습니다.",
+      "fEn": "Reading people in change",
+      "fKo": "변화 속 사람의 맥락 읽기",
+      "whyEn": "Work needing little context moves to a machine easily. Reading people through change is where imitation fails and presence begins.",
+      "whyKo": "맥락이 거의 필요 없는 일은 기계로 쉽게 옮겨 갑니다. 변화 속의 사람을 읽는 것은 흉내가 실패하고 직접 함께 있음이 시작되는 자리입니다.",
+      "actEn": "Before your next three important conversations about direction, write down the unspoken stakes. Afterwards, check what you read correctly.",
+      "actKo": "방향에 관한 다음 중요한 대화 세 번 전에, 말해지지 않은 이해관계를 적으십시오. 대화 뒤에는 무엇을 정확히 읽었는지 확인하십시오.",
+      "sEn": "You read situations and people, not only postings. Machines summarise what was said; you hear what was meant.",
+      "sKo": "공고만이 아니라 상황과 사람을 읽으십니다. 기계는 말해진 것을 요약하고, 그분은 뜻한 것을 들으십니다."
+    },
+    {
+      "d": "M",
+      "en": "Being physically present to help named people — with my hands, eyes, or voice in the room — changes the quality of the result.",
+      "ko": "손과 눈과 목소리로 직접 그 자리에 있어 이름 있는 사람을 돕는 것이 결과의 품질을 바꿉니다.",
+      "fEn": "Embodied presence between roles",
+      "fKo": "역할 사이에서의 몸의 현존",
+      "whyEn": "Little of your value currently requires your presence. Embodied service to named people, even between roles, builds a livelihood machines cannot enter.",
+      "whyKo": "지금은 그분이 직접 계셔야 하는 가치가 적습니다. 역할과 역할 사이에서도 이름 있는 사람을 몸으로 섬기는 일은 기계가 들어올 수 없는 생계를 세웁니다.",
+      "actEn": "Add one in-person act of service to your week, for a named person, that no file could replace. Let it test a possible direction.",
+      "actKo": "파일이 대신할 수 없는, 이름 있는 사람을 위한 대면 섬김 하나를 한 주에 더하십시오. 그것으로 가능한 방향을 시험하십시오.",
+      "sEn": "Your presence itself carries value. Embodied work is among the last things automation can reach, and it can reveal the next role.",
+      "sKo": "직접 계시는 것 자체가 가치를 지니십니다. 몸으로 하는 일은 자동화가 가장 마지막에 닿는 것 중 하나이며, 다음 역할을 드러낼 수 있습니다."
+    },
+    {
+      "d": "R",
+      "en": "In the last twelve months, I learned a new tool or skill and used it in a real project or pilot.",
+      "ko": "지난 12개월 안에 새로운 도구나 기술을 배워 실제 프로젝트나 파일럿에 사용했습니다.",
+      "fEn": "Learning proven in a pilot",
+      "fKo": "파일럿으로 증명된 학습",
+      "whyEn": "The half-life of a fixed skill set is shrinking. A learning cycle proven in a real pilot is evidence, to yourself and to others, that you can run the next one.",
+      "whyKo": "고정된 기술 묶음의 반감기는 짧아지고 있습니다. 실제 파일럿으로 증명된 학습 사이클은 그분 자신에게도 다른 사람에게도, 다음 사이클을 돌릴 수 있다는 증거입니다.",
+      "actEn": "Choose one skill adjacent to a possible direction, learn it in public over four weeks, and ship a small pilot with it.",
+      "actKo": "가능한 방향과 인접한 기술 하나를 골라 네 주 동안 공개적으로 배우고, 그것으로 작은 파일럿을 내십시오.",
+      "sEn": "You have a recent, proven learning cycle. That is evidence, not hope, that you can adapt again.",
+      "sKo": "최근에 증명된 학습 사이클이 있습니다. 그것은 다시 적응할 수 있다는 희망이 아니라 증거입니다."
+    },
+    {
+      "d": "R",
+      "en": "I could cover my essential costs for at least three months while my income is uncertain.",
+      "ko": "수입이 불확실한 동안에도 최소 3개월 동안 필수 비용을 감당할 수 있습니다.",
+      "fEn": "Buffer during transition",
+      "fKo": "전환기의 재정 완충",
+      "whyEn": "A transition is survivable with a buffer and dangerous without one. Reserves buy the time to choose a direction on evidence, not panic.",
+      "whyKo": "전환은 완충이 있으면 견딜 수 있고 없으면 위험합니다. 비상자금은 공포가 아니라 증거로 방향을 고를 시간을 삽니다.",
+      "actEn": "Map essential costs honestly this week, open a separate reserve account, and automate a first transfer, however small.",
+      "actKo": "이번 주에 필수 비용을 정직하게 지도 그리고, 별도의 비상자금 계좌를 열어 아무리 작아도 첫 자동 이체를 설정하십시오.",
+      "sEn": "You have a buffer. It buys you the one thing a transition requires: time to choose without panic.",
+      "sKo": "완충이 있습니다. 그것은 전환에 필요한 단 하나, 공포 없이 고를 시간을 삽니다."
+    },
+    {
+      "d": "R",
+      "en": "People outside my previous employer or field would pay for something I can do.",
+      "ko": "이전 고용주나 이전 분야 밖의 사람들이 제가 할 수 있는 일에 돈을 낼 것입니다.",
+      "fEn": "Optionality beyond the old field",
+      "fKo": "옛 분야 너머의 선택지",
+      "whyEn": "A single past field is a single point of failure. A second market, even a small paid pilot, changes every negotiation and every shock.",
+      "whyKo": "과거 분야가 하나뿐이면 실패 지점도 하나입니다. 작은 유료 파일럿이라도 두 번째 시장은 모든 협상과 모든 충격을 바꿉니다.",
+      "actEn": "Interview five potential buyers outside your previous field. Ask what problem they would pay to have solved this quarter.",
+      "actKo": "이전 분야 밖의 잠재 구매자 다섯 명을 인터뷰하십시오. 이번 분기에 돈을 내고 해결하고 싶은 문제가 무엇인지 물으십시오.",
+      "sEn": "A market beyond your old field exists. Optionality is quiet power in a transition.",
+      "sKo": "옛 분야 너머의 시장이 있습니다. 선택지는 전환기에 조용한 힘입니다."
+    },
+    {
+      "d": "R",
+      "en": "People who know my situation challenge me honestly and hold me to commitments I make during this transition.",
+      "ko": "제 상황을 아는 사람들이 정직하게 도전하고, 이 전환기 동안 제가 한 약속을 지키도록 붙듭니다.",
+      "fEn": "Accountable community in transition",
+      "fKo": "전환기를 붙드는 공동체",
+      "whyEn": "Private resolve decays; witnessed commitment holds. A transition, like verification, needs other eyes.",
+      "whyKo": "혼자만의 결심은 썩고, 증인이 있는 약속은 버팁니다. 전환은 검증처럼 다른 눈이 필요합니다.",
+      "actEn": "Ask one person who knows your situation to review your 30-day plan and check your fruit at the end of the month.",
+      "actKo": "상황을 아는 사람 한 명에게 30일 계획을 검토하고 월말에 결과를 확인해 달라고 부탁하십시오.",
+      "sEn": "You are known and challenged by people who watch this transition. That community is a survival asset, not a luxury.",
+      "sKo": "이 전환을 지켜보는 사람들에게 알려지고 도전받고 계십니다. 그 공동체는 사치가 아니라 생존 자산입니다."
+    }
+  ]
+};
     var ROLES = [
-      { id: "student", en: "Student", ko: "학생",
-        plan90En: "Prove direction before graduation: one portfolio artefact, judged by someone outside your school, that shows work AI cannot fake.",
-        plan90Ko: "졸업 전에 방향을 증명하십시오. 학교 밖 사람이 판단하는, AI가 위조할 수 없는 일을 보여 주는 포트폴리오 결과물 하나입니다." },
-      { id: "professional", en: "Working professional", ko: "직장인",
-        plan90En: "Bring your employer a redesigned role: the exposed tasks you have handed to AI under your verification, and the judgment work you now own.",
-        plan90Ko: "고용주에게 재설계된 직무를 가져가십시오. 검증 아래 AI에 넘긴 노출 과제와, 이제 그분이 소유한 판단의 일입니다." },
-      { id: "executive", en: "Executive or manager", ko: "임원·관리자",
-        plan90En: "Redesign one team's workflow around human judgment, and report the result, in hours and quality, to whoever signs your budget.",
-        plan90Ko: "한 팀의 업무 흐름을 인간의 판단을 중심으로 재설계하고, 시간과 품질로 결과를 예산 결재자에게 보고하십시오." },
-      { id: "owner", en: "Business owner or self-employed", ko: "자영업자·사업자",
-        plan90En: "Win one paying customer for the redesigned offer, at a price that does not compete with a machine.",
-        plan90Ko: "재설계된 제안으로, 기계와 가격 경쟁하지 않는 가격에, 돈 내는 고객 한 명을 얻으십시오." },
-      { id: "transition", en: "Between roles, or unsure", ko: "전환기이거나 아직 모르겠습니다",
-        plan90En: "Complete ten honest interviews and one small paid pilot, however modest, so the next direction rests on evidence, not anxiety.",
-        plan90Ko: "정직한 인터뷰 열 건과, 아무리 작아도 유료 파일럿 하나를 완성하십시오. 다음 방향이 불안이 아니라 증거 위에 서도록 말입니다." }
-    ];
+  {
+    "id": "student",
+    "en": "Student or youth",
+    "ko": "학생·청소년",
+    "track": "youth",
+    "plan90En": "Prove direction before graduation: one portfolio artefact, judged by someone outside your school, that shows work AI cannot fake.",
+    "plan90Ko": "졸업 전에 방향을 증명하십시오. 학교 밖 사람이 판단하는, AI가 위조할 수 없는 일을 보여 주는 포트폴리오 결과물 하나입니다.",
+    "lensEn": "Read as a student: exposure here describes your coursework and major, not a job you hold. The question is whether your studying is building proof — a portfolio, named trust, real responsibility — that still stands when a model can draft the file.",
+    "lensKo": "학생으로 읽으십시오. 이곳의 노출도는 지금 가진 일자리가 아니라 과제와 전공을 설명합니다. 질문은, 모델이 파일의 초안을 쓸 수 있을 때에도 여전히 서 있는 증거, 곧 포트폴리오와 이름 있는 신뢰와 실제 책임을 공부가 세우고 있는가입니다.",
+    "meansEn": "For a student, read exposure as coursework a model could draft, the moat as named trust and responsibility at school, and readiness as learning velocity, a term of breathing room, and proof judged outside the school gate.",
+    "meansKo": "학생에게는 노출도를 모델이 초안을 쓸 수 있는 과제로, 방패를 학교에서의 이름 있는 신뢰와 책임으로, 준비도를 학습 속도와 한 학기의 여유와 학교 문 밖에서 판단받는 증거로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your timetable and assignment record, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 시간표와 과제 기록으로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your most exposed coursework",
+      "Strengthen your thinnest shield at school",
+      "Prove it outside the school gate"
+    ],
+    "planTitlesKo": [
+      "가장 노출된 과제부터 시작하십시오",
+      "학교에서 가장 얇은 방패를 강화하십시오",
+      "학교 문 밖에서 증명하십시오"
+    ],
+    "planLeadsEn": [
+      "In your coursework this month: ",
+      "At school this month: ",
+      "Before this term ends: "
+    ],
+    "planLeadsKo": [
+      "이번 달 과제에서는 이렇습니다. ",
+      "이번 달 학교에서는 이렇습니다. ",
+      "이번 학기가 끝나기 전에 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of your coursework and major overlap with what AI already does well.",
+      "M": "Higher means named trust, responsibility, context, and presence at school shield your direction.",
+      "R": "Higher means you can command AI, learn fast, and keep studying through a shock."
+    },
+    "domainSubKo": {
+      "E": "높을수록 과제와 전공이 AI가 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 학교에서의 이름 있는 신뢰와 책임과 맥락과 현존이 방향을 지킵니다.",
+      "R": "높을수록 AI를 지휘하고 빠르게 배우며 충격 속에서도 공부를 이어 갈 수 있습니다."
+    },
+    "moduleEn": "Your diagnostic situation is set to the Youth track on the application below; you may change it there if it is wrong.",
+    "moduleKo": "진단 상황이 아래 지원서의 청소년 트랙으로 설정되었습니다. 맞지 않으면 그곳에서 바꾸실 수 있습니다."
+  },
+  {
+    "id": "professional",
+    "en": "Working professional",
+    "ko": "직장인",
+    "track": "professional",
+    "plan90En": "Bring your employer a redesigned role: the exposed tasks you have handed to AI under your verification, and the judgment work you now own.",
+    "plan90Ko": "고용주에게 재설계된 직무를 가져가십시오. 검증 아래 AI에 넘긴 노출 과제와, 이제 그분이 소유한 판단의 일입니다.",
+    "lensEn": "Read as a working professional: exposure describes your current role's task mix. The question is whether you are becoming the person who verifies and owns judgment, or the person whose files a model can draft.",
+    "lensKo": "직장인으로 읽으십시오. 노출도는 지금 직무의 일 구성을 설명합니다. 질문은, 검증하고 판단을 소유하는 사람이 되고 계신지, 아니면 모델이 파일의 초안을 쓸 수 있는 사람이 되고 계신지입니다.",
+    "meansEn": "For a working professional, read exposure as tasks your employer could hand to a model, the moat as accountability and named trust in the role, and readiness as AI command, a financial buffer, and a market beyond your employer.",
+    "meansKo": "직장인에게는 노출도를 고용주가 모델에 넘길 수 있는 일로, 방패를 직무에서의 책임과 이름 있는 신뢰로, 준비도를 AI 지휘와 재정 완충과 고용주 너머의 시장으로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your calendar and your income records, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 일정표와 수입 기록으로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your strongest exposure driver at work",
+      "Strengthen your thinnest shield in the role",
+      "Bring your employer a redesigned role"
+    ],
+    "planTitlesKo": [
+      "직장에서 가장 강한 노출 요인부터 시작하십시오",
+      "직무에서 가장 얇은 방패를 강화하십시오",
+      "고용주에게 재설계된 직무를 가져가십시오"
+    ],
+    "planLeadsEn": [
+      "In your role this month: ",
+      "In your role this month: ",
+      "With your employer this quarter: "
+    ],
+    "planLeadsKo": [
+      "이번 달 직무에서는 이렇습니다. ",
+      "이번 달 직무에서는 이렇습니다. ",
+      "이번 분기에 고용주와 함께 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of your role's task mix overlaps with what AI already does well.",
+      "M": "Higher means accountability, named trust, context, and presence shield your role.",
+      "R": "Higher means you can command AI, learn fast, and withstand a shock to your income."
+    },
+    "domainSubKo": {
+      "E": "높을수록 직무의 일 구성이 AI가 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 책임과 이름 있는 신뢰와 맥락과 현존이 직무를 지킵니다.",
+      "R": "높을수록 AI를 지휘하고 빠르게 배우며 수입의 충격을 견딜 수 있습니다."
+    },
+    "moduleEn": "As a working professional you would train in the Professionals, executives & owners track, redesigning your own role first; that track is set on the application below, and you may change it there if it is wrong.",
+    "moduleKo": "직장인으로서는 직장인·임원·자영업자 트랙에서 먼저 자신의 직무를 재설계하며 훈련하게 됩니다. 그 트랙이 아래 지원서에 설정되었으며, 맞지 않으면 그곳에서 바꾸실 수 있습니다."
+  },
+  {
+    "id": "executive",
+    "en": "Executive or manager",
+    "ko": "임원·관리자",
+    "track": "professional",
+    "plan90En": "Redesign one team's workflow around human judgment, and report the result, in hours and quality, to whoever signs your budget.",
+    "plan90Ko": "한 팀의 업무 흐름을 인간의 판단을 중심으로 재설계하고, 시간과 품질로 결과를 예산 결재자에게 보고하십시오.",
+    "lensEn": "Read as an executive: exposure describes your seat and your organisation's task mix together. The question is whether you lead the redesign of work around human judgment, or wait until the board asks why a model cannot hold your seat.",
+    "lensKo": "임원으로 읽으십시오. 노출도는 그분의 자리와 조직의 일 구성을 함께 설명합니다. 질문은, 인간의 판단을 중심으로 일의 재설계를 이끄시는지, 아니면 모델이 왜 그 자리를 맡을 수 없는지 이사회가 물을 때까지 기다리시는지입니다.",
+    "meansEn": "For an executive, read exposure as decisions and papers a model could draft, the moat as accountability for people and capital and named trust in the boardroom, and readiness as deployed learning, a personal buffer, and a market beyond this seat.",
+    "meansKo": "임원에게는 노출도를 모델이 초안을 쓸 수 있는 결정과 자료로, 방패를 사람과 자본에 대한 책임과 이사회에서의 이름 있는 신뢰로, 준비도를 배치된 학습과 개인 완충과 이 자리 너머의 시장으로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your calendar and your organisation's numbers, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 일정표와 조직의 숫자로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your most exposed executive work",
+      "Strengthen your thinnest shield in the seat",
+      "Redesign one team's workflow and report it"
+    ],
+    "planTitlesKo": [
+      "가장 노출된 임원의 일부터 시작하십시오",
+      "그 자리에서 가장 얇은 방패를 강화하십시오",
+      "한 팀의 업무 흐름을 재설계하고 보고하십시오"
+    ],
+    "planLeadsEn": [
+      "In your seat this month: ",
+      "In your seat this month: ",
+      "With your team and board this quarter: "
+    ],
+    "planLeadsKo": [
+      "이번 달 그 자리에서는 이렇습니다. ",
+      "이번 달 그 자리에서는 이렇습니다. ",
+      "이번 분기에 팀과 이사회와 함께 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of your seat's work overlaps with what AI already does well.",
+      "M": "Higher means accountability for people and capital, boardroom trust, context, and presence shield your seat.",
+      "R": "Higher means you deploy AI, learn fast, and can withstand a shock to seat or income."
+    },
+    "domainSubKo": {
+      "E": "높을수록 그 자리의 일이 AI가 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 사람과 자본에 대한 책임과 이사회의 신뢰와 맥락과 현존이 그 자리를 지킵니다.",
+      "R": "높을수록 AI를 배치하고 빠르게 배우며 자리나 수입의 충격을 견딜 수 있습니다."
+    },
+    "moduleEn": "As an executive you would train in the Professionals, executives & owners track, redesigning your team's work and reporting it to the board; that track is set on the application below, and you may change it there if it is wrong.",
+    "moduleKo": "임원으로서는 직장인·임원·자영업자 트랙에서 팀의 일을 재설계하고 이사회에 보고하며 훈련하게 됩니다. 그 트랙이 아래 지원서에 설정되었으며, 맞지 않으면 그곳에서 바꾸실 수 있습니다."
+  },
+  {
+    "id": "owner",
+    "en": "Business owner or self-employed",
+    "ko": "자영업자·사업자",
+    "track": "professional",
+    "plan90En": "Win one paying customer for the redesigned offer, at a price that does not compete with a machine.",
+    "plan90Ko": "재설계된 제안으로, 기계와 가격 경쟁하지 않는 가격에, 돈 내는 고객 한 명을 얻으십시오.",
+    "lensEn": "Read as an owner: exposure describes your offer and your channels. The question is whether customers are buying a listing a model can draft, or a named owner whose trust, presence, and judgment they cannot download.",
+    "lensKo": "사업자로 읽으십시오. 노출도는 제안과 판매 채널을 설명합니다. 질문은, 고객이 모델이 초안을 쓸 수 있는 등록 글을 사는지, 아니면 내려받을 수 없는 신뢰와 현존과 판단을 가진 이름 있는 사업자를 사는지입니다.",
+    "meansEn": "For an owner, read exposure as sales a platform or model could take, the moat as named regulars and responsibility for rent and payroll, and readiness as cash buffer and a market beyond one channel.",
+    "meansKo": "사업자에게는 노출도를 플랫폼이나 모델이 가져갈 수 있는 판매로, 방패를 이름 있는 단골과 임대료와 급여에 대한 책임으로, 준비도를 현금 완충과 한 채널 너머의 시장으로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your sales and cash records, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 매출과 현금 기록으로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your most exposed offer",
+      "Strengthen your thinnest shield in the business",
+      "Win one paying customer for the redesigned offer"
+    ],
+    "planTitlesKo": [
+      "가장 노출된 제안부터 시작하십시오",
+      "사업에서 가장 얇은 방패를 강화하십시오",
+      "재설계된 제안으로 돈 내는 고객 한 명을 얻으십시오"
+    ],
+    "planLeadsEn": [
+      "In your business this month: ",
+      "In your business this month: ",
+      "With customers this quarter: "
+    ],
+    "planLeadsKo": [
+      "이번 달 사업에서는 이렇습니다. ",
+      "이번 달 사업에서는 이렇습니다. ",
+      "이번 분기에 고객과 함께 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of your offer overlaps with what AI and platforms already do well.",
+      "M": "Higher means named regulars, responsibility, local context, and presence shield your business.",
+      "R": "Higher means you command AI, learn fast, and can withstand a shock to sales."
+    },
+    "domainSubKo": {
+      "E": "높을수록 제안이 AI와 플랫폼이 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 이름 있는 단골과 책임과 지역 맥락과 현존이 사업을 지킵니다.",
+      "R": "높을수록 AI를 지휘하고 빠르게 배우며 매출의 충격을 견딜 수 있습니다."
+    },
+    "moduleEn": "As an owner you would train in the Professionals, executives & owners track, redesigning your offer until a paying customer proves it; that track is set on the application below, and you may change it there if it is wrong.",
+    "moduleKo": "자영업자로서는 직장인·임원·자영업자 트랙에서 돈 내는 고객이 증명할 때까지 제안을 재설계하며 훈련하게 됩니다. 그 트랙이 아래 지원서에 설정되었으며, 맞지 않으면 그곳에서 바꾸실 수 있습니다."
+  },
+  {
+    "id": "global",
+    "en": "Online global learner or worker",
+    "ko": "온라인 글로벌",
+    "track": "global",
+    "plan90En": "Win one client, student, or partner in a second market or time zone for the redesigned offer, judged live by a named person.",
+    "plan90Ko": "재설계된 제안으로 두 번째 시장이나 시간대에서 고객이나 학생이나 파트너 한 명을 얻으십시오. 이름 있는 사람이 실시간으로 판단하게 하십시오.",
+    "lensEn": "Read as an online global learner or worker: exposure describes work delivered as files across time zones and platforms. The question is whether people in more than one market seek your verified judgment by name, or whether a platform and a model can replace the file.",
+    "lensKo": "온라인 글로벌 학습자나 일하는 분으로 읽으십시오. 노출도는 시간대와 플랫폼을 건너 파일로 전달되는 일을 설명합니다. 질문은, 한 시장을 넘어 사람들이 검증된 판단을 이름으로 찾는지, 아니면 플랫폼과 모델이 파일을 대체할 수 있는지입니다.",
+    "meansEn": "For an online global situation, read exposure as asynchronous file work platforms can automate, the moat as named trust and live presence across cultures, and readiness as buffer and buyers beyond one platform or market.",
+    "meansKo": "온라인 글로벌 상황에서는 노출도를 플랫폼이 자동화할 수 있는 비동기 파일 일로, 방패를 문화를 건넌 이름 있는 신뢰와 실시간 현존으로, 준비도를 완충과 한 플랫폼이나 시장 너머의 구매자로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your calendar across time zones and your payment records, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 시간대를 건넌 일정표와 결제 기록으로 실제 한 주를 감사하고 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your most exposed online work",
+      "Strengthen your thinnest shield across time zones",
+      "Prove it in a second market"
+    ],
+    "planTitlesKo": [
+      "가장 노출된 온라인 일부터 시작하십시오",
+      "시간대를 건너 가장 얇은 방패를 강화하십시오",
+      "두 번째 시장에서 증명하십시오"
+    ],
+    "planLeadsEn": [
+      "In your online work this month: ",
+      "Across your time zones this month: ",
+      "In a second market this quarter: "
+    ],
+    "planLeadsKo": [
+      "이번 달 온라인 일에서는 이렇습니다. ",
+      "이번 달 시간대를 건너 이렇습니다. ",
+      "이번 분기에 두 번째 시장에서는 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of your online work overlaps with what AI and platforms already do well.",
+      "M": "Higher means named trust, cross-cultural context, and live presence shield your work.",
+      "R": "Higher means you command AI, learn fast, and can withstand a platform or market shock."
+    },
+    "domainSubKo": {
+      "E": "높을수록 온라인 일이 AI와 플랫폼이 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 이름 있는 신뢰와 문화를 건넌 맥락과 실시간 현존이 일을 지킵니다.",
+      "R": "높을수록 AI를 지휘하고 빠르게 배우며 플랫폼이나 시장의 충격을 견딜 수 있습니다."
+    },
+    "moduleEn": "Your diagnostic situation is set to the Online Global track on the application below; you may change it there if it is wrong.",
+    "moduleKo": "진단 상황이 아래 지원서의 온라인 글로벌 트랙으로 설정되었습니다. 맞지 않으면 그곳에서 바꾸실 수 있습니다."
+  },
+  {
+    "id": "transition",
+    "en": "Between roles, or unsure",
+    "ko": "전환기·모르겠음",
+    "track": "unsure",
+    "plan90En": "Complete ten honest interviews and one small paid pilot, however modest, so the next direction rests on evidence, not anxiety.",
+    "plan90Ko": "정직한 인터뷰 열 건과, 아무리 작아도 유료 파일럿 하나를 완성하십시오. 다음 방향이 불안이 아니라 증거 위에 서도록 말입니다.",
+    "lensEn": "Read in transition: exposure describes the work you know and the plan you are forming, not a verdict on your worth. The question is whether the next direction rests on tested evidence — interviews, a pilot, named trust — or only on patterns from the past.",
+    "lensKo": "전환기로 읽으십시오. 노출도는 아는 일과 세우고 계신 계획을 설명하며, 가치에 대한 판결이 아닙니다. 질문은, 다음 방향이 인터뷰와 파일럿과 이름 있는 신뢰 같은 시험된 증거 위에 서 있는지, 아니면 과거의 패턴 위에만 서 있는지입니다.",
+    "meansEn": "In transition, read exposure as past-pattern work a model could draft, the moat as accountability and named trust you still carry without a title, and readiness as buffer, a proven learning cycle, and buyers beyond the old field.",
+    "meansKo": "전환기에는 노출도를 모델이 초안을 쓸 수 있는 과거 패턴의 일로, 방패를 직함 없이도 여전히 지는 책임과 이름 있는 신뢰로, 준비도를 완충과 증명된 학습 사이클과 옛 분야 너머의 구매자로 읽으십시오.",
+    "cautionEn": "You rated your answers as only roughly accurate, so read this profile as a first sketch, not a measurement. Before acting on it, audit one real week from your calendar and write down what interviews or a small pilot have actually shown, then retake the diagnostic. Gate 1 inside the school begins with exactly that audit.",
+    "cautionKo": "응답의 정확도를 대략적이라고 평가하셨으므로, 이 프로필은 측정이 아니라 첫 스케치로 읽으십시오. 행동하기 전에 일정표로 실제 한 주를 감사하고, 인터뷰나 작은 파일럿이 실제로 보여 준 것을 적고, 다시 진단하십시오. 학교 안 첫 번째 게이트는 정확히 그 감사로 시작합니다.",
+    "planTitlesEn": [
+      "Start with your most exposed past-pattern work",
+      "Strengthen your thinnest shield in transition",
+      "Prove the next direction with evidence"
+    ],
+    "planTitlesKo": [
+      "가장 노출된 과거 패턴의 일부터 시작하십시오",
+      "전환기에서 가장 얇은 방패를 강화하십시오",
+      "증거로 다음 방향을 증명하십시오"
+    ],
+    "planLeadsEn": [
+      "In this transition this month: ",
+      "In this transition this month: ",
+      "With named people this quarter: "
+    ],
+    "planLeadsKo": [
+      "이번 달 이 전환기에서는 이렇습니다. ",
+      "이번 달 이 전환기에서는 이렇습니다. ",
+      "이번 분기에 이름 있는 사람들과 함께 이렇습니다. "
+    ],
+    "domainSubEn": {
+      "E": "Higher means more of the work you know overlaps with what AI already does well.",
+      "M": "Higher means accountability, named trust, context, and presence still shield your direction.",
+      "R": "Higher means you can command AI, learn fast, and withstand an uncertain season."
+    },
+    "domainSubKo": {
+      "E": "높을수록 아는 일이 AI가 이미 잘하는 일과 더 많이 겹칩니다.",
+      "M": "높을수록 책임과 이름 있는 신뢰와 맥락과 현존이 여전히 방향을 지킵니다.",
+      "R": "높을수록 AI를 지휘하고 빠르게 배우며 불확실한 계절을 견딜 수 있습니다."
+    },
+    "moduleEn": "Your diagnostic situation is set to Not sure yet on the application below; you may change it there once your direction is clearer.",
+    "moduleKo": "진단 상황이 아래 지원서의 아직 모르겠습니다로 설정되었습니다. 방향이 분명해지면 그곳에서 바꾸실 수 있습니다."
+  }
+];
+    function buildForm(roleId) {
+      var fitted = ROLE_ITEMS[roleId] || ROLE_ITEMS.transition;
+      var bySlot = {};
+      ROLE_SLOTS.forEach(function (slot, i) { bySlot[slot] = fitted[i]; });
+      return FORM_SLOTS.map(function (slot) { return COMMON_ITEMS[slot] || bySlot[slot]; });
+    }
+    var QUESTIONS = buildForm("transition");
+    function currentRole() { return ROLES[roleIndex === null ? 5 : roleIndex]; }
     var CONFIDENCE = {
       en: ["Rough guess", "Partly accurate", "Mostly accurate", "Very accurate"],
       ko: ["대략적인 추측입니다", "부분적으로 정확합니다", "대체로 정확합니다", "매우 정확합니다"]
@@ -2358,7 +3482,7 @@
     var DIAG_UI = {
       en: { step: function (i, n) { return "Question " + i + " of " + n; },
             roleStep: "Before we begin", roleQ: "Which best describes your situation today?",
-            roleHint: "This does not change your score. It shapes your plan.",
+            roleHint: "Your questions, interpretation, and plan are fitted to this situation. It also sets your track on the application below.",
             confStep: "Last check", confQ: "How accurately do your answers describe your typical week over the last three months?",
             confHint: "Honesty here protects the interpretation.",
             hint: "Think of your typical week over the last three months.",
@@ -2383,7 +3507,7 @@
             } },
       ko: { step: function (i, n) { return n + "문항 중 " + i + "번"; },
             roleStep: "시작하기 전에", roleQ: "오늘의 상황을 가장 잘 설명하는 것은 무엇입니까?",
-            roleHint: "점수는 바뀌지 않습니다. 계획을 빚는 데 쓰입니다.",
+            roleHint: "문항과 해석과 계획이 이 상황에 맞추어집니다. 아래 지원서의 트랙도 함께 설정됩니다.",
             confStep: "마지막 확인", confQ: "답하신 내용이 지난 3개월 동안의 전형적인 한 주를 얼마나 정확히 설명합니까?",
             confHint: "이곳에서의 정직함이 해석을 지킵니다.",
             hint: "지난 3개월 동안의 전형적인 한 주를 떠올리십시오.",
@@ -2451,7 +3575,7 @@
       barEl.setAttribute("aria-valuemax", String(QUESTIONS.length));
       if (phase === "role") {
         stepEl.textContent = ui.roleStep;
-        domainLabelEl.textContent = L === "ko" ? "AI 생존 진단 · 선별형 A" : "AI Survival Diagnostic · Screening Form A";
+        domainLabelEl.textContent = L === "ko" ? "AI 생존 진단 · 선별형 A · 직군 맞춤" : "AI Survival Diagnostic · Screening Form A · Role-fitted";
         qEl.textContent = ui.roleQ;
         hintEl.textContent = ui.roleHint;
         backBtn.disabled = true;
@@ -2466,7 +3590,7 @@
       } else {
         var q = QUESTIONS[current];
         stepEl.textContent = ui.step(current + 1, QUESTIONS.length);
-        domainLabelEl.textContent = ui.domainOf(L === "ko" ? DOMAINS[q.d].nameKo : DOMAINS[q.d].nameEn);
+        domainLabelEl.textContent = ui.domainOf(L === "ko" ? DOMAINS[q.d].nameKo : DOMAINS[q.d].nameEn) + " · " + currentRole()[L];
         qEl.textContent = q[L];
         hintEl.textContent = ui.hint;
         backBtn.disabled = false;
@@ -2482,7 +3606,12 @@
       window.setTimeout(function () { advancing = false; fn(); }, 180);
     }
     function chooseRole(value) {
+      var changed = roleIndex !== value;
       roleIndex = value;
+      QUESTIONS = buildForm(ROLES[value].id);
+      if (changed) { answers = new Array(QUESTIONS.length).fill(null); }
+      var trackSel = document.getElementById("apply-track");
+      if (trackSel) { trackSel.value = ROLES[value].track; }
       advance(function () { phase = "items"; current = 0; renderQuestion(); });
     }
     function choose(value) {
@@ -2569,13 +3698,14 @@
       var band = BANDS[diagResult.bandIndex];
       var type = TYPES[diagResult.typeIndex];
       var d = diagResult.domains;
+      var role = ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex];
       document.getElementById("diag-score-num").textContent = String(diagResult.score);
       document.getElementById("diag-band-title").textContent = L === "ko" ? band.titleKo : band.titleEn;
       document.getElementById("diag-band-text").textContent = L === "ko" ? band.textKo : band.textEn;
       document.getElementById("diag-meter-fill").style.width = diagResult.score + "%";
       document.getElementById("diag-type-title").textContent = L === "ko" ? type.titleKo : type.titleEn;
-      document.getElementById("diag-type-text").textContent = L === "ko" ? type.textKo : type.textEn;
-      document.getElementById("diag-means").textContent = ui.means(d.E, d.M, d.R);
+      document.getElementById("diag-type-text").textContent = (L === "ko" ? type.textKo : type.textEn) + " " + (L === "ko" ? role.lensKo : role.lensEn);
+      document.getElementById("diag-means").textContent = ui.means(d.E, d.M, d.R) + " " + (L === "ko" ? role.meansKo : role.meansEn);
 
       var domainsEl = document.getElementById("diag-domains");
       domainsEl.innerHTML = "";
@@ -2586,7 +3716,7 @@
         name.className = "diag-domain-name";
         name.textContent = L === "ko" ? DOMAINS[key].nameKo : DOMAINS[key].nameEn;
         var sub = document.createElement("small");
-        sub.textContent = L === "ko" ? DOMAINS[key].subKo : DOMAINS[key].subEn;
+        sub.textContent = L === "ko" ? role.domainSubKo[key] : role.domainSubEn[key];
         name.appendChild(sub);
         var bar = document.createElement("div");
         bar.className = "diag-domain-bar";
@@ -2635,11 +3765,10 @@
 
       var planEl = document.getElementById("diag-plan");
       planEl.innerHTML = "";
-      var role = ROLES[diagResult.roleIndex === null ? 4 : diagResult.roleIndex];
       var planBodies = [
-        L === "ko" ? QUESTIONS[diagResult.drivers[0]].actKo : QUESTIONS[diagResult.drivers[0]].actEn,
-        L === "ko" ? QUESTIONS[diagResult.gap].actKo : QUESTIONS[diagResult.gap].actEn,
-        L === "ko" ? role.plan90Ko : role.plan90En
+        (L === "ko" ? role.planLeadsKo[0] : role.planLeadsEn[0]) + (L === "ko" ? QUESTIONS[diagResult.drivers[0]].actKo : QUESTIONS[diagResult.drivers[0]].actEn),
+        (L === "ko" ? role.planLeadsKo[1] : role.planLeadsEn[1]) + (L === "ko" ? QUESTIONS[diagResult.gap].actKo : QUESTIONS[diagResult.gap].actEn),
+        (L === "ko" ? role.planLeadsKo[2] : role.planLeadsEn[2]) + (L === "ko" ? role.plan90Ko : role.plan90En)
       ];
       planBodies.forEach(function (body, idx) {
         var li = document.createElement("li");
@@ -2648,7 +3777,7 @@
         when.textContent = ui.planWhen[idx];
         var cell = document.createElement("div");
         var strong = document.createElement("strong");
-        strong.textContent = ui.planTitles[idx];
+        strong.textContent = L === "ko" ? role.planTitlesKo[idx] : role.planTitlesEn[idx];
         cell.appendChild(strong);
         cell.appendChild(document.createTextNode(body));
         li.appendChild(when); li.appendChild(cell);
@@ -2658,11 +3787,11 @@
       var wd = diagResult.weakestDomain;
       document.getElementById("diag-module-map").innerHTML = ui.moduleMap(
         L === "ko" ? DOMAINS[wd].nameKo : DOMAINS[wd].nameEn,
-        L === "ko" ? DOMAINS[wd].moduleKo : DOMAINS[wd].moduleEn);
+        L === "ko" ? DOMAINS[wd].moduleKo : DOMAINS[wd].moduleEn) + " " + (L === "ko" ? role.moduleKo : role.moduleEn);
 
       var cautionEl = document.getElementById("diag-caution");
       if (diagResult.confidence !== null && diagResult.confidence <= 1) {
-        cautionEl.textContent = ui.caution;
+        cautionEl.textContent = L === "ko" ? role.cautionKo : role.cautionEn;
         cautionEl.classList.add("show");
       } else {
         cautionEl.textContent = "";
@@ -2702,7 +3831,7 @@
       var band = BANDS[diagResult.bandIndex];
       var type = TYPES[diagResult.typeIndex];
       var d = diagResult.domains;
-      var role = ROLES[diagResult.roleIndex === null ? 4 : diagResult.roleIndex];
+      var role = ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex];
       var dateStr = new Date().toISOString().slice(0, 10);
       var lines = [];
       function itemLine(i) {
@@ -2711,22 +3840,22 @@
       }
       if (L === "ko") {
         lines.push("Consuming Fire Institute — AI 생존 진단 전체 분석 보고서");
-        lines.push("선별형 A v2.0 · " + dateStr + " · 상황: " + role.ko +
+        lines.push("선별형 A v2.1 직군 맞춤 양식 · " + dateStr + " · 상황: " + role.ko +
           " · 응답 정확도: " + CONFIDENCE.ko[diagResult.confidence === null ? 2 : diagResult.confidence]);
         lines.push("");
         lines.push("생존 압력 지수: " + diagResult.score + " / 100 (" + band.titleKo + ")");
         lines.push(band.textKo);
         lines.push("");
         lines.push("프로필 유형: " + type.titleKo);
-        lines.push(type.textKo);
+        lines.push(type.textKo + " " + role.lensKo);
         lines.push("");
         lines.push("세 영역 프로필");
-        lines.push("- 과제 노출도: " + d.E + " / 100. " + DOMAINS.E.subKo);
-        lines.push("- 인간적 방패: " + d.M + " / 100. " + DOMAINS.M.subKo);
-        lines.push("- 적응 준비도: " + d.R + " / 100. " + DOMAINS.R.subKo);
+        lines.push("- 과제 노출도: " + d.E + " / 100. " + role.domainSubKo.E);
+        lines.push("- 인간적 방패: " + d.M + " / 100. " + role.domainSubKo.M);
+        lines.push("- 적응 준비도: " + d.R + " / 100. " + role.domainSubKo.R);
         lines.push("");
         lines.push("이 결과를 읽는 법");
-        lines.push(ui.means(d.E, d.M, d.R));
+        lines.push(ui.means(d.E, d.M, d.R) + " " + (L === "ko" ? role.meansKo : role.meansEn));
         lines.push("이것은 일자리를 잃을 확률이 아니고, 다른 사람들과 비교한 백분위도 아니며, 그분의 가치에 대한 판단도 아닙니다. 노출도는 일의 구성을 설명하며, 노출된 일은 대체될 수도 있지만 증강될 수도 있습니다. IMF는 전 세계 고용의 약 40%가 AI에 노출되어 있고 선진국에서는 약 60%에 이르며, 노출된 일의 대략 절반은 대체가 아니라 보완될 가능성이 있다고 추정합니다.");
         lines.push("");
         lines.push("가장 강한 노출 요인");
@@ -2743,9 +3872,9 @@
         lines.push("  대응: " + QUESTIONS[diagResult.gap].actKo);
         lines.push("");
         lines.push("30일 · 60일 · 90일 대응 계획");
-        lines.push(ui.planWhen[0] + " — " + ui.planTitles[0] + ": " + QUESTIONS[diagResult.drivers[0]].actKo);
-        lines.push(ui.planWhen[1] + " — " + ui.planTitles[1] + ": " + QUESTIONS[diagResult.gap].actKo);
-        lines.push(ui.planWhen[2] + " — " + ui.planTitles[2] + ": " + role.plan90Ko);
+        lines.push(ui.planWhen[0] + " — " + role.planTitlesKo[0] + ": " + role.planLeadsKo[0] + QUESTIONS[diagResult.drivers[0]].actKo);
+        lines.push(ui.planWhen[1] + " — " + role.planTitlesKo[1] + ": " + role.planLeadsKo[1] + QUESTIONS[diagResult.gap].actKo);
+        lines.push(ui.planWhen[2] + " — " + role.planTitlesKo[2] + ": " + role.planLeadsKo[2] + role.plan90Ko);
         lines.push("");
         lines.push("문항별 응답 기록");
         QUESTIONS.forEach(function (q, i) {
@@ -2753,28 +3882,28 @@
         });
         lines.push("");
         lines.push("측정 방법과 한계");
-        lines.push("열여덟 문항, 여섯 문항씩 세 영역입니다. 각 영역 점수는 여섯 응답의 평균을 0–100으로 환산한 값입니다. 생존 압력 지수 = 과제 노출도 45% + (100 − 인간적 방패) 30% + (100 − 적응 준비도) 25%의 투명한 정책 가중 합성 점수입니다. 구간(35 미만 낮음, 35–54 보통, 55–74 높음, 75 이상 심각)은 내용 판단으로 정한 잠정적 선별 구간이며 규준이 아닙니다. 규준 표본이 아직 없으므로 백분위를 주장하지 않습니다.");
+        lines.push("열여덟 문항, 여섯 문항씩 세 영역입니다. 각 영역 점수는 여섯 응답의 평균을 0–100으로 환산한 값입니다. 생존 압력 지수 = 과제 노출도 45% + (100 − 인간적 방패) 30% + (100 − 적응 준비도) 25%의 투명한 정책 가중 합성 점수입니다. 구간(35 미만 낮음, 35–54 보통, 55–74 높음, 75 이상 심각)은 내용 판단으로 정한 잠정적 선별 구간이며 규준이 아닙니다. 규준 표본이 아직 없으므로 백분위를 주장하지 않습니다. 여섯 문항은 공통 핵심이고 열두 문항은 고르신 상황에 맞추어져 있으므로, 점수는 직군끼리 직접 비교하거나 서열을 매기거나 함께 평균 내서는 안 됩니다. 양식 사이의 문항 난이도는 아직 보정되거나 동등화되지 않았습니다.");
         lines.push("이것은 최근 약 3개월의 일 구성에 대한 자가 보고 선별 진단입니다. 교육·심리 검사 표준(AERA, APA & NCME, 2014)에 따라 하나의 용도, 곧 무엇을 먼저 다시 설계할지와 형성을 구할지를 결정하는 데만 사용하십시오. 채용이나 해고, 입학이나 서열 매기기에 사용해서는 안 됩니다. 타당화 계획: 영어·한국어 인지 인터뷰, 시범 적용, 내적 일관성 신뢰도와 요인 구조, 측정 동일성과 차별 문항 기능, 검사-재검사 안정성, 90·180·365일 실제 성과와의 대조. 의도적인 재설계 90일 뒤에 다시 진단하십시오.");
         lines.push("");
         lines.push("참고문헌");
       } else {
         lines.push("Consuming Fire Institute — AI Survival Diagnostic, Full Analysis Report");
-        lines.push("Screening Form A v2.0 · " + dateStr + " · Situation: " + role.en +
+        lines.push("Screening Form A v2.1, role-fitted form · " + dateStr + " · Situation: " + role.en +
           " · Response accuracy: " + CONFIDENCE.en[diagResult.confidence === null ? 2 : diagResult.confidence]);
         lines.push("");
         lines.push("Survival Pressure Index: " + diagResult.score + " / 100 (" + band.titleEn + ")");
         lines.push(band.textEn);
         lines.push("");
         lines.push("Profile type: " + type.titleEn);
-        lines.push(type.textEn);
+        lines.push(type.textEn + " " + role.lensEn);
         lines.push("");
         lines.push("Three-domain profile");
-        lines.push("- Task Exposure: " + d.E + " / 100. " + DOMAINS.E.subEn);
-        lines.push("- Human Moat: " + d.M + " / 100. " + DOMAINS.M.subEn);
-        lines.push("- Adaptive Readiness: " + d.R + " / 100. " + DOMAINS.R.subEn);
+        lines.push("- Task Exposure: " + d.E + " / 100. " + role.domainSubEn.E);
+        lines.push("- Human Moat: " + d.M + " / 100. " + role.domainSubEn.M);
+        lines.push("- Adaptive Readiness: " + d.R + " / 100. " + role.domainSubEn.R);
         lines.push("");
         lines.push("How to read this result");
-        lines.push(ui.means(d.E, d.M, d.R));
+        lines.push(ui.means(d.E, d.M, d.R) + " " + (L === "ko" ? role.meansKo : role.meansEn));
         lines.push("It is not a probability that you will lose your job, not a percentile against other people, and not a judgment of your worth. Exposure describes tasks, and exposed tasks can be augmented as well as displaced. The IMF estimates almost 40% of global employment is exposed to AI, rising to about 60% in advanced economies, with roughly half of exposed work potentially complemented rather than replaced.");
         lines.push("");
         lines.push("Strongest exposure drivers");
@@ -2791,9 +3920,9 @@
         lines.push("  Response: " + QUESTIONS[diagResult.gap].actEn);
         lines.push("");
         lines.push("30 · 60 · 90-day response plan");
-        lines.push(ui.planWhen[0] + " — " + ui.planTitles[0] + ": " + QUESTIONS[diagResult.drivers[0]].actEn);
-        lines.push(ui.planWhen[1] + " — " + ui.planTitles[1] + ": " + QUESTIONS[diagResult.gap].actEn);
-        lines.push(ui.planWhen[2] + " — " + ui.planTitles[2] + ": " + role.plan90En);
+        lines.push(ui.planWhen[0] + " — " + role.planTitlesEn[0] + ": " + role.planLeadsEn[0] + QUESTIONS[diagResult.drivers[0]].actEn);
+        lines.push(ui.planWhen[1] + " — " + role.planTitlesEn[1] + ": " + role.planLeadsEn[1] + QUESTIONS[diagResult.gap].actEn);
+        lines.push(ui.planWhen[2] + " — " + role.planTitlesEn[2] + ": " + role.planLeadsEn[2] + role.plan90En);
         lines.push("");
         lines.push("Item-by-item response record");
         QUESTIONS.forEach(function (q, i) {
@@ -2801,7 +3930,7 @@
         });
         lines.push("");
         lines.push("Methodology and limits");
-        lines.push("Eighteen items, three domains of six. Each domain score is the mean of its six answers rescaled to 0–100. Survival Pressure Index = 45% Task Exposure + 30% (100 − Human Moat) + 25% (100 − Adaptive Readiness), a transparent policy composite. Bands (under 35 lower, 35–54 moderate, 55–74 high, 75 and above severe) are provisional screening bands set by content judgment, not norms; no percentile is claimed because no norming sample exists yet.");
+        lines.push("Eighteen items, three domains of six. Each domain score is the mean of its six answers rescaled to 0–100. Survival Pressure Index = 45% Task Exposure + 30% (100 − Human Moat) + 25% (100 − Adaptive Readiness), a transparent policy composite. Bands (under 35 lower, 35–54 moderate, 55–74 high, 75 and above severe) are provisional screening bands set by content judgment, not norms; no percentile is claimed because no norming sample exists yet. Six items are a common core and twelve are fitted to your situation, so scores must not be compared directly, ranked, or averaged across roles; item difficulty across forms has not yet been calibrated or equated.");
         lines.push("This is a self-report screening of your task mix over roughly the last three months. Following the Standards for Educational and Psychological Testing (AERA, APA & NCME, 2014), use it for one purpose only: deciding what to redesign first and whether to seek formation. Do not use it to hire, fire, admit, or rank people. Validation roadmap: cognitive interviews in English and Korean, piloting, internal-consistency reliability and factor structure, measurement invariance and differential item functioning, test–retest stability, and checking against real 90-, 180-, and 365-day outcomes. Retake after 90 days of deliberate redesign.");
         lines.push("");
         lines.push("References");
@@ -2866,8 +3995,12 @@
         return;
       }
       var typeTitle = lang() === "ko" ? TYPES[diagResult.typeIndex].titleKo : TYPES[diagResult.typeIndex].titleEn;
+      var role = ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex];
       attachedEl.innerHTML = DIAG_UI[lang()].attached(diagResult.score, bandTitle(),
-        diagResult.domains.E, diagResult.domains.M, diagResult.domains.R, typeTitle);
+        diagResult.domains.E, diagResult.domains.M, diagResult.domains.R, typeTitle) +
+        " " + (lang() === "ko"
+          ? "상황: " + role.ko + " · 지원서 트랙: " + TRACKS.ko[document.getElementById("apply-track").value] + "."
+          : "Situation: " + role.en + " · Application track: " + TRACKS.en[document.getElementById("apply-track").value] + ".");
       attachedEl.classList.add("show");
     }
 
@@ -2918,7 +4051,8 @@
           lines.push("보호자 성함과 이메일: " + document.getElementById("apply-guardian-contact").value.trim());
         }
         if (diagResult) {
-          lines.push("무료 AI 생존 진단 (선별형 A): 생존 압력 " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("무료 AI 생존 진단 (선별형 A v2.1 직군 맞춤): 생존 압력 " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("진단 상황: " + ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex].ko + " (점수는 직군끼리 직접 비교할 수 없습니다)");
           lines.push("세 영역: 과제 노출도 " + diagResult.domains.E + ", 인간적 방패 " + diagResult.domains.M + ", 적응 준비도 " + diagResult.domains.R);
           lines.push("프로필 유형: " + TYPES[diagResult.typeIndex].titleKo);
           lines.push("주요 노출 요인: " + diagResult.drivers.map(function (i) { return QUESTIONS[i].fKo; }).join(", "));
@@ -2942,7 +4076,8 @@
           lines.push("Parent/guardian name and email: " + document.getElementById("apply-guardian-contact").value.trim());
         }
         if (diagResult) {
-          lines.push("Free AI Survival Diagnostic (Screening Form A): survival pressure " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("Free AI Survival Diagnostic (Screening Form A v2.1, role-fitted): survival pressure " + diagResult.score + " / 100 (" + bandTitle() + ")");
+          lines.push("Diagnostic situation: " + ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex].en + " (scores are not directly comparable across roles)");
           lines.push("Three domains: Task Exposure " + diagResult.domains.E + ", Human Moat " + diagResult.domains.M + ", Adaptive Readiness " + diagResult.domains.R);
           lines.push("Profile type: " + TYPES[diagResult.typeIndex].titleEn);
           lines.push("Main exposure factors: " + diagResult.drivers.map(function (i) { return QUESTIONS[i].fEn; }).join(", "));
@@ -3055,7 +4190,9 @@
         botcheck: false
       };
       if (diagResult) {
-        payload.diagnostic = "Free AI Survival Diagnostic (Screening Form A)";
+        payload.diagnostic = "Free AI Survival Diagnostic (Screening Form A v2.1, role-fitted)";
+        payload.diagnostic_situation = ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex].en + " / " + ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex].ko;
+        payload.diagnostic_comparability = "Twelve of eighteen items are fitted to the situation; scores are not directly comparable across roles.";
         payload.diagnostic_score = diagResult.score + " / 100 (" + bandTitle() + ")";
         payload.diagnostic_profile = TYPES[diagResult.typeIndex].titleEn +
           " / " + TYPES[diagResult.typeIndex].titleKo;
