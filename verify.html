@@ -9,15 +9,19 @@
 <meta property="og:description" content="Check a Consuming Fire Institute certificate against the institute signature. No account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studygps.github.io/verify.html">
+<meta property="og:image" content="https://studygps.github.io/assets/og-cover.gif">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="538">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf3e8; --surface:#fffdf8; --ink:#211a15; --ink-soft:#4a4238;
-    --dim:#6f675c; --border:#ddd0ba; --border-strong:#c9b992;
-    --accent:#a3162e; --accent-deep:#6e1423; --dark:#211a15; --dark-2:#2a2118;
-    --pale:#e2b2b9; --cream:#faf3e8;
+    --bg:#09090b; --surface:#101013; --ink:#f2f3f5; --ink-soft:#b4b8c0;
+    --dim:#878d97; --border:#232329; --border-strong:#34343d;
+    --accent:#e5384a; --accent-deep:#e5384a; --dark:#101013; --dark-2:#050506;
+    --pale:#c3c8d0; --cream:#f2f3f5;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -56,31 +60,31 @@
   @media(min-width:640px){.panel{padding:38px 40px}}
   .panel h2{font-size:28px; font-weight:500; margin:10px 0 0}
   .panel .eyebrow{color:var(--pale)}
-  .panel p{color:#d6cfc4; line-height:1.75; font-size:15px}
+  .panel p{color:#b4b8c0; line-height:1.75; font-size:15px}
   form{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap}
   label.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   input{
     flex:1 1 260px; min-height:52px; min-width:0; padding:0 16px;
-    border:1px solid rgba(250,243,232,.28); background:var(--dark-2); color:var(--cream);
+    border:1px solid rgba(242,243,245,.28); background:var(--dark-2); color:var(--cream);
     font:inherit; font-size:15px; border-radius:2px;
   }
   input::placeholder{color:#a39e93}
   .verify-btn{
-    min-height:52px; padding:0 26px; border:0; background:var(--cream); color:var(--ink);
+    min-height:52px; padding:0 26px; border:0; background:#8f1224; color:#f2f3f5;
     font:inherit; font-weight:700; cursor:pointer; border-radius:2px;
   }
   .verify-btn:disabled{opacity:.55; cursor:not-allowed}
-  .result{margin-top:22px; border:1px solid rgba(226,178,185,.55); background:var(--dark-2); padding:24px}
-  .result.rejected{border-color:rgba(250,243,232,.22)}
+  .result{margin-top:22px; border:1px solid rgba(229,56,74,.55); background:var(--dark-2); padding:24px}
+  .result.rejected{border-color:rgba(242,243,245,.22)}
   .result h3{margin:0; font-size:24px; font-weight:500; color:var(--pale)}
   .result dl{margin:18px 0 0; display:grid; gap:0}
   .result .row{
     display:grid; grid-template-columns:150px 1fr; gap:14px;
-    padding:10px 0; border-top:1px solid rgba(250,243,232,.14);
+    padding:10px 0; border-top:1px solid rgba(242,243,245,.14);
   }
   @media(max-width:560px){.result .row{grid-template-columns:1fr; gap:2px}}
   .result dt{color:#a39e93; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding-top:3px}
-  .result dd{margin:0; color:#ede6da; line-height:1.65; overflow-wrap:anywhere}
+  .result dd{margin:0; color:#f2f3f5; line-height:1.65; overflow-wrap:anywhere}
   .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; font-weight:700}
   .note{max-width:680px; color:var(--dim); font-size:14px; line-height:1.8; margin-top:26px}
   .note strong{color:var(--ink-soft)}

@@ -25,7 +25,7 @@ Website: https://studygps.github.io/
 1. Identity — Who am I? Identity grounded in the Bible rather than performance, approval, or wounds; proven by a written identity and rule of life.
 2. Job — What must I do? An AI-exposure audit of one's role, work redesigned around what machines cannot do, a portfolio of real work, and validation from actual employers or customers.
 3. Money — How shall I live? What money means, how it is earned, and how it is spent; proven by a real budget, an emergency reserve, debt under a plan, and a market-tested income experiment.
-4. Self-Denial — Who is Lord? Facing loss, waiting, and surrender; learning again that Jesus alone is Lord and Saviour; proven by commitments kept when work or income is shaken.
+4. Self-Denial — Who is Lord? Facing loss, waiting, and surrender; learning again that Jesus alone is Lord and Savior; proven by commitments kept when work or income is shaken.
 5. AI Competency — What can machines not fake? Prompting, source and hallucination checking, deepfake discernment, and an automation project that returns real hours. AI runs through all five modules every week; this module integrates that command.
 
 ## The three pillars
@@ -40,10 +40,10 @@ Website: https://studygps.github.io/
 
 ## Pages
 
-- [Home — programme, modules, founder, FAQ, application](https://studygps.github.io/)
+- [Home — program, modules, founder, FAQ, application](https://studygps.github.io/)
 - [Admissions facts](https://studygps.github.io/#facts)
 - [Free AI survival diagnostic](https://studygps.github.io/#diagnostic)
-- [The one-year programme](https://studygps.github.io/#year)
+- [The one-year program](https://studygps.github.io/#year)
 - [Five modules](https://studygps.github.io/#modules)
 - [Founder](https://studygps.github.io/#founder)
 - [FAQ](https://studygps.github.io/#faq)
