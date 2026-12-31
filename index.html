@@ -36,9 +36,9 @@
 <meta property="og:description" content="Become someone AI cannot fake. A school that forms and verifies the capacity to live, work, earn, and serve. Rooted in the Christian faith, and open to applicants of any faith or none. The founding cohort studies free." />
 <meta property="og:image" content="https://studygps.github.io/assets/og-cover.gif" />
 <meta property="og:image:secure_url" content="https://studygps.github.io/assets/og-cover.gif" />
-<meta property="og:image:type" content="image/gif" />
-<meta property="og:image:width" content="1024" />
-<meta property="og:image:height" content="538" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Consuming Fire Institute — the red faceted flame beside the school name and the line: AI가 흉내 낼 수 없는 사람이 되십시오." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Consuming Fire Institute — Become someone AI cannot fake." />
@@ -1050,6 +1050,93 @@
     .footer-logo svg{width:78px;height:78px}
     .footer-right{margin-left:0;width:100%}
   }
+
+  /* ---------- review login ---------- */
+  .topbar-login{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:42px;padding:0 16px;background:transparent;color:#16181d;
+    border:1px solid rgba(22,24,29,.45);font-size:13px;letter-spacing:.08em;font-weight:500;
+    transition:border-color .25s ease,color .25s ease,background .25s ease;
+  }
+  .topbar-login:hover{border-color:#9b1b30;color:#9b1b30}
+  body.review-mode .topbar-login{background:#9b1b30;border-color:#9b1b30;color:#ffffff}
+  @media (max-width:640px){
+    .topbar-login{padding:0 10px;font-size:12.5px;letter-spacing:.02em;min-height:40px}
+    .mark-word{display:none}
+  }
+  .login-overlay{
+    position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(22,24,29,.48);
+  }
+  .login-overlay[hidden]{display:none}
+  .login-card{
+    width:min(440px,100%);background:#ffffff;color:#16181d;
+    border-top:3px solid #9b1b30;padding:38px 36px 32px;
+    box-shadow:0 32px 80px rgba(22,24,29,.28);max-height:calc(100svh - 40px);overflow:auto;
+  }
+  @media (max-width:640px){.login-card{padding:30px 24px 26px}}
+  .login-card h2{font-size:30px;margin:0 0 10px;max-width:none}
+  .login-card .login-sub{margin:0 0 28px;color:#454c56;font-size:15px;line-height:1.75}
+  .login-field{margin:0 0 18px}
+  .login-field label{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#454c56;margin:0 0 8px}
+  .login-field input{
+    width:100%;min-height:52px;padding:0 14px;font-size:16px;color:#16181d;
+    border:1px solid #c9ced6;background:#ffffff;border-radius:0;font-family:inherit;
+  }
+  .login-field input:focus{border-color:#9b1b30;outline:2px solid rgba(155,27,48,.25);outline-offset:0}
+  .login-pass-row{display:flex;gap:10px}
+  .login-pass-row input{flex:1;min-width:0}
+  .login-show{
+    flex:none;min-height:52px;padding:0 14px;background:transparent;color:#454c56;
+    border:1px solid #c9ced6;font-size:13px;font-weight:500;
+  }
+  .login-show:hover{border-color:#16181d;color:#16181d}
+  .login-error{margin:0 0 16px;color:#9b1b30;font-size:14.5px;font-weight:500;line-height:1.7}
+  .login-error[hidden]{display:none}
+  .login-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .login-actions .btn{flex:1;min-width:140px}
+  .login-note{margin:20px 0 0;font-size:13px;line-height:1.8;color:#68707c}
+  .review-bar{
+    position:fixed;left:0;right:0;top:78px;z-index:49;
+    background:#ffffff;color:#16181d;border-bottom:2px solid #9b1b30;box-shadow:0 10px 28px rgba(22,24,29,.10);
+  }
+  .review-bar[hidden]{display:none}
+  @media (max-width:640px){.review-bar{top:70px}}
+  .review-bar-inner{
+    max-width:1180px;margin:0 auto;padding:8px 28px;min-height:52px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  @media (max-width:640px){.review-bar-inner{padding:8px 16px;gap:9px}}
+  .review-bar .rb-title{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#16181d}
+  .review-bar .rb-title b{color:#9b1b30;font-weight:700}
+  .review-bar .rb-who{font-size:13px;color:#68707c;word-break:break-all}
+  @media (max-width:760px){.review-bar .rb-who{display:none}}
+  .review-bar .rb-actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+  .review-bar button{
+    min-height:38px;padding:0 15px;background:transparent;color:#16181d;
+    border:1px solid rgba(22,24,29,.45);font-size:13px;font-weight:500;letter-spacing:.04em;
+  }
+  .review-bar button:hover{border-color:#9b1b30;color:#9b1b30}
+  .review-bar button.rb-out{border-color:#9b1b30;background:#9b1b30;color:#ffffff}
+  .review-bar button.rb-out:hover{background:#b01e33;color:#ffffff}
+  body.review-mode{padding-top:52px}
+  body.review-mode section[id],body.review-mode div[id]{scroll-margin-top:150px}
+  body.review-mode .sticky-cta{display:none !important}
+  body.review-mode main section{position:relative}
+  .review-index{background:#f5f6f8;border-bottom:1px solid #e3e6ea;padding:56px 0 64px}
+  .review-index[hidden]{display:none}
+  .review-index h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+  .review-index .ri-sub{margin:0 0 34px;color:#454c56;font-size:15.5px;max-width:64ch}
+  .review-index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #c9ced6;border-left:1px solid #e3e6ea}
+  @media (max-width:860px){.review-index-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:540px){.review-index-grid{grid-template-columns:1fr}}
+  .review-index-grid a{
+    display:flex;gap:14px;align-items:baseline;padding:17px 20px;background:#ffffff;
+    border-right:1px solid #e3e6ea;border-bottom:1px solid #e3e6ea;text-decoration:none;font-size:15px;font-weight:500;
+  }
+  .review-index-grid a:hover{color:#9b1b30}
+  .review-index-grid a .ri-no{font-family:var(--serif);font-style:italic;color:#9b1b30;font-size:15px;flex:none}
+  .review-index-grid a .ri-id{margin-left:auto;font-size:12px;letter-spacing:.08em;color:#68707c;font-weight:400}
 </style>
 </head>
 <body>
@@ -1076,6 +1163,7 @@
       <a href="#founder"><span class="en">Founder</span><span class="ko">설립자</span></a>
     </nav>
     <a class="topbar-apply" href="#apply"><span class="en">Apply</span><span class="ko">지원하기</span></a>
+    <button type="button" class="topbar-login" id="login-open"><span class="en">Log in</span><span class="ko">로그인</span></button>
     <div class="langtoggle" role="group" aria-label="Language">
       <button type="button" id="btn-en" aria-pressed="true">EN</button>
       <button type="button" id="btn-ko" aria-pressed="false">KO</button>
@@ -1119,6 +1207,33 @@
       </figure>
     </div>
   </div>
+
+
+  <!-- REVIEW INDEX (shown after log-in) -->
+  <section class="review-index" id="review-index" hidden>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-label"><span class="en">Review mode</span><span class="ko">검토 모드</span></span></div>
+      <h2><span class="en">The whole page, <em>opened for review</em>.</span><span class="ko">홈페이지 전체를 <em>펼쳐 놓았습니다</em>.</span></h2>
+      <p class="ri-sub"><span class="en">Every folded module, question, and method note below is expanded. Use this index to jump to any part of the page, and the language toggle at the top to read it in English or Korean.</span><span class="ko">아래 모든 모듈과 질문과 방법 설명을 펼쳐 두었습니다. 이 목차로 원하는 곳으로 바로 이동하시고, 위쪽 언어 전환으로 영어와 한국어를 오가며 검토하십시오.</span></p>
+      <nav class="review-index-grid" aria-label="Review index">
+        <a href="#facts"><span class="ri-no">01</span><span class="en">Admissions at a glance</span><span class="ko">지원 안내 한눈에</span><span class="ri-id">#facts</span></a>
+        <a href="#conviction"><span class="ri-no">02</span><span class="en">Why this school exists</span><span class="ko">설립 이유</span><span class="ri-id">#conviction</span></a>
+        <a href="#survival"><span class="ri-no">03</span><span class="en">Survival design</span><span class="ko">생존 설계</span><span class="ri-id">#survival</span></a>
+        <a href="#diagnostic"><span class="ri-no">04</span><span class="en">Free AI diagnostic</span><span class="ko">무료 AI 진단</span><span class="ri-id">#diagnostic</span></a>
+        <a href="#pillars"><span class="ri-no">05</span><span class="en">The three pillars</span><span class="ko">세 기둥</span><span class="ri-id">#pillars</span></a>
+        <a href="#road"><span class="ri-no">06</span><span class="en">The road of formation</span><span class="ko">형성의 길</span><span class="ri-id">#road</span></a>
+        <a href="#modules"><span class="ri-no">07</span><span class="en">The five modules</span><span class="ko">다섯 모듈</span><span class="ri-id">#modules</span></a>
+        <a href="#book"><span class="ri-no">08</span><span class="en">The textbook</span><span class="ko">교재</span><span class="ri-id">#book</span></a>
+        <a href="#rhythm"><span class="ri-no">09</span><span class="en">The weekly rhythm</span><span class="ko">주간 리듬</span><span class="ri-id">#rhythm</span></a>
+        <a href="#tracks"><span class="ri-no">10</span><span class="en">Who it serves</span><span class="ko">대상별 트랙</span><span class="ri-id">#tracks</span></a>
+        <a href="#founder"><span class="ri-no">11</span><span class="en">The founder</span><span class="ko">설립자</span><span class="ri-id">#founder</span></a>
+        <a href="#invitation"><span class="ri-no">12</span><span class="en">The invitation</span><span class="ko">초대</span><span class="ri-id">#invitation</span></a>
+        <a href="#faq"><span class="ri-no">13</span><span class="en">Questions and answers</span><span class="ko">자주 묻는 질문</span><span class="ri-id">#faq</span></a>
+        <a href="#apply"><span class="ri-no">14</span><span class="en">Apply</span><span class="ko">지원하기</span><span class="ri-id">#apply</span></a>
+        <a href="#privacy"><span class="ri-no">15</span><span class="en">Privacy notice</span><span class="ko">개인정보 처리방침</span><span class="ri-id">#privacy</span></a>
+      </nav>
+    </div>
+  </section>
 
   <!-- ADMISSIONS FACTS -->
   <section class="facts" id="facts">
@@ -2068,6 +2183,45 @@
 
 </main>
 
+
+<div class="login-overlay" id="login-overlay" hidden>
+  <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <h2 id="login-title"><span class="en">Log in to review</span><span class="ko">검토용 로그인</span></h2>
+    <p class="login-sub"><span class="en">Sign in with the review account to open the whole homepage for inspection. Applying and the free diagnostic stay open to everyone, with or without a log-in.</span><span class="ko">검토용 계정으로 로그인하시면 홈페이지 전체를 펼쳐 검토하실 수 있습니다. 지원과 무료 진단은 로그인 없이도 누구나 이용하실 수 있습니다.</span></p>
+    <form id="login-form" novalidate>
+      <div class="login-field">
+        <label for="login-email"><span class="en">Email</span><span class="ko">이메일</span></label>
+        <input id="login-email" name="email" type="email" aria-label="Email" autocomplete="username" inputmode="email" spellcheck="false" required />
+      </div>
+      <div class="login-field">
+        <label for="login-password"><span class="en">Password</span><span class="ko">비밀번호</span></label>
+        <div class="login-pass-row">
+          <input id="login-password" name="password" type="password" aria-label="Password" autocomplete="current-password" required />
+          <button type="button" class="login-show" id="login-show" aria-pressed="false"><span class="en">Show</span><span class="ko">보기</span></button>
+        </div>
+      </div>
+      <p class="login-error" id="login-error" role="alert" hidden></p>
+      <div class="login-actions">
+        <button type="submit" class="btn btn-crimson" id="login-submit"><span class="en">Log in</span><span class="ko">로그인</span></button>
+        <button type="button" class="btn btn-ink" id="login-cancel"><span class="en">Cancel</span><span class="ko">취소</span></button>
+      </div>
+      <p class="login-note"><span class="en">Review mode lasts until you log out or reload the page.</span><span class="ko">검토 모드는 로그아웃하거나 페이지를 새로고침하면 끝납니다.</span></p>
+    </form>
+  </div>
+</div>
+
+<div class="review-bar" id="review-bar" hidden>
+  <div class="review-bar-inner">
+    <span class="rb-title"><b>&#9679;</b> <span class="en">Review mode</span><span class="ko">검토 모드</span></span>
+    <span class="rb-who" id="review-who"></span>
+    <span class="rb-actions">
+      <button type="button" id="review-toggle"><span class="en">Fold all</span><span class="ko">전부 접기</span></button>
+      <button type="button" id="review-index-btn"><span class="en">Index</span><span class="ko">목차</span></button>
+      <button type="button" class="rb-out" id="review-logout"><span class="en">Log out</span><span class="ko">로그아웃</span></button>
+    </span>
+  </div>
+</div>
+
 <nav class="sticky-cta" id="sticky-cta" aria-label="Apply">
   <a class="sc-apply" href="#apply"><span class="en">Apply now</span><span class="ko">지원하기</span></a>
   <a class="sc-diag" href="#diagnostic"><span class="en">Free AI diagnostic</span><span class="ko">무료 AI 진단</span></a>
@@ -2765,7 +2919,7 @@
     },
     {
       "d": "M",
-      "en": "Good work in my business requires reading unspoken context: a regular's situation, the neighbourhood, timing, or emotion.",
+      "en": "Good work in my business requires reading unspoken context: a regular's situation, the neighborhood, timing, or emotion.",
       "ko": "제 사업에서 좋은 일을 하려면 단골의 사정과 동네의 분위기와 타이밍과 감정 같은 말해지지 않은 맥락을 읽어야 합니다.",
       "fEn": "Reading customers and place",
       "fKo": "고객과 장소의 맥락 읽기",
@@ -4326,6 +4480,209 @@
     }
 
     setLang(lang());
+  })();
+</script>
+<script>
+  /* Review log-in: verifies the review account against a SHA-256 hash.
+     The password itself is never stored in this page. */
+  (function () {
+    var EXPECTED = "c9ff4fab7b80dd31b77cab96da24b7fbb538af95ffec1917142d4d866cc28385";
+    var overlay = document.getElementById("login-overlay");
+    var form = document.getElementById("login-form");
+    var emailInput = document.getElementById("login-email");
+    var passInput = document.getElementById("login-password");
+    var errorBox = document.getElementById("login-error");
+    var openBtn = document.getElementById("login-open");
+    var showBtn = document.getElementById("login-show");
+    var bar = document.getElementById("review-bar");
+    var indexSection = document.getElementById("review-index");
+    var toggleBtn = document.getElementById("review-toggle");
+    var loggedIn = false;
+    var expanded = true;
+    var savedOpen = null;
+    var lastFocus = null;
+
+    function lang() { return document.documentElement.getAttribute("lang") === "ko" ? "ko" : "en"; }
+
+    /* SHA-256 fallback for contexts without crypto.subtle (e.g. a saved file). */
+    function sha256Fallback(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var mathPow = Math.pow, maxWord = mathPow(2, 32), result = "";
+      var words = [], asciiBitLength = ascii.length * 8;
+      var hash = sha256Fallback.h = sha256Fallback.h || [];
+      var k = sha256Fallback.k = sha256Fallback.k || [];
+      var primeCounter = k.length, isComposite = {};
+      for (var candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (var i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) { ascii += "\x00"; }
+      for (var i = 0; i < ascii.length; i++) {
+        var j = ascii.charCodeAt(i);
+        if (j >> 8) { return ""; }
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (var j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (var i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2];
+          var a = hash[0], e = hash[4];
+          var temp1 = hash[7]
+            + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+          var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (var i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
+      }
+      for (var i = 0; i < 8; i++) {
+        for (var j = 3; j + 1; j--) {
+          var b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function sha256Hex(text) {
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+            return ("0" + b.toString(16)).slice(-2);
+          }).join("");
+        }).catch(function () { return sha256Fallback(unescape(encodeURIComponent(text))); });
+      }
+      return Promise.resolve(sha256Fallback(unescape(encodeURIComponent(text))));
+    }
+
+    function setToggleLabel() {
+      toggleBtn.innerHTML = expanded
+        ? '<span class="en">Fold all</span><span class="ko">전부 접기</span>'
+        : '<span class="en">Expand all</span><span class="ko">전부 펼치기</span>';
+    }
+
+    function setAllDetails(open) {
+      document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+      expanded = open;
+      setToggleLabel();
+    }
+
+    function enterReview(email) {
+      loggedIn = true;
+      savedOpen = Array.prototype.map.call(document.querySelectorAll("details"), function (d) { return d.open; });
+      document.body.classList.add("review-mode");
+      document.getElementById("review-who").textContent = email;
+      bar.hidden = false;
+      indexSection.hidden = false;
+      openBtn.innerHTML = '<span class="en">Reviewing</span><span class="ko">검토 중</span>';
+      setAllDetails(true);
+      closeOverlay();
+      indexSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function exitReview() {
+      loggedIn = false;
+      document.body.classList.remove("review-mode");
+      bar.hidden = true;
+      indexSection.hidden = true;
+      openBtn.innerHTML = '<span class="en">Log in</span><span class="ko">로그인</span>';
+      if (savedOpen) {
+        document.querySelectorAll("details").forEach(function (d, i) { d.open = !!savedOpen[i]; });
+        savedOpen = null;
+      }
+      passInput.value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openOverlay() {
+      lastFocus = document.activeElement;
+      errorBox.hidden = true;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      window.setTimeout(function () { emailInput.focus(); }, 30);
+    }
+
+    function closeOverlay() {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    }
+
+    openBtn.addEventListener("click", function () {
+      if (loggedIn) { indexSection.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else { openOverlay(); }
+    });
+    document.getElementById("login-cancel").addEventListener("click", closeOverlay);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) { closeOverlay(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !overlay.hidden) { closeOverlay(); }
+      if (e.key === "Tab" && !overlay.hidden) {
+        var focusables = overlay.querySelectorAll("input, button");
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    showBtn.addEventListener("click", function () {
+      var showing = passInput.type === "text";
+      passInput.type = showing ? "password" : "text";
+      showBtn.setAttribute("aria-pressed", showing ? "false" : "true");
+      showBtn.innerHTML = showing
+        ? '<span class="en">Show</span><span class="ko">보기</span>'
+        : '<span class="en">Hide</span><span class="ko">숨기기</span>';
+      passInput.focus();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = emailInput.value.trim().toLowerCase();
+      var password = passInput.value;
+      if (!email || !password) {
+        errorBox.textContent = lang() === "ko"
+          ? "이메일과 비밀번호를 모두 입력해 주십시오."
+          : "Please enter both your email and password.";
+        errorBox.hidden = false;
+        return;
+      }
+      var submit = document.getElementById("login-submit");
+      submit.disabled = true;
+      sha256Hex(email + ":" + password).then(function (hash) {
+        submit.disabled = false;
+        if (hash === EXPECTED) {
+          passInput.value = "";
+          enterReview(email);
+        } else {
+          errorBox.textContent = lang() === "ko"
+            ? "이메일 또는 비밀번호가 맞지 않습니다. 다시 확인해 주십시오."
+            : "That email and password do not match. Please check them and try again.";
+          errorBox.hidden = false;
+          passInput.select();
+        }
+      });
+    });
+
+    toggleBtn.addEventListener("click", function () { setAllDetails(!expanded); });
+    document.getElementById("review-index-btn").addEventListener("click", function () {
+      indexSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("review-logout").addEventListener("click", exitReview);
   })();
 </script>
 </body>
