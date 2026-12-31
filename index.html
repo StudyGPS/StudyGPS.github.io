@@ -944,6 +944,8 @@
   .diag-band .db-title{font-family:var(--serif);font-size:clamp(27px,3.6vw,38px);line-height:1.3;margin:0 0 12px;font-weight:500}
   html[lang="ko"] .diag-band .db-title{font-family:"Noto Serif KR",serif}
   .diag-band p{margin:0;color:#454c56;font-size:15.5px}
+  .diag-risk-level{display:inline-block;margin:0 0 14px;padding:7px 12px;border:1px solid rgba(155,27,48,.55);color:#9b1b30;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .diag-confidence-line{margin-top:14px!important;font-weight:600;color:#16181d!important}
   .diag-meter{height:8px;background:rgba(22,24,29,.18);margin:38px 0 10px;position:relative}
   .diag-meter-fill{height:100%;background:#b42334;transition:width .6s ease}
   .diag-meter-labels{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:#68707c;text-transform:uppercase}
@@ -1351,8 +1353,8 @@
 </header>
   <div class="crisis-bar" role="region" aria-label="Crisis help">
     <div class="crisis-in">
-      <span class="en"><strong>If tonight feels unbearable:</strong> call or text <a href="tel:988">988</a>. Free, confidential, 24 hours. You can start here even if you have left church or are angry at God.</span>
-      <span class="ko"><strong>오늘 밤이 견딜 수 없게 느껴지시면:</strong> 한국 <a href="tel:109">109</a> · 미국 <a href="tel:988">988</a>로 전화하십시오. 무료, 비밀 보장, 24시간입니다. 교회에 안 나가셔도, 하나님께 화가 나 있어도 여기서 시작합니다.</span>
+      <span class="en"><strong>If tonight feels unbearable:</strong> in the United States, call or text <a href="tel:988">988</a>; immediate danger: <a href="tel:911">911</a>; living-cost help: <a href="tel:211">211</a>. Free, confidential, 24 hours. You can start here even if you have left church or are angry at God.</span>
+      <span class="ko"><strong>오늘 밤이 견딜 수 없게 느껴지시면:</strong> 한국 <a href="tel:109">109</a>, 한국에서 당장 위험하면 <a href="tel:119">119</a>, 한국 생계 도움은 <a href="tel:129">129</a>입니다. 미국 <a href="tel:988">988</a>, 미국에서 당장 위험하면 <a href="tel:911">911</a>, 미국 생계 도움은 <a href="tel:211">211</a>입니다. 무료, 비밀 보장, 24시간입니다. 교회에 안 나가셔도, 하나님께 화가 나 있어도 여기서 시작합니다.</span>
     </div>
   </div>
 
@@ -1641,8 +1643,10 @@
             <div class="diag-score"><span id="diag-score-num">0</span><small> / 100</small></div>
             <div class="diag-band">
               <p class="db-label"><span class="en">Your overall score</span><span class="ko">생존 압력 점수</span></p>
+              <p class="diag-risk-level" id="diag-risk-level"></p>
               <p class="db-title" id="diag-band-title"></p>
               <p id="diag-band-text"></p>
+              <p class="diag-confidence-line" id="diag-confidence-line"></p>
             </div>
           </div>
           <div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" id="diag-meter-fill"></div></div>
@@ -2250,8 +2254,8 @@
         </article>
         <article class="care reveal">
           <h3><span class="en">If tonight feels dangerous</span><span class="ko">오늘 밤 마음이 위험하다면</span></h3>
-          <p><span class="en"><strong>In the United States, call or text <a href="tel:988">988</a></strong> — the Suicide and Crisis Lifeline, free and confidential, 24 hours a day, with interpreters for many languages. You do not have to be certain it is &ldquo;serious enough&rdquo; to call. If someone is in immediate danger, call <a href="tel:911">911</a>.</span><span class="ko"><strong>한국에서는 <a href="tel:109">109</a> 자살예방 상담전화로 전화하십시오.</strong> 무료이고 비밀이 보장되며 하루 24시간 열려 있습니다. &ldquo;그만큼 심각한지&rdquo; 확신이 없어도 전화하셔도 됩니다. 당장 위험한 상황이면 <a href="tel:119">119</a>로 전화하십시오.</span></p>
-          <p><span class="en">For food, rent, utility bills, shelter, and other urgent living needs, <strong>dial <a href="tel:211">211</a></strong> to reach free, confidential local help near you. This school is not a hospital or a crisis service, and it will never pretend to be one; these lines exist so that help reaches you tonight, not after admission.</span><span class="ko">먹을 것, 월세, 공과금, 머물 곳 같은 급한 생계 도움이 필요하시면 <strong><a href="tel:129">129</a> 보건복지상담센터로 전화하십시오.</strong> 긴급복지지원을 신청할 수 있는지 안내해 줍니다. 이 학교는 병원도 위기 상담 기관도 아니며, 그런 척하지 않겠습니다. 이 전화들은 입학 뒤가 아니라 오늘 밤 도움이 닿도록 있는 것입니다.</span></p>
+          <p><span class="en"><strong>In the United States, call or text <a href="tel:988">988</a></strong> — the Suicide and Crisis Lifeline, free and confidential, 24 hours a day, with interpreters for many languages. You do not have to be certain it is &ldquo;serious enough&rdquo; to call. If someone is in immediate danger in the United States, call <a href="tel:911">911</a>.</span><span class="ko"><strong>한국에서는 <a href="tel:109">109</a> 자살예방 상담전화로 전화하십시오.</strong> 무료이고 비밀이 보장되며 하루 24시간 열려 있습니다. &ldquo;그만큼 심각한지&rdquo; 확신이 없어도 전화하셔도 됩니다. 한국에서 당장 위험한 상황이면 <a href="tel:119">119</a>로 전화하십시오.</span></p>
+          <p><span class="en">For food, rent, utility bills, shelter, and other urgent living needs in the United States, <strong>dial <a href="tel:211">211</a></strong> to reach free, confidential local help near you. This school is not a hospital or a crisis service, and it will never pretend to be one; these lines exist so that help reaches you tonight, not after admission.</span><span class="ko">한국에서 먹을 것, 월세, 공과금, 머물 곳 같은 급한 생계 도움이 필요하시면 <strong>한국 <a href="tel:129">129</a> 보건복지상담센터로 전화하십시오.</strong> 긴급복지지원을 신청할 수 있는지 안내해 줍니다. 이 학교는 병원도 위기 상담 기관도 아니며, 그런 척하지 않겠습니다. 이 전화들은 입학 뒤가 아니라 오늘 밤 도움이 닿도록 있는 것입니다.</span></p>
         </article>
         <article class="care reveal">
           <h3><span class="en">The school assigns your partner</span><span class="ko">책임 짝은 학교가 붙여 드립니다</span></h3>
@@ -3847,16 +3851,16 @@
       ko: ["대략적인 추측입니다", "부분적으로 정확합니다", "대체로 정확합니다", "매우 정확합니다"]
     };
     var BANDS = [
-      { max: 34, titleEn: "Lower pressure right now", titleKo: "지금은 압력이 낮습니다",
+      { max: 34, riskEn: "Low", riskKo: "낮음", range: "0–34", titleEn: "Lower pressure right now", titleKo: "지금은 압력이 낮습니다",
         textEn: "Your work, your protection, and your readiness hold together right now. That can change, so keep building before the market tests it.",
         textKo: "일과 방패와 준비도가 지금은 함께 서 있습니다. 바뀔 수 있으니, 시장이 시험하기 전에 계속 세우십시오." },
-      { max: 54, titleEn: "Moderate pressure", titleKo: "압력이 보통입니다",
+      { max: 54, riskEn: "Moderate", riskKo: "보통", range: "35–54", titleEn: "Moderate pressure", titleKo: "압력이 보통입니다",
         textEn: "AI can already do a real share of this work, and your protection or readiness is only partly built. The plan below starts this week, not someday.",
         textKo: "일의 실제 상당 부분을 AI가 대신할 수 있고, 방패나 준비도는 부분적으로만 세워져 있습니다. 아래 계획은 언젠가가 아니라 이번 주부터 시작합니다." },
-      { max: 74, titleEn: "High pressure", titleKo: "압력이 높습니다",
+      { max: 74, riskEn: "High", riskKo: "높음", range: "55–74", titleEn: "High pressure", titleKo: "압력이 높습니다",
         textEn: "AI can do a lot of this work, or your protection and cushion are thin, or both. This describes tasks and money, not you as a person. Tasks can be rebuilt, and so can a working life. Start with tonight's one step below.",
         textKo: "AI가 대신할 수 있는 정도가 높거나, 방패와 버틸 돈이 얇거나, 둘 다입니다. 이것은 사람이 아니라 일과 돈을 설명합니다. 일도, 일하는 삶도 다시 세울 수 있습니다. 아래 오늘 밤 한 걸음부터 시작하십시오." },
-      { max: 100, titleEn: "Very high pressure", titleKo: "압력이 매우 높습니다",
+      { max: 100, riskEn: "Severe", riskKo: "심각", range: "75–100", titleEn: "Very high pressure", titleKo: "압력이 매우 높습니다",
         textEn: "Most of this work sits where machines are strongest, with thin protection and little cushion. This is not a verdict on you. We begin with one step you can take tonight, and you do not take it alone.",
         textKo: "일의 구성 대부분이 기계가 가장 강한 자리에 있고, 방패는 얇고 버틸 돈은 적습니다. 이것은 그분에 대한 판결이 아닙니다. 오늘 밤 할 수 있는 한 걸음부터 시작하겠습니다. 혼자 하시지 않아도 됩니다." }
     ];
@@ -4168,10 +4172,10 @@
              "한국에 계시고 생활비가 급하시면 129 보건복지상담센터에 전화해 긴급복지지원을 확인하십시오."] },
       transition: {
         en: ["If you lost a job, file for unemployment insurance with the state where you worked, this week — filing is free, and the first payment generally takes two to three weeks, so every week of waiting is a week of delay.",
-             "Dial 211 for free, confidential local help with food, rent, utility bills, and shelter. You do not have to be certain you qualify to call.",
+             "In the United States, dial 211 for free, confidential local help with food, rent, utility bills, and shelter. You do not have to be certain you qualify to call.",
              "Write this week's essential costs on one page, and call one creditor or utility before a payment is missed to ask about a hardship arrangement."],
         ko: ["일자리를 잃으셨다면 이번 주에 고용24나 고용센터에서 실업급여를 신청하십시오. 폐업하신 경우 소상공인시장진흥공단 1357에서 재기 지원을 확인하십시오.",
-             "129 보건복지상담센터에 전화해 긴급복지지원(생계·의료·주거)을 신청할 수 있는지 물으십시오. 자격이 되는지 확신이 없어도 전화하셔도 됩니다.",
+             "한국 129 보건복지상담센터에 전화해 긴급복지지원(생계·의료·주거)을 신청할 수 있는지 물으십시오. 자격이 되는지 확신이 없어도 전화하셔도 됩니다.",
              "이번 주 필수 비용을 한 페이지에 적고, 납부가 밀리기 전에 은행이나 채권자 한 곳에 전화해 상환 유예나 조정을 물으십시오."] }
     };
     var WEEK_GUIDE = {
@@ -4180,26 +4184,26 @@
         "<strong>2. Health coverage.</strong> Losing a job usually opens a 60-day window to buy a plan on HealthCare.gov, and losing coverage counts as a qualifying event, so you don&rsquo;t have to wait for open enrollment. Compare that price with COBRA (keeping your old plan, usually at full cost) and with joining a spouse&rsquo;s plan if that&rsquo;s an option. Don&rsquo;t let the 60 days run out.",
         "<strong>3. Mortgage or rent.</strong> Call your loan servicer or landlord before you miss a payment, not after. Ask plainly: &ldquo;I lost income. What hardship options do you have — a pause, a lower payment, more time?&rdquo; Options are much better before a missed payment than after one.",
         "<strong>4. Debts and collectors.</strong> List every debt, the minimum payment, and the due date on one page. Call one creditor and ask about a hardship plan. If collectors call, you can ask them to contact you in writing; you don&rsquo;t have to agree to anything on a stressful phone call. Free or low-cost nonprofit help: NFCC credit counselors, <a href=\"https://www.nfcc.org/debtsupport/\" target=\"_blank\" rel=\"noopener\">nfcc.org/debtsupport</a>. Avoid anyone who charges big fees up front to &ldquo;erase&rdquo; debt.",
-        "<strong>5. Food, rent, utilities, a place to stay — dial <a href=\"tel:211\">211</a>.</strong> Free, confidential local help, in many languages. You don&rsquo;t have to be sure you qualify to call. 211 connects you; each program it names still needs its own application.",
+        "<strong>5. Food, rent, utilities, a place to stay — in the United States, dial <a href=\"tel:211\">211</a>.</strong> Free, confidential local help, in many languages. You don&rsquo;t have to be sure you qualify to call. 211 connects you; each program it names still needs its own application.",
         "<strong>6. Telling your family.</strong> Pick one calm moment and say it plainly: what happened, what you&rsquo;ve already filed or called about, and what this week looks like. People handle hard news better than silence, and you should not carry this alone at the dinner table either.",
         "<strong>7. If a business closed.</strong> SCORE mentors and America&rsquo;s Small Business Development Centers (SBDC) give free mentoring on closing cleanly, restarting, or starting again — including an honest look at whether reopening makes sense at all.",
-        "<strong>8. If tonight feels dangerous — call or text <a href=\"tel:988\">988</a>.</strong> Free, confidential, 24 hours, with interpreters. Immediate danger: <a href=\"tel:911\">911</a>."
+        "<strong>8. If tonight feels dangerous — in the United States, call or text <a href=\"tel:988\">988</a>.</strong> Free, confidential, 24 hours, with interpreters. United States immediate danger: <a href=\"tel:911\">911</a>."
       ],
       ko: [
         "<strong>1. 실업급여.</strong> 일자리를 잃으셨다면 이번 주에 고용24(work24.go.kr)나 거주지 관할 고용센터에서 실업급여를 신청하십시오. 신청이 늦어지면 받을 수 있는 기간이 줄어들 수 있으니 기다리지 마십시오. 폐업하신 자영업자도 고용보험에 가입해 두셨다면 자영업자 실업급여 대상이 될 수 있으니 고용센터에 확인하십시오.",
-        "<strong>2. 긴급 생계 지원 — <a href=\"tel:129\">129</a> 보건복지상담센터.</strong> 갑자기 소득이 끊겨 생활이 어려우면 긴급복지지원(생계·의료·주거 지원)을 신청할 수 있는지 129나 주민센터에 물으십시오. 자격이 되는지 확신이 없어도 전화하셔도 됩니다.",
+        "<strong>2. 한국 긴급 생계 지원 — 한국 <a href=\"tel:129\">129</a> 보건복지상담센터.</strong> 갑자기 소득이 끊겨 생활이 어려우면 긴급복지지원(생계·의료·주거 지원)을 신청할 수 있는지 한국 129나 주민센터에 물으십시오. 자격이 되는지 확신이 없어도 전화하셔도 됩니다.",
         "<strong>3. 건강보험료.</strong> 퇴사하면 건강보험이 지역가입으로 바뀌어 보험료가 오를 수 있습니다. 국민건강보험공단 <a href=\"tel:1577-1000\">1577-1000</a>에 전화해 임의계속가입(퇴사 전 직장 보험료 수준 유지)과 보험료 경감 대상인지 확인하십시오. 기한이 있으니 미루지 마십시오.",
         "<strong>4. 주택·전세 대출과 월세.</strong> 상환이 밀리기 전에 대출 은행이나 임대인에게 먼저 전화하십시오. &ldquo;소득이 끊겼습니다. 상환 유예나 기간 연장이 가능한지요&rdquo;라고 분명히 물으십시오. 연체 전이 연체 후보다 선택지가 훨씬 많습니다.",
         "<strong>5. 빚과 독촉.</strong> 모든 빚과 최소 상환액과 납부일을 한 페이지에 적으십시오. 신용회복위원회 <a href=\"tel:1600-5500\">1600-5500</a>은 무료로 채무 조정을 상담합니다. 빚을 &ldquo;없애 준다&rdquo;며 큰 돈을 먼저 받는 곳은 피하십시오.",
         "<strong>6. 폐업하신 경우.</strong> 소상공인시장진흥공단 <a href=\"tel:1357\">1357</a>에서 희망리턴패키지 등 폐업·재기 지원을 안내받을 수 있습니다. 다시 여는 것이 옳은지에 대한 정직한 검토도 포함합니다.",
         "<strong>7. 가족에게 말하기.</strong> 차분한 때를 골라 분명히 말씀하십시오. 무슨 일이 있었는지, 이미 신청하거나 전화한 것은 무엇인지, 이번 주는 어떻게 보낼지를요. 침묵보다 힘든 소식이 낫고, 식탁에서도 혼자 짊어지실 필요는 없습니다.",
-        "<strong>8. 오늘 밤 마음이 위험하시면 — <a href=\"tel:109\">109</a> 자살예방 상담전화.</strong> 무료이고 비밀이 보장되며 24시간 열려 있습니다. 당장 위험하시면 <a href=\"tel:119\">119</a>입니다."
+        "<strong>8. 오늘 밤 마음이 위험하시면 — 한국 <a href=\"tel:109\">109</a> 자살예방 상담전화.</strong> 무료이고 비밀이 보장되며 24시간 열려 있습니다. 한국에서 당장 위험하시면 <a href=\"tel:119\">119</a>입니다."
       ]
     };
     var TONIGHT = {
       urgent: {
-        en: "Tonight, only this: put the phone number 211 in your phone, and write down the one call you will make tomorrow morning — 211, your state's unemployment insurance, or one creditor. Then eat something, drink water, and rest. The score can wait until morning; you cannot, and you do not have to carry this alone. If tonight feels dangerous, call or text 988 now.",
-        ko: "오늘 밤은 이것 하나만 하십시오. 전화번호 129를 휴대전화에 저장하고, 내일 아침 걸 전화 한 통을 적어 두십시오. 129든, 고용센터든, 채권자 한 곳이든 좋습니다. 그다음 무언가 드시고, 물을 마시고, 쉬십시오. 점수는 아침까지 기다릴 수 있지만 그분은 기다릴 수 없고, 혼자 짊어지실 필요도 없습니다. 오늘 밤 마음이 위험하시면 지금 109로 전화하십시오." },
+        en: "Tonight, only this: put the United States phone number 211 in your phone, and write down the one call you will make tomorrow morning — United States 211, your state's unemployment insurance, or one creditor. Then eat something, drink water, and rest. The score can wait until morning; you cannot, and you do not have to carry this alone. If tonight feels dangerous in the United States, call or text 988 now; immediate danger: 911.",
+        ko: "오늘 밤은 이것 하나만 하십시오. 한국 전화번호 129를 휴대전화에 저장하고, 내일 아침 걸 전화 한 통을 적어 두십시오. 한국 129든, 고용센터든, 채권자 한 곳이든 좋습니다. 그다음 무언가 드시고, 물을 마시고, 쉬십시오. 점수는 아침까지 기다릴 수 있지만 그분은 기다릴 수 없고, 혼자 짊어지실 필요도 없습니다. 오늘 밤 마음이 위험하시면 지금 한국 109로 전화하십시오. 한국에서 당장 위험하시면 119입니다." },
       student: {
         en: "Tonight, write three sentences about yourself without mentioning grades or a major, and keep them where you will see them tomorrow. That is the whole step.",
         ko: "오늘 밤, 성적과 전공을 언급하지 않고 자신에 대해 세 문장을 적어 내일 보이는 곳에 두십시오. 그것이 오늘 밤의 전부입니다." },
@@ -4223,8 +4227,8 @@
     /* Tomorrow morning, 15 minutes: the first step after tonight. */
     var MORNING15 = {
       urgent: {
-        en: "Tomorrow morning, 15 minutes: make the one call you wrote down tonight — 211, your state's unemployment office, or one creditor — and write down what they said and the next date. That is the whole job. Then eat breakfast.",
-        ko: "내일 아침 15분: 오늘 밤 적어 두신 전화 한 통을 거십시오. 129든, 고용센터든, 채권자 한 곳이든 좋습니다. 들은 내용과 다음 날짜를 적으십시오. 그것이 전부입니다. 그다음 아침을 드십시오." },
+        en: "Tomorrow morning, 15 minutes: make the one call you wrote down tonight — United States 211, your state's unemployment office, or one creditor — and write down what they said and the next date. That is the whole job. Then eat breakfast.",
+        ko: "내일 아침 15분: 오늘 밤 적어 두신 전화 한 통을 거십시오. 한국 129든, 고용센터든, 채권자 한 곳이든 좋습니다. 들은 내용과 다음 날짜를 적으십시오. 그것이 전부입니다. 그다음 아침을 드십시오." },
       student: {
         en: "Tomorrow morning, 15 minutes: open an AI tool, paste in one assignment, and ask it to draft an outline. Then mark, in your own words, what it got wrong or left shallow. That marking is the skill.",
         ko: "내일 아침 15분: AI 도구를 열고 과제 하나를 넣어 개요 초안을 시키십시오. 그다음 틀린 곳과 얕은 곳을 자기 말로 표시하십시오. 그 표시가 실력입니다." },
@@ -4276,12 +4280,12 @@
         urgentEl.innerHTML = L === "ko"
           ? "<p class=\"du-label\">점수보다 먼저 · 생계 긴급</p>"
             + "<p class=\"du-title\">지금 바로 생계 대책이 필요합니다.</p>"
-            + "<p>생활비를 감당할 여유가 거의 없다고 답하셨습니다. 그래서 점수가 몇 점이든, 이 안내가 먼저입니다. 다른 영역이 강해도 빈 지갑은 평균으로 사라지지 않습니다. 아래 첫 주 체크리스트부터 보십시오. 실업급여 신청, 129 긴급복지 상담, 채무 조정까지 적어 두었습니다.</p>"
-            + "<p>오늘 밤 마음까지 위험하시면 <a href=\"tel:109\">109</a> 자살예방 상담전화로 전화하십시오. 무료이고 비밀이 보장되며 24시간 열려 있습니다. 먹을 것과 월세와 공과금이 급하시면 <a href=\"tel:129\">129</a>입니다.</p>"
+            + "<p>생활비를 감당할 여유가 거의 없다고 답하셨습니다. 그래서 점수가 몇 점이든, 이 안내가 먼저입니다. 다른 영역이 강해도 빈 지갑은 평균으로 사라지지 않습니다. 아래 첫 주 체크리스트부터 보십시오. 실업급여 신청, 한국 129 긴급복지 상담, 채무 조정까지 적어 두었습니다.</p>"
+            + "<p>오늘 밤 마음까지 위험하시면 한국 <a href=\"tel:109\">109</a> 자살예방 상담전화로 전화하십시오. 무료이고 비밀이 보장되며 24시간 열려 있습니다. 한국에서 당장 위험하시면 <a href=\"tel:119\">119</a>입니다. 먹을 것과 월세와 공과금이 급하시면 한국 <a href=\"tel:129\">129</a>입니다.</p>"
           : "<p class=\"du-label\">Before the score · living costs first</p>"
             + "<p class=\"du-title\">You need a living-cost plan right now.</p>"
-            + "<p>You answered that you have almost no room to cover essential costs. So whatever the score says, this comes first: strength elsewhere does not average away an empty purse. Start with the &lsquo;This week&rsquo; block below — unemployment insurance, the 211 emergency line, and debt counseling, with three things to do this week.</p>"
-            + "<p>If tonight feels dangerous as well, call or text <a href=\"tel:988\">988</a> — free, confidential, 24 hours. For food, rent, and utility bills, dial <a href=\"tel:211\">211</a>.</p>";
+            + "<p>You answered that you have almost no room to cover essential costs. So whatever the score says, this comes first: strength elsewhere does not average away an empty purse. Start with the &lsquo;This week&rsquo; block below — unemployment insurance, the United States 211 living-cost line, and debt counseling, with three things to do this week.</p>"
+            + "<p>If tonight feels dangerous as well, in the United States call or text <a href=\"tel:988\">988</a> — free, confidential, 24 hours; United States immediate danger: <a href=\"tel:911\">911</a>. For food, rent, and utility bills in the United States, dial <a href=\"tel:211\">211</a>.</p>";
         urgentEl.classList.add("show");
       } else {
         urgentEl.innerHTML = "";
@@ -4318,6 +4322,13 @@
       var d = diagResult.domains;
       var role = ROLES[diagResult.roleIndex === null ? 5 : diagResult.roleIndex];
       document.getElementById("diag-score-num").textContent = String(diagResult.score);
+      var riskBand = BANDS[diagResult.bandIndex];
+      document.getElementById("diag-risk-level").textContent = L === "ko"
+        ? "위험 단계: " + riskBand.riskKo + " (" + riskBand.range + ")"
+        : "Risk level: " + riskBand.riskEn + " (" + riskBand.range + ")";
+      document.getElementById("diag-confidence-line").textContent = diagResult.confidence === null ? "" : (L === "ko"
+        ? "응답 정확도는 이렇게 답하셨습니다: \u201C" + CONFIDENCE.ko[diagResult.confidence] + "\u201D"
+        : "You said your answers are: \u201C" + CONFIDENCE.en[diagResult.confidence] + "\u201D");
       document.getElementById("diag-band-title").textContent = L === "ko" ? band.titleKo : band.titleEn;
       document.getElementById("diag-band-text").textContent = L === "ko" ? band.textKo : band.textEn;
       document.getElementById("diag-meter-fill").style.width = diagResult.score + "%";
@@ -4408,11 +4419,19 @@
         L === "ko" ? DOMAINS[wd].moduleKo : DOMAINS[wd].moduleEn) + " " + (L === "ko" ? role.moduleKo : role.moduleEn);
 
       var cautionEl = document.getElementById("diag-caution");
-      if (diagResult.confidence !== null && diagResult.confidence <= 1) {
-        /* Quote the person's own accuracy choice back exactly. */
-        cautionEl.textContent = L === "ko"
-          ? "응답 정확도를 \u201C" + CONFIDENCE.ko[diagResult.confidence] + "\u201D라고 하셨으므로, 이 결과는 정확한 측정이 아니라 첫 스케치로 읽으십시오. " + role.cautionKo
-          : "You said your answers are \u201C" + CONFIDENCE.en[diagResult.confidence] + ",\u201D so read this as a first sketch, not an exact measurement. " + role.cautionEn;
+      if (diagResult.confidence !== null) {
+        /* Always quote the person's own accuracy choice back exactly,
+           whichever of the four answers they picked. */
+        var confLabel = CONFIDENCE[L][diagResult.confidence];
+        if (diagResult.confidence <= 1) {
+          cautionEl.textContent = L === "ko"
+            ? "응답 정확도를 \u201C" + confLabel + "\u201D라고 하셨으므로, 이 결과는 정확한 측정이 아니라 첫 스케치로 읽으십시오. " + role.cautionKo
+            : "You said your answers are \u201C" + confLabel + ",\u201D so read this as a first sketch, not an exact measurement. " + role.cautionEn;
+        } else {
+          cautionEl.textContent = L === "ko"
+            ? "응답 정확도를 \u201C" + confLabel + "\u201D라고 하셨습니다. 그래도 이 결과는 무엇을 먼저 할지 정하는 먼저 살펴보는 도구로 읽으십시오. " + role.cautionKo
+            : "You said your answers are \u201C" + confLabel + ".\u201D Even so, read this as a screening that helps you decide what to do first. " + role.cautionEn;
+        }
         cautionEl.classList.add("show");
       } else {
         cautionEl.textContent = "";
@@ -4466,10 +4485,10 @@
           " · 응답 정확도는 이렇게 답하셨습니다: " + CONFIDENCE.ko[diagResult.confidence === null ? 2 : diagResult.confidence]);
         lines.push("");
         if (diagResult.urgent) {
-          lines.push("[생계 긴급] 생활비를 감당할 여유가 거의 없다고 답하셨습니다. 점수보다 먼저 생계 대책이 필요합니다. 이번 주: 실업급여 신청(고용24·고용센터), 129 긴급복지 상담, 채권자 한 곳에 연체 전 조정 전화. 오늘 밤 마음이 위험하면 109 자살예방 상담전화.");
+          lines.push("[생계 긴급] 생활비를 감당할 여유가 거의 없다고 답하셨습니다. 점수보다 먼저 생계 대책이 필요합니다. 이번 주: 실업급여 신청(고용24·고용센터), 한국 129 긴급복지 상담, 채권자 한 곳에 연체 전 조정 전화. 오늘 밤 마음이 위험하면 한국 109 자살예방 상담전화, 한국에서 당장 위험하면 119.");
           lines.push("");
         }
-        lines.push("전체 점수: " + diagResult.score + " / 100 (" + band.titleKo + ")");
+        lines.push("전체 점수: " + diagResult.score + " / 100 · 위험 단계: " + BANDS[diagResult.bandIndex].riskKo + " (" + BANDS[diagResult.bandIndex].range + ") · " + band.titleKo);
         lines.push(band.textKo);
         lines.push("");
         lines.push("이 결과가 보여 주는 모습: " + type.titleKo);
@@ -4499,7 +4518,7 @@
         lines.push("");
         lines.push("첫 주 체크리스트");
         (WEEK_TASKS[role.id] || WEEK_TASKS.transition).ko.forEach(function (t, i) { lines.push((i + 1) + ". " + t); });
-        lines.push("첫 주 체크리스트: 실업급여는 고용24·고용센터 · 긴급복지는 129 · 건강보험료 경감·임의계속가입은 1577-1000 · 채무 조정 상담은 신용회복위원회 1600-5500 · 폐업·재기 지원은 소상공인시장진흥공단 1357 · 위기 상담은 109, 당장 위험하면 119.");
+        lines.push("첫 주 체크리스트: 실업급여는 고용24·고용센터 · 한국 긴급복지는 129 · 건강보험료 경감·임의계속가입은 1577-1000 · 채무 조정 상담은 신용회복위원회 1600-5500 · 폐업·재기 지원은 소상공인시장진흥공단 1357 · 한국 위기 상담은 109, 한국에서 당장 위험하면 119.");
         lines.push("");
         lines.push("30일 · 60일 · 90일 계획");
         lines.push(ui.planWhen[0] + " — " + role.planTitlesKo[0] + ": " + role.planLeadsKo[0] + QUESTIONS[diagResult.drivers[0]].actKo);
@@ -4527,10 +4546,10 @@
           " · You said your answers are: " + CONFIDENCE.en[diagResult.confidence === null ? 2 : diagResult.confidence]);
         lines.push("");
         if (diagResult.urgent) {
-          lines.push("[Living costs first] You answered that you have almost no room to cover essential costs. A living-cost plan comes before any score. This week: file for unemployment insurance with the state where you worked (free; first payment generally in two to three weeks), dial 211 for food, rent, and utilities, and call one creditor before a payment is missed. If tonight feels dangerous, call or text 988.");
+          lines.push("[Living costs first] You answered that you have almost no room to cover essential costs. A living-cost plan comes before any score. This week: file for unemployment insurance with the state where you worked (free; first payment generally in two to three weeks), dial United States 211 for food, rent, and utilities, and call one creditor before a payment is missed. If tonight feels dangerous in the United States, call or text 988; immediate danger: 911.");
           lines.push("");
         }
-        lines.push("Overall score: " + diagResult.score + " / 100 (" + band.titleEn + ")");
+        lines.push("Overall score: " + diagResult.score + " / 100 · Risk level: " + BANDS[diagResult.bandIndex].riskEn + " (" + BANDS[diagResult.bandIndex].range + ") · " + band.titleEn);
         lines.push(band.textEn);
         lines.push("");
         lines.push("What this looks like: " + type.titleEn);
@@ -4560,7 +4579,7 @@
         lines.push("");
         lines.push("Your first-week checklist");
         (WEEK_TASKS[role.id] || WEEK_TASKS.transition).en.forEach(function (t, i) { lines.push((i + 1) + ". " + t); });
-        lines.push("First-week checklist: unemployment benefits — file with the state where you worked (usa.gov or dol.gov; filing is free). Health coverage — 60-day window on HealthCare.gov; compare COBRA and a spouse's plan. Mortgage or rent — call before a missed payment and ask about hardship options. Debts — NFCC nonprofit counselors, first review free or low-cost. Food, rent, utilities — dial 211. Business closed — SCORE and SBDC mentoring is free. Crisis — call or text 988; immediate danger, 911.");
+        lines.push("First-week checklist: unemployment benefits — file with the state where you worked (usa.gov or dol.gov; filing is free). Health coverage — 60-day window on HealthCare.gov; compare COBRA and a spouse's plan. Mortgage or rent — call before a missed payment and ask about hardship options. Debts — NFCC nonprofit counselors, first review free or low-cost. Food, rent, utilities — in the United States, dial 211. Business closed — SCORE and SBDC mentoring is free. United States crisis help — call or text 988; United States immediate danger: 911.");
         lines.push("");
         lines.push("Your 30 · 60 · 90-day plan");
         lines.push(ui.planWhen[0] + " — " + role.planTitlesEn[0] + ": " + role.planLeadsEn[0] + QUESTIONS[diagResult.drivers[0]].actEn);
@@ -4971,6 +4990,10 @@
       document.title = next === "ko" ? "Consuming Fire Institute — AI가 흉내 낼 수 없는 사람이 되십시오" : "Consuming Fire Institute — Become someone AI cannot fake";
       renderQuestion();
       if (diagResult) { renderResult(); }
+      var diagStatus = document.getElementById("diag-report-status");
+      if (diagStatus) diagStatus.textContent = "";
+      var sheetStatus = document.getElementById("sheet-status");
+      if (sheetStatus) sheetStatus.textContent = "";
       refreshFormLanguage();
       setStatus("", true);
     }
@@ -5139,26 +5162,39 @@
          about 15 days. Debt $42,000: credit cards $16,000 at 26.99%,
          equipment loan $9,000 at 11%, supplier and landlord arrears
          $8,500 at 0%, personal loan $8,500 at 12.5%. Net worth
-         -$26,350. Hardship minimums now total $180 a month. */
+         -$26,350. Hardship minimums now total $180 a month.
+         One offer model everywhere, from the Business Model Canvas
+         (activity 17): Mark sells a $350 review day, canvas 6 clients
+         a month = $2,100 in, $460 costs, $1,640 left; his first test
+         is two review days = $700 in, $480 left after travel,
+         printing, software, and insurance. Tasha sells a $45 Friday
+         bake box, canvas 12 families x $45 x 4 weeks = $2,160 in,
+         $1,184 costs, $976 left; her first test is six families for
+         four weeks = $1,080 in, $328 left after costs. Adjacent
+         activities (Ikigai, informational interviews, value
+         proposition, Lean Canvas, Mom Test, Jobs-to-be-Done, income
+         experiment, AI interview prep, WOOP, SMART, weekly review,
+         kanban, GROW) use these same prices and derived amounts;
+         the old per-file and per-cake prices are gone. */
       var US_EX = [
         ["lifeline",
          "Mark drew one line from age 22 to 51. High points: hired at the insurer at 32, promoted to claims manager at 41, a junior adjuster he trained now running her own team. Low points: his father's death at 38, and September 2026, when the company replaced most claims review with software and laid him off after 19 years. Under the low points he wrote what carried him: a wife who stayed calm, a church small group, and work he was still proud of. His one sentence: \"Every valley so far had people in it. This one does too.\"",
          "Tasha's line runs from her first bakery job at 19 to closing her own shop in July 2026. High points: opening day in 2020, the first year she paid herself a real salary, regulars who ordered birthday cakes every year. Low points: the oven repair that went on a credit card, the slow months she hid from her daughter, and locking the door for the last time. She wrote honestly that she is angry at God and has stopped going to church. Under the line she wrote: \"I fed a neighborhood for six years. That was real, even if the shop is gone.\""],
         ["bridges",
          "Mark marked himself in the middle zone, not at a new beginning. The ending is real: his badge, his team, and his title are gone. He is not ready to name what is next, and he stopped pretending otherwise at home. His middle-zone work for this month: file for unemployment, keep a morning routine, and talk to five people who know his work. He wrote, \"I am between. Between is a place, not a failure.\"",
-         "Tasha marked herself at the end of an ending. The bakery closed in July 2026, but she was still answering supplier emails as if she might reopen. Naming it helped: the shop is closed, the $42,000 of debt is real, and delivery driving is bridge work, not her identity. Her middle-zone step this week was one call to 211 and one honest talk with her sister. She wrote, \"I do not know the next thing yet. I know I am not going back.\""],
+         "Tasha marked herself at the end of an ending. The bakery closed in July 2026, but she was still answering supplier emails as if she might reopen. Naming it helped: the shop is closed, the $42,000 of debt is real, and delivery driving is bridge work, not her identity. Her middle-zone step this week was one call to United States 211 and one honest talk with her sister. She wrote, \"I do not know the next thing yet. I know I am not going back.\""],
         ["via",
          "Mark's top five strengths came back as judgment, fairness, honesty, love of learning, and perseverance. He tied each one to a real scene: judgment, catching a fraudulent claim a new adjuster had approved; fairness, splitting a disputed caseload so no one carried the worst files alone; honesty, telling a claimant plainly why part of a claim was denied. He wrote, \"Software can read the file. It cannot look a person in the eye and be fair. That part is mine.\"",
          "Tasha's top five were kindness, creativity, humor, social intelligence, and perseverance. Real scenes: kindness, the free loaf she set aside every Friday for an older customer; creativity, turning day-old bread into a Saturday special that sold out; humor, the chalkboard jokes regulars photographed. She wrote, \"None of these closed with the shop. They are still how I work, wherever I work next.\""],
         ["ikigai",
-         "Mark's four circles: he loves untangling a messy claim; he is good at spotting what a file is missing; small clinics and insurers need clean, honest claims review; and two former contacts said they would pay $300 for a one-time review of stuck files. Where the circles overlap he wrote one testable sentence: \"I help small offices clear stuck claims fairly, one file at a time.\" He is testing it with two paid reviews before he calls it a plan.",
-         "Tasha's circles: she loves baking for people she knows by name; she is good at cakes that taste like somebody cared; Atlanta parents need birthday cakes they can trust; and three regulars already asked if she would bake from home. Her overlap sentence: \"Weekend cakes for families who used to come to my shop.\" She priced a cake at $85, checked Georgia cottage-food rules first, and treated the first six orders as a test, not a comeback."],
+         "Mark's four circles: he loves untangling a messy claim; he is good at spotting what a file is missing; small clinics and insurers need clean, honest claims review; and two former contacts said they would pay $350 for a review day clearing stuck files. Where the circles overlap he wrote one testable sentence: \"I help small offices clear stuck claims fairly, one review day at a time.\" He is testing it with two paid review days before he calls it a plan; six clients a month is the canvas he is testing toward.",
+         "Tasha's circles: she loves baking for people she knows by name; she is good at food that tastes like somebody cared; Atlanta working families need a Friday dinner they can trust; and three regulars already asked if she would bake from home again. Her overlap sentence: \"A Friday bake box for families who used to come to my shop.\" She priced the box at $45, checked Georgia cottage-food rules first, and treated the first six families, four weeks each, as a test toward the twelve-family canvas, not a comeback."],
         ["values card",
-         "Mark started with ten cards and cut them to three: honesty, family, and useful work. The hard cut was status; he admitted he liked being the person others called. He wrote what each value costs this month: honesty means telling his wife the real numbers, family means dinner without his phone, and useful work means taking the small paid review seriously instead of waiting for a title to come back.",
+         "Mark started with ten cards and cut them to three: honesty, family, and useful work. The hard cut was status; he admitted he liked being the person others called. He wrote what each value costs this month: honesty means telling his wife the real numbers, family means dinner without his phone, and useful work means taking the small paid review day seriously instead of waiting for a title to come back.",
          "Tasha's final three were her daughter, honesty, and rest. Cutting \"success\" hurt; she had measured herself by the shop for six years. She wrote what the three require now: her daughter gets the truth in words a 9-year-old can carry, honesty means opening every creditor letter the day it arrives, and rest means one evening a week with no delivery app open. \"I am not rebuilding on the same fuel,\" she wrote."],
         ["odyssey",
          "Mark sketched three different five-year lives. One: back inside insurance, running a smaller team that handles the hard claims software cannot. Two: independent claims reviewer for clinics and small insurers, working from home. Three: teaching claims handling at a community college two days a week and consulting the rest. He rated each for money, energy, and fit, and wrote the first small step for the second life, because it scared him least and used his name best.",
-         "Tasha drew three lives. One: weekend home bakery that grows slowly and stays small on purpose. Two: lead baker for a grocery or hotel kitchen, steady paycheck, no lease with her name on it. Three: teaching baking classes for kids and parents on Saturdays. She marked the second life as the money answer and the first as the heart answer, and wrote, \"I get to test both before I sign anything. No new lease until the debt plan is real.\""],
+         "Tasha drew three lives. One: a Friday bake box that grows to twelve families and stays small on purpose. Two: lead baker for a grocery or hotel kitchen, steady paycheck, no lease with her name on it. Three: teaching baking classes for kids and parents on Saturdays. She marked the second life as the money answer and the first as the heart answer, and wrote, \"I get to test both before I sign anything. No new lease until the debt plan is real.\""],
         ["mission",
          "Mark's mission statement: \"I bring fair judgment to messy situations and leave people calmer than I found them.\" His rule of life fits on one page: up at 6:30, Scripture and coffee before news, job-search work 9 to noon, a walk after lunch, no email after dinner, church on Sunday, one person thanked every Friday. His partner heard it read aloud and dated the page.",
          "Tasha's mission statement: \"I feed people and tell the truth, starting at my own table.\" Her rule of life: daughter to school, delivery shifts four days a week, creditor letters opened the day they come, one evening fully off, a psalm read out loud on Sunday even while she is angry at God. She wrote, \"Small and kept beats big and broken.\" Her partner signed and dated the page."],
@@ -5167,70 +5203,70 @@
          "Tasha rebuilt a week from her last month at the bakery: 22 hours baking, 9 on customers and the register, 6 on ordering and suppliers, 5 on cleaning, 4 on bookkeeping she kept putting off, and 3 worrying at night, which she counted on purpose. She wrote, \"The baking was never the problem. The hours nobody saw, and the money I did not track, were.\" Her delivery week now is simpler, and she protects two evenings from it."],
         ["eisenhower",
          "Mark sorted his old tasks into four boxes. Urgent and important: disputed claims with deadlines. Important, not urgent: training adjusters and reviewing denial letters for fairness. Urgent, not important: routine status emails, which software now sends. Neither: reports nobody read. He marked the routine box as the part software took, and wrote his job search the same way: unemployment filing and creditor calls first, learning second, scrolling job boards last.",
-         "Tasha sorted a bakery week: urgent and important was the Saturday cake orders; important, not urgent was pricing and bookkeeping, the box she always skipped; urgent, not important was answering every message instantly; neither was re-arranging shelves when she was anxious. She wrote, \"The skipped box is where the shop actually died.\" This week her important-not-urgent box holds the NFCC call and the debt list."],
+         "Tasha sorted a bakery week: urgent and important was the Saturday rush at the shop; important, not urgent was pricing and bookkeeping, the box she always skipped; urgent, not important was answering every message instantly; neither was re-arranging shelves when she was anxious. She wrote, \"The skipped box is where the shop actually died.\" This week her important-not-urgent box holds the NFCC call and the debt list."],
         ["o*net",
          "Mark broke his claims manager job into tasks using the O*NET list for claims adjusters and examiners: reviewing files, checking policy terms, interviewing claimants, negotiating settlements, training staff, writing denial reasons. He marked routine file review and standard letters as highly automatable, and negotiation, fraud judgment, and training as hard to automate. His sentence: \"About half my week was machine work. The other half is what I am selling now.\"",
-         "Tasha used the O*NET list for bakers and food service managers: mixing and baking, decorating, ordering supplies, pricing, hiring, handling complaints, keeping food-safety records. Baking and decorating scored low for automation; ordering, scheduling, and routine bookkeeping scored high. She wrote, \"A machine can order flour. It cannot tell that Mrs. Johnson's cake needs to be less sweet this year because of her health.\""],
+         "Tasha used the O*NET list for bakers and food service managers: mixing and baking, decorating, ordering supplies, pricing, hiring, handling complaints, keeping food-safety records. Baking and decorating scored low for automation; ordering, scheduling, and routine bookkeeping scored high. She wrote, \"A machine can order flour. It cannot tell that Mrs. Johnson's Friday box needs to be less sweet this year because of her health.\""],
         ["holland",
          "Mark's Interest Profiler result came back Conventional, Investigative, and Social, in that order. It fit: he likes order, evidence, and helping people through a process. It also warned him off pure sales roles he had been applying to out of panic. He wrote, \"I do not need a new personality. I need work that uses the one I have, with less routine in it.\"",
-         "Tasha's result was Artistic, Social, and Enterprising. She laughed at first, then nodded: making things, feeding people, and running her own show. It helped her see why delivery driving alone feels flat, and why weekend cakes and teaching classes keep coming back in her plans. She wrote, \"The test did not give me a job. It gave me words for what I already knew.\""],
+         "Tasha's result was Artistic, Social, and Enterprising. She laughed at first, then nodded: making things, feeding people, and running her own show. It helped her see why delivery driving alone feels flat, and why Friday bake boxes and teaching classes keep coming back in her plans. She wrote, \"The test did not give me a job. It gave me words for what I already knew.\""],
         ["job crafting",
          "Mark crafted the work he is building: task crafting, he reviews only stuck or disputed files, not routine ones; relationship crafting, he meets clients by video so they see a person, not a portal; meaning crafting, he calls it fairness work, not paperwork. He wrote, \"I cannot get my old job back. I can build the part of it that mattered.\"",
-         "Tasha crafted her bridge work: task crafting, she takes delivery blocks near her daughter's school; relationship crafting, weekend cakes go to families she knows by name; meaning crafting, she stopped calling herself a failed owner and started saying, \"I am a baker between shops, paying down debt.\" The words changed how she walked into a room."],
+         "Tasha crafted her bridge work: task crafting, she takes delivery blocks near her daughter's school; relationship crafting, Friday bake boxes go to families she knows by name; meaning crafting, she stopped calling herself a failed owner and started saying, \"I am a baker between shops, paying down debt.\" The words changed how she walked into a room."],
         ["swot",
          "Mark's SWOT, in plain words. Strengths: 19 years of claims judgment, a reputation former colleagues still call on. Weaknesses: slow with new software, no recent certification. Opportunities: clinics and small insurers drowning in stuck files, AI tools that draft routine letters for him. Threats: more automation, age bias in hiring, three months of cash. His one move from the page: sell the strength into the opportunity before the cash runs out.",
          "Tasha's SWOT. Strengths: six years of loyal regulars, cakes people remember, calm under a Saturday rush. Weaknesses: bookkeeping avoided, pricing too low, $42,000 of debt. Opportunities: weekend home orders, hotel and grocery bakeries hiring, free SCORE and SBDC mentoring. Threats: rent due monthly, card interest at 26.99%, burnout. Her one move: take the debt list to an NFCC counselor before taking any new loan."],
         ["transferable",
          "Mark mapped skills that travel: reading a policy and finding the deciding clause, calming an angry claimant, training new staff, writing a clear denial letter, spotting fraud patterns. Next to each he wrote where else it is paid for: clinic billing offices, insurance agencies, community college teaching, dispute mediation support. He wrote, \"Nineteen years did not evaporate. They need new addresses.\"",
-         "Tasha mapped hers: baking and decorating, costing a menu, training counter staff, handling a rush, remembering regulars, basic food-safety compliance. New addresses: grocery and hotel bakeries, school cafeterias, catering companies, weekend home orders, kids' baking classes. She wrote, \"The shop closed. The skills did not. I checked.\""],
+         "Tasha mapped hers: baking and decorating, costing a menu, training counter staff, handling a rush, remembering regulars, basic food-safety compliance. New addresses: grocery and hotel bakeries, school cafeterias, catering companies, Friday bake-box orders, kids' baking classes. She wrote, \"The shop closed. The skills did not. I checked.\""],
         ["star",
          "Mark wrote five STAR stories. One: a disputed claim sat for 90 days (situation); he owned the file (task); he re-interviewed the claimant and found the missing police report (action); the claim settled fairly in two weeks and the claimant wrote a thank-you note (result). He keeps the five stories on one page and practices them out loud, because interviews at 51 reward clear stories, not apologies for age.",
-         "Tasha wrote five stories from the bakery. One: a wedding cake order doubled two days before the wedding (situation); she had to deliver without breaking her other orders (task); she re-sequenced the bake schedule and called in a former employee for one shift (action); both cakes arrived on time and the couple sent three referrals (result). She uses the stories for bakery job interviews and for cake customers who ask what she can handle."],
+         "Tasha wrote five stories from the bakery. One: a wedding cake order doubled two days before the wedding (situation); she had to deliver without breaking her other orders (task); she re-sequenced the bake schedule and called in a former employee for one shift (action); both cakes arrived on time and the couple sent three referrals (result). She uses the stories for bakery job interviews and for bake-box families who ask what she can handle."],
         ["informational",
-         "Mark did five informational interviews in two weeks: a former colleague now at a clinic, an agency owner, a community college instructor, a mediator, and a claims director at a smaller insurer. He asked what work is piling up, what software handles badly, and who pays to fix it. Two of the five turned into his first paid file reviews at $300 each. He wrote, \"I stopped asking for a job and started asking about problems. The conversations changed.\"",
-         "Tasha did five interviews: a grocery bakery manager, a hotel pastry lead, a SCORE mentor, an SBDC advisor, and a caterer she used to supply. She asked what they hire for, what they pay, and what a home baker must prove. The SBDC advisor walked her through closing the business cleanly; the grocery manager asked for her resume. She wrote, \"Free help is real. I wish I had called SCORE two years ago.\""],
+         "Mark did five informational interviews in two weeks: a former colleague now at a clinic, an agency owner, a community college instructor, a mediator, and a claims director at a smaller insurer. He asked what work is piling up, what software handles badly, and who pays to fix it. Two of the five turned into his first paid review days at $350 each. He wrote, \"I stopped asking for a job and started asking about problems. The conversations changed.\"",
+         "Tasha did five interviews: a grocery bakery manager, a hotel pastry lead, a SCORE mentor, an SBDC advisor, and a caterer she used to supply. She asked what they hire for, what they pay, and what a bake-box seller must prove. The SBDC advisor walked her through closing the business cleanly; the grocery manager asked for her resume. She wrote, \"Free help is real. I wish I had called SCORE two years ago.\""],
         ["business model canvas",
-         "Mark filled a one-page canvas for independent claims review. Customers: small clinics and insurers with stuck files. Offer: a fair, written review in five business days. Price: $300 per file. Costs: about $40 a month in software and phone. Channels: former colleagues and informational interviews, not ads. His honest note in the corner: \"This is a bridge and a test, not yet a business. Two paid files so far.\"",
-         "Tasha filled a canvas for weekend cakes only, no shop. Customers: former regulars and parents within a short drive. Offer: one custom cake, ordered by Wednesday, picked up Saturday. Price: $85. Costs: about $30 of ingredients and box per cake, plus $110 of permit, market fee, and simple ads to start. Her note: \"Small on purpose. The last business grew faster than my bookkeeping. This one will not.\""],
+         "Mark filled a one-page canvas for independent claims review. Customers: small insurance agencies and clinics with 5 to 30 staff, with stuck files. Offer: denied claims reviewed by a person, in one day, in plain English. Channels: referrals from owners; relationships: a monthly review visit. Numbers that fit: 6 clients a month × $350 per review day = $2,100 in. Costs $460 (travel $240, printing and software $120, insurance $100). $2,100 − $460 = $1,640 left before his time and taxes. Resources: his judgment and checklists. Partners: an accountant who refers clients. Least-sure box: will owners pay monthly? Test: ask three owners after a first paid review. First test: two paid review days, before he counts on six clients a month. His honest note in the corner: \"This is a bridge and a test, not yet a business.\"",
+         "Tasha filled a canvas for a Friday bake box, no shop. Customers: working families and offices within delivery distance in Atlanta. Offer: a bake box they trust, ordered and paid ahead, so nobody has to cook after work on Friday. Channels: former regulars and school notices; relationships: a weekly box with a handwritten note. Numbers that fit: 12 families × $45 a box × 4 weeks = $2,160 in. Costs $1,184 (ingredients, boxes, and delivery gas 12 × $18 × 4 weeks = $864, plus kitchen rent $320). $2,160 − $1,184 = $976 left before her time and taxes. Resources: her recipes and her regulars. Partners: a wholesale supplier and a church kitchen. Least-sure box: kitchen rent. Test: price three kitchens before promising boxes. First test: six families for four weeks, before she counts on twelve. Her note: \"Small on purpose. The last business grew faster than my bookkeeping. This one will not.\""],
         ["value proposition",
-         "Mark matched pains to relief. Clinic managers' pain: denied claims pile up and nobody has time to appeal them well. His relief: he reads the file, finds the deciding clause, and drafts the appeal in plain language. His one-line promise: \"Stuck claims, reviewed fairly, in five days.\" He tested the line in interviews and cut every word that sounded like a brochure.",
-         "Tasha matched pains to relief. Parents' pain: grocery cakes taste like cardboard and custom shops need three weeks' notice. Her relief: a real cake from a baker they know, ordered by Wednesday. Her promise: \"The cake your kid actually asks for, from the baker who remembers your family.\" Regulars repeated the line back to her, which told her it was true."],
+         "Mark matched pains to relief. Clinic managers' pain: denied claims pile up and nobody has time to appeal them well. His relief: he reads the file, finds the deciding clause, and drafts the appeal in plain language. His one-line promise: \"Stuck claims, reviewed fairly, in one review day.\" The offer on his canvas is a $350 review day, six small offices a month. He tested the line in interviews and cut every word that sounded like a brochure.",
+         "Tasha matched pains to relief. Working families' pain: Friday comes, everyone is tired, and grocery food tastes like nobody cared. Her relief: a Friday bake box from a baker they know, ordered and paid ahead at $45, ready when work ends. Her promise: \"Friday dinner handled, by the baker who remembers your family.\" Regulars repeated the line back to her, which told her it was true."],
         ["lean canvas",
-         "Mark's lean canvas named the riskiest assumption first: that offices will pay $300 per file more than once. His test was small: two paid reviews, then ask each client for a second file or a referral. Result so far: one client sent a second file. He wrote, \"One repeat is not proof. It is a reason to run the next test instead of guessing.\"",
-         "Tasha's lean canvas named her riskiest assumption: that weekend cakes can bring in steady money without a shop. Test: six cakes in the first month at $85. She sold six, cleared $220 after costs, and two customers reordered. She wrote, \"The test passed small. Small is the point right now.\" She will not sign a lease on the strength of six cakes."],
+         "Mark's lean canvas named the riskiest assumption first: that offices will pay $350 for a review day more than once, until six clients a month is real. His test was small: two paid review days, then ask each client for a second day or a referral. Result so far: one client booked a second day. He wrote, \"One repeat is not proof. It is a reason to run the next test instead of guessing.\"",
+         "Tasha's lean canvas named her riskiest assumption: that twelve families will prepay $45 a week for a Friday bake box, four weeks at a time, without a shop. Her test was smaller: six families for four weeks. All six stayed, $328 was left after costs, and two families asked to continue. She wrote, \"The test passed small. Small is the point right now.\" The next test is twelve families, the canvas number. She will not sign a lease on the strength of six families."],
         ["mom test",
-         "Mark ran ten customer interviews using Mom Test rules: ask about past behavior, not opinions. Instead of \"Would you pay for claims review?\" he asked, \"Tell me about the last denied claim that sat too long. What did it cost you?\" Three managers described real money stuck in files. He wrote, \"Nobody lied to me, because I stopped asking questions that invite lying.\"",
-         "Tasha asked ten former regulars about the last birthday cake they bought: where, what it cost, what went wrong. She did not ask, \"Would you buy from me again?\" Six described grocery cakes they were embarrassed to serve. She wrote, \"People were kind about my shop. Their past orders told me the truth about price.\" She set $85 from those answers, not from hope."],
+         "Mark ran ten customer interviews using Mom Test rules: ask about past behavior, not opinions. Instead of \"Would you pay for claims review?\" he asked, \"Tell me about the last denied claim that sat too long. What did it cost you?\" Three managers described real money stuck in files, and two had paid outside reviewers $350 or more before, so his $350 review day came from their past spending, not from hope. He wrote, \"Nobody lied to me, because I stopped asking questions that invite lying.\"",
+         "Tasha asked ten former regulars about the last Friday dinner they bought when they were too tired to cook: where, what it cost, what went wrong. She did not ask, \"Would you buy a bake box from me?\" Six described takeout that cost more than $45 and still disappointed the family. She wrote, \"People were kind about my shop. Their past orders told me the truth about price.\" She set the $45 box from those answers, not from hope, and six families prepaid the first four weeks."],
         ["jobs-to-be-done",
-         "Mark's Jobs-to-be-Done sentence: \"When a denied claim sits too long, a clinic manager hires my review to get a fair answer fast, without hiring staff.\" He tested it against his ten interviews; the words \"fair\" and \"fast\" came from customers, not from him. He wrote the sentence on his one-page offer and removed everything that did not serve it.",
-         "Tasha's sentence: \"When a child's birthday is coming and she wants a cake that feels personal, a parent hires my Saturday cake to look like the parent who remembered.\" She tested it with regulars; one mother said, \"That is exactly it.\" Tasha wrote, \"I am not selling flour and sugar. I never was.\""],
+         "Mark's Jobs-to-be-Done sentence: \"When a denied claim sits too long, a clinic manager hires my monthly review day to get a fair answer fast, without hiring staff.\" He tested it against his ten interviews; the words \"fair\" and \"fast\" came from customers, not from him. He wrote the sentence on his one-page offer and removed everything that did not serve it.",
+         "Tasha's sentence: \"When Friday comes and working parents are too tired to cook, a family hires my $45 Friday bake box to end the week with food they trust, without a restaurant bill.\" She tested it with regulars; one mother said, \"That is exactly it.\" Tasha wrote, \"I am not selling flour and sugar. I never was.\""],
         ["cash runway",
          "Mark's runway page: cash on hand $9,600 ($3,600 checking, $6,000 savings). Essential costs $3,200 a month: mortgage $1,450, utilities $260, groceries $510, car payment and insurance $410, health premium $320, phone $70, minimum debt payments $180. The math: $9,600 divided by $3,200 is 3 months. He wrote the date his money runs out if nothing changes, filed for Ohio unemployment the same week, and called his mortgage servicer before missing any payment to ask about hardship options.",
-         "Tasha's runway page: cash on hand $1,150. Essential costs $2,300 a month: rent $1,250, utilities $170, groceries $380, car insurance and gas $260, phone $60, hardship minimum debt payments $180. The math: $1,150 divided by $2,300 is half a month, about 15 days. She wrote the date, called 211 for food and utility help the same day, and called her landlord before rent was late. She wrote, \"Fifteen days is scary. It is also a number I can plan against.\""],
+         "Tasha's runway page: cash on hand $1,150. Essential costs $2,300 a month: rent $1,250, utilities $170, groceries $380, car insurance and gas $260, phone $60, hardship minimum debt payments $180. The math: $1,150 divided by $2,300 is half a month, about 15 days. She wrote the date, called United States 211 for food and utility help the same day, and called her landlord before rent was late. She wrote, \"Fifteen days is scary. It is also a number I can plan against.\""],
         ["net worth",
          "Mark's net worth page. Assets: cash $9,600, car $14,000, home $240,000, retirement $86,000; total $349,600. Debts: mortgage $168,000, car loan $9,600, credit card $4,800, medical bill $600; total $183,000. Net worth: $349,600 minus $183,000 is $166,600. He wrote, \"I am not broke. I am illiquid and unemployed, which is different, and it changes what I do next.\"",
          "Tasha's net worth page. Assets: cash $1,150, car $6,500, bakery equipment resale value $6,000, household items $2,000; total $15,650. Debts: $42,000 all in. Net worth: $15,650 minus $42,000 is -$26,350. She wrote the negative number without flinching and added, \"Now it is a number on paper, not a voice at 3 a.m. Numbers can be worked on.\""],
         ["zero-based",
-         "Mark's zero-based month: income he can count on is unemployment estimated at $1,850 (Ohio has not decided yet) plus $520 net from two paid file reviews, total $2,370. Essential costs are $3,200, so he planned an $830 draw from savings on purpose, not by surprise: $2,370 plus $830 equals $3,200, every dollar assigned. Against 50/30/20 on $2,370 (needs $1,185, wants $711, savings $474), he wrote, \"The rule describes a normal month. Mine is not normal yet. The zero-based page is the honest one.\"",
-         "Tasha's zero-based month: delivery driving nets about $1,600 and weekend cakes cleared $220, total $1,820. Essential costs are $2,300, so she planned a $480 draw from her $1,150 cash and wrote what it leaves: $670. Every dollar has a job, including the $180 of hardship debt minimums. Against 50/30/20 on $1,820 (needs $910, wants $546, savings $364), she wrote, \"My rent alone breaks the rule. The rule can wait; the plan cannot.\""],
+         "Mark's zero-based month: income he can count on is unemployment estimated at $1,850 (Ohio has not decided yet) plus $480 left from two paid review days at $350, total $2,330. Essential costs are $3,200, so he planned an $870 draw from savings on purpose, not by surprise: $2,330 plus $870 equals $3,200, every dollar assigned. Against 50/30/20 on $2,330 (needs $1,165, wants $699, savings $466), he wrote, \"The rule describes a normal month. Mine is not normal yet. The zero-based page is the honest one.\"",
+         "Tasha's zero-based month: delivery driving nets about $1,600 and her first bake-box test left $328 after costs, total $1,928. Essential costs are $2,300, so she planned a $372 draw from her $1,150 cash and wrote what it leaves: $778. Every dollar has a job, including the $180 of hardship debt minimums. Against 50/30/20 on $1,928 (needs $964, wants $578, savings $386), she wrote, \"My rent alone breaks the rule. The rule can wait; the plan cannot.\""],
         ["snowball",
          "Mark listed three debts: medical bill $600 at 0% (minimum $50), credit card $4,800 at 24.99% (minimum $130), car loan $9,600 at 6.9% (payment $290). With $150 extra a month, snowball order (smallest first) and avalanche order (highest rate first) both finish in about 28 months; avalanche saves about $79 of interest. He chose snowball anyway: the medical bill is gone in about three months, and he wrote, \"I need one finished thing on the page. $79 is a fair price for momentum.\"",
          "Tasha listed $42,000: credit cards $16,000 at 26.99%, personal loan $8,500 at 12.5%, equipment loan $9,000 at 11%, arrears $8,500 at 0%. Her hardship minimums total $180, which does not cover the card interest alone, about $360 a month, so she took the list to an NFCC nonprofit counselor. In the counselor's scenario, with card rates negotiated down and $700 a month to debt once income steadies, avalanche finishes in about 75 months and snowball in about 81, a difference of about $4,662 in interest. She chose avalanche, with the counselor checking the real offers before she signs anything."],
         ["emergency fund",
          "Mark's ladder: one week of essentials is $3,200 times 12 divided by 52, about $738. One month is $3,200. Three months is $9,600, which is exactly the cash he has. He wrote, \"My emergency fund and my runway are the same money right now. The goal is income first, then rebuild the ladder so it is a cushion again, not a countdown.\" First rung after income returns: refill one week, $738, in a separate account.",
-         "Tasha's ladder: one week of essentials is $2,300 times 12 divided by 52, about $531. One month is $2,300. Three months is $6,900. Her $1,150 cash covers a little over two weeks. She set the first rung small and real: keep $531 untouched in a separate account once cake income steadies, then build to one month. She wrote, \"A ladder I can see beats a mountain I cannot.\""],
+         "Tasha's ladder: one week of essentials is $2,300 times 12 divided by 52, about $531. One month is $2,300. Three months is $6,900. Her $1,150 cash covers a little over two weeks. She set the first rung small and real: keep $531 untouched in a separate account once bake-box income steadies, then build to one month. She wrote, \"A ladder I can see beats a mountain I cannot.\""],
         ["income experiment",
-         "Mark's experiment: paid claims-file reviews at $300 each. Costs were $80 for software and printing across two files, so two reviews brought $600 of revenue and $520 net. Break-even was one file, since fixed costs were about $40 a month. Build, measure, learn: he built a one-page offer, measured replies from ten interviews, and learned managers care about speed and fairness, not his resume. Next test: ask both clients for a second file.",
-         "Tasha's experiment: weekend cakes at $85. Each cake costs about $30 in ingredients and box, leaving $55 per cake. Starting costs were $110 for permit, market fee, and simple ads, so break-even was two cakes ($110 divided by $55). She sold six cakes: $510 revenue, $180 of ingredient costs, $110 of starting costs, $220 cleared. Build, measure, learn: she built a Wednesday order deadline, measured reorders, and learned two customers came back without being asked."],
+         "Mark's experiment: two paid review days at $350 each, $700 in. Costs were travel $40 a client and printing and software $20 a client, plus $100 of insurance for the month, so $700 minus $120 minus $100 left $480 before his time and taxes. Break-even was the first client: each client contributes $290 after travel and printing, which already covers the $100 insurance. The canvas month, six clients, is $2,100 in, $460 of costs, $1,640 left. Build, measure, learn: he built a one-page offer, measured replies from ten interviews, and learned managers care about speed and fairness, not his resume. Next test: ask both clients for a second day, on the way to six clients a month.",
+         "Tasha's experiment: a first test of six families, a Friday bake box at $45, four weeks. That is 6 × $45 × 4 weeks = $1,080 in. Ingredients, boxes, and delivery gas run $18 a box, so 6 × $18 × 4 weeks = $432, plus kitchen rent $320; $1,080 minus $432 minus $320 left $328 before her time and taxes. Break-even was three families: each family contributes ($45 − $18) × 4 weeks = $108 a month, and three families cover the $320 kitchen rent. The canvas month, twelve families, is $2,160 in, $1,184 of costs, $976 left. Build, measure, learn: she built a Wednesday order deadline, measured who stayed, and learned two families asked to continue without being asked. Next test: twelve families, still no lease."],
         ["giving",
          "Mark kept giving in the plan at a size his runway allows: $50 a month from review income, plus two hours a month helping a younger adjuster who lost his job in the same layoff. He wrote, \"Giving is not what I do after I am safe. It is part of how I stay a person while I am not.\" He will revisit the amount when income is steady, with his wife and his partner in the conversation.",
-         "Tasha set giving at $20 a month from cake income and one home-cooked meal a month for an older neighbor who used to come to the shop. She wrote, \"Twenty dollars will not fix my debt or hers. It keeps me from believing I have nothing to give, which is the lie that was eating me.\" The amount is in her zero-based page, not left to leftovers."],
+         "Tasha set giving at $20 a month from bake-box income and one home-cooked meal a month for an older neighbor who used to come to the shop. She wrote, \"Twenty dollars will not fix my debt or hers. It keeps me from believing I have nothing to give, which is the lie that was eating me.\" The amount is in her zero-based page, not left to leftovers."],
         ["emergency help",
-         "Mark's emergency page, in order: Ohio unemployment insurance filed the week he was laid off, starting from the official state site reached through usa.gov, never a search ad. Health coverage: COBRA was quoted at $1,480 a month; a Marketplace plan on HealthCare.gov came to $320, and losing job coverage opened a 60-day window, so he compared both before the window closed. Mortgage: he called his servicer before missing a payment and asked about forbearance and hardship options. Local help: 211. Crisis: call or text 988. He wrote each date and confirmation number on one page.",
-         "Tasha's emergency page, in order: she called 211 for food, utility, and rent help near Atlanta and wrote down every program name and next step. She called her landlord before rent was late and asked plainly for a hardship arrangement. For the $42,000 of debt she booked a free session with an NFCC nonprofit credit counselor and refused a company that wanted a large fee up front to erase debt. For the closed business she asked SCORE and her local SBDC for free mentoring on closing cleanly. Crisis: call or text 988. She wrote, \"Every call was free. The expensive offers were the scams.\""],
+         "Mark's emergency page, in order: Ohio unemployment insurance filed the week he was laid off, starting from the official state site reached through usa.gov, never a search ad. Health coverage: COBRA was quoted at $1,480 a month; a Marketplace plan on HealthCare.gov came to $320, and losing job coverage opened a 60-day window, so he compared both before the window closed. Mortgage: he called his servicer before missing a payment and asked about forbearance and hardship options. United States living-cost help: dial 211. United States crisis help: call or text 988; immediate danger: 911. He wrote each date and confirmation number on one page.",
+         "Tasha's emergency page, in order: she called United States 211 for food, utility, and rent help near Atlanta and wrote down every program name and next step. She called her landlord before rent was late and asked plainly for a hardship arrangement. For the $42,000 of debt she booked a free session with an NFCC nonprofit credit counselor and refused a company that wanted a large fee up front to erase debt. For the closed business she asked SCORE and her local SBDC for free mentoring on closing cleanly. United States crisis help: call or text 988; immediate danger: 911. She wrote, \"Every call was free. The expensive offers were the scams.\""],
         ["examen",
          "Mark does the Examen at 9 p.m., five minutes. One recent entry: gratitude for a former colleague who called; the moment that drained him was checking email at dinner; the moment that gave life was helping his daughter with a school project; he asked forgiveness for snapping at his wife about money; tomorrow's one step was the servicer call. He wrote, \"Five minutes keeps the day from becoming one gray blur of shame.\"",
-         "Tasha does the Examen in the car after her last delivery, before she goes inside. One entry: gratitude for her daughter's laugh at breakfast; desolation when a creditor letter came; consolation when a regular ordered a cake and said, \"We missed you.\" She told God plainly she is still angry, then asked for sleep. She wrote, \"I do not have to sound healed to pray. I checked. The psalms do not either.\""],
+         "Tasha does the Examen in the car after her last delivery, before she goes inside. One entry: gratitude for her daughter's laugh at breakfast; desolation when a creditor letter came; consolation when a regular ordered a Friday bake box and said, \"We missed you.\" She told God plainly she is still angry, then asked for sleep. She wrote, \"I do not have to sound healed to pray. I checked. The psalms do not either.\""],
         ["lectio",
          "Mark read Psalm 42 slowly four times on Sunday, one phrase staying with him: \"Why are you cast down, O my soul?\" He sat with it instead of fixing it, prayed it back in his own words about the layoff, and rested without a plan for ten minutes. He wrote the phrase on a card by his desk. \"It gives the sadness a sentence,\" he wrote, \"so it stops shouting.\"",
          "Tasha read Psalm 13, the one that starts \"How long, Lord?\" She read it aloud in her kitchen, underlined \"How long\" three times, and prayed the same words about the debt and the closed shop. She did not force a happy ending. Her note: \"The Bible kept this prayer. That means my prayer belongs too.\""],
@@ -5241,8 +5277,8 @@
          "Mark wrote for 15 minutes a day for four days about the layoff, no editing. Day one was anger at the company. Day two was shame he had not said out loud. Day three surprised him: grief for the team, not the title. Day four ended with a list of what he still has. He wrote, \"The story got smaller and truer each day. It fits in a drawer now, not on my chest.\"",
          "Tasha wrote four days about closing the bakery. Day one: the last Saturday. Day two: the money she hid from herself. Day three: anger at God and at her own pricing. Day four: what the shop gave her daughter, including a mother who can build something. She wrote, \"I stopped rehearsing it at 3 a.m. The page holds it now.\""],
         ["gratitude",
-         "Mark's gratitude list runs three a day, specific or it does not count: his wife's calm at the budget table, a former adjuster who sent a job lead, a $300 review that arrived on time. On the hard day he wrote, \"Hot coffee. A working car. A daughter who still asks me questions.\" He says the practice does not deny the layoff; it denies the layoff the whole story.",
-         "Tasha writes three before bed: her daughter's teacher who sent home extra snacks without a fuss, the 211 operator who stayed on the line, a regular who ordered a cake at full price and refused a discount. One night all she had was, \"We ate. We are inside. Tomorrow is another chance to call.\" She wrote, \"Small gratitude is still gratitude. It counts.\""],
+         "Mark's gratitude list runs three a day, specific or it does not count: his wife's calm at the budget table, a former adjuster who sent a job lead, a $350 review day that paid on time. On the hard day he wrote, \"Hot coffee. A working car. A daughter who still asks me questions.\" He says the practice does not deny the layoff; it denies the layoff the whole story.",
+         "Tasha writes three before bed: her daughter's teacher who sent home extra snacks without a fuss, the United States 211 operator who stayed on the line, a regular who prepaid her Friday bake box and refused a discount. One night all she had was, \"We ate. We are inside. Tomorrow is another chance to call.\" She wrote, \"Small gratitude is still gratitude. It counts.\""],
         ["sabbath",
          "Mark kept one Sabbath from job searching: phone in a drawer from Saturday dinner to Sunday dinner, church, a long walk, a nap he did not apologize for. Monday's applications were better, not worse. He wrote, \"Rest is not a reward for getting hired. It is how I remember I am not only what I produce.\" His partner asks about it every week.",
          "Tasha turned the delivery app off for one full day, told her daughter it was their day, and baked nothing for anyone. They went to the park and ate sandwiches she did not have to sell. She wrote, \"The debt was still there Monday. So was I, and I was more myself.\" She protects one evening a week now and is building toward the full day."],
@@ -5250,14 +5286,14 @@
          "Mark's covenant with his partner has three promises: open every financial letter the day it arrives, job-search work 9 to noon on weekdays, and one honest money talk with his wife every Sunday. They check in Thursdays at 7 p.m. by phone, with dates written down. He wrote, \"A promise with a witness holds. Mine has a name and a Thursday.\"",
          "Tasha's covenant: creditor letters opened the same day, the NFCC appointment kept, and one evening a week with the delivery app off. Her partner checks in Tuesdays after her daughter is in bed. She wrote, \"I hid numbers for a year. Now one person sees them with me, and the hiding is over.\""],
         ["crisis",
-         "Mark saved two numbers in his phone and wrote them on his runway page: 988 to call or text in a crisis, free and confidential, 24 hours; and 211 for food, rent, and utility help. He told his partner where the page is. He wrote, \"I do not plan to need 988. I also did not plan to be laid off. The number is in the phone before the night I might need it.\" You can start here even if you have left church or are angry at God.",
-         "Tasha saved 988 and 211 in her phone and put both on the fridge where her sister can see them. She told her partner, \"If I go quiet for two days, call me, and if I sound unsafe, stay on the line while I call 988.\" She wrote, \"Asking for help is not the opposite of faith. Some nights it is the whole of it.\" You can start here even if you have left church or are angry at God."],
+         "Mark saved three United States numbers in his phone and wrote them on his runway page: 988 to call or text in a crisis, free and confidential, 24 hours, with 911 for immediate danger; and 211 for food, rent, and utility help. He told his partner where the page is. He wrote, \"I do not plan to need 988. I also did not plan to be laid off. The number is in the phone before the night I might need it.\" You can start here even if you have left church or are angry at God.",
+         "Tasha saved the United States numbers 988, 911, and 211 in her phone and put all three on the fridge where her sister can see them. She told her partner, \"If I go quiet for two days, call me, and if I sound unsafe, stay on the line while I call 988.\" She wrote, \"Asking for help is not the opposite of faith. Some nights it is the whole of it.\" You can start here even if you have left church or are angry at God."],
         ["15-minute",
          "Mark's first 15 minutes with AI: he pasted one paragraph of his resume into an AI tool and asked for a plainer version. It came back sounding like a brochure, so he cut the adjectives and kept one true line about training adjusters. He wrote, \"The machine drafted. I decided. That order matters, and it took fifteen minutes, not a course.\" He timed it, because starting felt bigger than it was.",
-         "Tasha's first 15 minutes: she asked an AI tool to rewrite her cake price list so it sounded warm and clear. It invented a flavor she does not sell, which she caught and deleted. The rest she kept. She wrote, \"It is a fast helper and a careless one. I can work with that, as long as I check.\""],
+         "Tasha's first 15 minutes: she asked an AI tool to rewrite her Friday bake-box price list so it sounded warm and clear. It invented a flavor she does not sell, which she caught and deleted. The rest she kept. She wrote, \"It is a fast helper and a careless one. I can work with that, as long as I check.\""],
         ["prompt",
          "Mark uses one prompt frame every week: role, context, task, format. Example: \"You are a careful editor. Context: I am a claims manager with 19 years of experience, laid off in September. Task: turn these five bullet points into a plain introduction. Format: three sentences, no adjectives like dynamic.\" He keeps the frame on a card and changes only the context line.",
-         "Tasha's frame: \"You are a friendly copywriter. Context: I ran a bakery for six years and now take weekend cake orders at $85. Task: write a short post for former regulars. Format: under 80 words, warm, no hype.\" She checks every price and date in the output before posting, because the tool once changed her price."],
+         "Tasha's frame: \"You are a friendly copywriter. Context: I ran a bakery for six years and now take Friday bake-box orders at $45 a box. Task: write a short post for former regulars. Format: under 80 words, warm, no hype.\" She checks every price and date in the output before posting, because the tool once changed her price."],
         ["sift",
          "Mark used SIFT on an AI answer that claimed Ohio unemployment pays a flat amount to everyone. Stop: he did not forward it. Investigate the source: the answer cited no official page. Find better coverage: he checked the official state site reached through usa.gov. Trace the claim: benefits depend on past wages and state rules, so the flat-amount claim was wrong. He logged it as AI error number one and wrote, \"Confident is not the same as correct.\"",
          "Tasha used SIFT on a post claiming a grant would erase small-business debt for a fee. Stop: she did not pay. Investigate: the account was new and selling. Find better coverage: her SBDC advisor said no such program works that way. Trace: the claim led back to a sales page, not a government site. She wrote, \"The fee was the product. I was the customer they wanted.\""],
@@ -5269,53 +5305,111 @@
          "Tasha practiced spotting fake videos of a celebrity endorsing a debt-relief product. The voice was smooth, the lips were late, and the link asked for a card before any details. Her rule: if it uses fame and urgency to sell relief, it is not relief. She showed her sister the clip so the check runs in the family."],
         ["automat",
          "Mark automated one task: a simple tracker that sorts job postings by fit and drafts a first cover-letter paragraph from his five STAR stories, which he then rewrites. It returned about three hours a week he used to spend copying and pasting. He logged the hours and spent one of them on informational interviews. He wrote, \"The machine does the copying. I do the judging. That is the right split.\"",
-         "Tasha automated her delivery mileage and expense log with a simple app and a weekly summary she checks on Sundays. It returned about two hours a week of notebook math. She put one hour into cake orders and one into rest. She wrote, \"Two hours is not much. It is mine, and I can prove where it went.\""],
+         "Tasha automated her delivery mileage and expense log with a simple app and a weekly summary she checks on Sundays. It returned about two hours a week of notebook math. She put one hour into bake-box orders and one into rest. She wrote, \"Two hours is not much. It is mine, and I can prove where it went.\""],
         ["ai interview",
-         "Mark used AI to prepare for informational interviews: he asked for likely questions, practiced answers out loud, and had it draft a one-page canvas for his review offer, which he then cut by half. The tool suggested claiming results he could not prove; he deleted those lines. He wrote, \"AI helped me prepare. It does not get to invent my record.\"",
-         "Tasha used AI to draft interview questions for the grocery bakery manager and a first version of her weekend-cake canvas. It priced her cakes at $45, far under her costs; she corrected it to $85 from her own numbers. She wrote, \"The draft was fast. The numbers had to be mine.\""],
+         "Mark used AI to prepare for informational interviews: he asked for likely questions, practiced answers out loud, and had it draft a one-page canvas for his six-client review offer at $350 a day, which he then cut by half. The tool suggested claiming results he could not prove; he deleted those lines. He wrote, \"AI helped me prepare. It does not get to invent my record.\"",
+         "Tasha used AI to draft interview questions for the grocery bakery manager and a first version of her bake-box canvas. The draft left out kitchen rent and treated twelve families as guaranteed; she put the $320 kitchen rent back in and cut the first test to six families at $45 a box. She wrote, \"The draft was fast. The numbers had to be mine.\""],
         ["woop",
-         "Mark's WOOP: Wish, two more paid file reviews this month. Outcome, proof his experience still earns. Obstacle, shame that makes him delay outreach emails. Plan: if it is 9 a.m. on a weekday, then he sends one outreach email before anything else. He wrote the if-then on a card by the coffee maker, where the obstacle actually happens.",
-         "Tasha's WOOP: Wish, six cake orders this month. Outcome, $220 cleared and proof the skill still earns. Obstacle, exhaustion after delivery shifts. Plan: if it is Wednesday at 7 p.m., then she posts the order reminder and closes the delivery app for the night. She wrote, \"The plan is small enough to survive a tired day.\""],
+         "Mark's WOOP: Wish, two more paid review days this month, on the way to six clients a month. Outcome, proof his experience still earns. Obstacle, shame that makes him delay outreach emails. Plan: if it is 9 a.m. on a weekday, then he sends one outreach email before anything else. He wrote the if-then on a card by the coffee maker, where the obstacle actually happens.",
+         "Tasha's WOOP: Wish, six families prepaid for four weeks of Friday bake boxes. Outcome, $328 left after costs and proof the skill still earns. Obstacle, exhaustion after delivery shifts. Plan: if it is Wednesday at 7 p.m., then she posts the bake-box reminder and closes the delivery app for the night. She wrote, \"The plan is small enough to survive a tired day.\""],
         ["smart",
-         "Mark's SMART goal: send ten outreach emails to clinics and small insurers by the last Friday of the month, tracked on his kanban board, to win two paid reviews at $300. Specific, measurable, and dated. He wrote, \"Apply more is not a goal. Ten emails by Friday is.\"",
-         "Tasha's SMART goal: sell six weekend cakes at $85 by the end of the month, orders closed each Wednesday, tracked in her notebook, clearing about $220 after costs. She wrote, \"Hope is not a number. Six cakes is.\""],
+         "Mark's SMART goal: send ten outreach emails to clinics and small insurers by the last Friday of the month, tracked on his kanban board, to win two paid review days at $350, on the way to six clients a month. Specific, measurable, and dated. He wrote, \"Apply more is not a goal. Ten emails by Friday is.\"",
+         "Tasha's SMART goal: sign six families for Friday bake boxes at $45 a week for four weeks, orders closed each Wednesday, tracked in her notebook, leaving $328 after costs. She wrote, \"Hope is not a number. Six prepaid families is a number.\""],
         ["weekly review",
          "Mark's weekly review takes 30 minutes on Friday: empty the inbox, check the kanban board, look at the runway page, write next week's three moves, and send his partner one honest paragraph. One review caught a creditor letter he had missed. He wrote, \"The review is where surprises go to become appointments.\"",
-         "Tasha reviews on Sunday after her daughter is in bed: delivery earnings, cake orders, letters opened, debt minimums paid, next week's three calls. One review showed her cash had dropped to $670, which moved the 211 follow-up to Monday instead of someday. She wrote, \"Thirty minutes of truth beats a week of guessing.\""],
+         "Tasha reviews on Sunday after her daughter is in bed: delivery earnings, bake-box orders, letters opened, debt minimums paid, next week's three calls. One review showed her cash had dropped to $778, which moved the United States 211 follow-up to Monday instead of someday. She wrote, \"Thirty minutes of truth beats a week of guessing.\""],
         ["kanban",
-         "Mark's board has three columns. To do: servicer follow-up, two outreach emails, certification research. Doing: one paid file review. Done: unemployment filed, COBRA compared with Marketplace, five informational interviews. He moves cards by hand on paper, because seeing Done grow matters on the days nothing else does.",
-         "Tasha's board lives on the fridge. To do: NFCC appointment, landlord follow-up, equipment listing photos. Doing: this week's cake orders. Done: 211 called, debt list written, six cakes sold. Her daughter moves the Done cards, which Tasha says is the best part of the system."],
+         "Mark's board has three columns. To do: servicer follow-up, two outreach emails, certification research. Doing: one paid review day. Done: unemployment filed, COBRA compared with Marketplace, five informational interviews. He moves cards by hand on paper, because seeing Done grow matters on the days nothing else does.",
+         "Tasha's board lives on the fridge. To do: NFCC appointment, landlord follow-up, equipment listing photos. Doing: this week's bake boxes. Done: United States 211 called, debt list written, six families prepaid. Her daughter moves the Done cards, which Tasha says is the best part of the system."],
         ["pomodoro",
          "Mark uses 25-minute timers for outreach emails, the task shame makes him avoid. One timer, one email, then stand up. Four timers before noon is a good day, and he writes the count on the board. He wrote, \"I cannot make myself feel brave for a whole morning. I can be brave for 25 minutes.\"",
          "Tasha uses 25 minutes for creditor paperwork after dinner, timer on the stove. One letter, one call note, then stop. She wrote, \"The pile shrinks when I stop trying to finish it in one sitting. Twenty-five minutes I can do.\""],
         ["grow",
-         "Mark's partner used GROW on their Thursday call. Goal: two more paid reviews. Reality: one client repeated, outreach emails are behind. Options: ask both clients for referrals, email three clinics, or lower the price, which he refused. Will: he committed to three emails by Monday and reported back. He wrote, \"My partner does not carry me. He asks questions until I carry myself.\"",
-         "Tasha's partner used GROW on Tuesday. Goal: keep the $531 one-week cushion untouched. Reality: cash is $670 after this month's planned draw. Options: two more cake orders, one extra delivery block, or asking 211 about utility help again. Will: she chose the cake post on Wednesday and the 211 follow-up on Monday, and her partner will ask about both next Tuesday."]
+         "Mark's partner used GROW on their Thursday call. Goal: two more paid review days, on the way to six clients a month. Reality: one client repeated, outreach emails are behind. Options: ask both clients for referrals, email three clinics, or lower the price, which he refused. Will: he committed to three emails by Monday and reported back. He wrote, \"My partner does not carry me. He asks questions until I carry myself.\"",
+         "Tasha's partner used GROW on Tuesday. Goal: keep the $531 one-week cushion untouched. Reality: cash is $778 after this month's planned draw. Options: sign two more bake-box families on the way to twelve, one extra delivery block, or asking United States 211 about utility help again. Will: she chose the bake-box post on Wednesday and the United States 211 follow-up on Monday, and her partner will ask about both next Tuesday."]
       ];
       function cleanEn(s) {
         if (typeof s !== "string") return s;
         var t = s;
         t = t.replace(/Routine tasks are the first thing software takes over first\./g, "Routine tasks are the first thing software takes over.");
+        /* Named English errors from the 2026-12-31 review. */
+        t = t.replace(/a laid-off 53-year-old office manager and a 46-year-old shop owner/g,
+          "Mark Davis, 51, a laid-off insurance claims manager, and Tasha Moore, 38, who closed her bakery");
+        t = t.replace(/a 53-year-old laid-off office manager and a 46-year-old shop owner/g,
+          "Mark Davis, 51, a laid-off insurance claims manager, and Tasha Moore, 38, who closed her bakery");
+        t = t.replace(/53-year-old office manager/g, "Mark Davis, 51, a laid-off insurance claims manager");
+        t = t.replace(/46-year-old shop owner/g, "Tasha Moore, 38, who closed her bakery");
+        t = t.replace(/The Job module follows/g, "The Work module follows");
+        t = t.replace(/Job module/g, "Work module");
+        t = t.replace(/Give every won or dollar a job/g, "Give every dollar a job");
+        t = t.replace(/every won or dollar/g, "every dollar");
         t = t.replace(/Emergency Help Guide — Korea & United States/g, "Emergency Help Guide — United States");
         t = t.replace(/Korea & United States/g, "the United States");
         t = t.replace(/Korea and the United States/g, "the United States");
         t = t.replace(/Job — What must I do\?/g, "Work — What must I do?");
-        t = t.replace(/in Korea call <a href="tel:109">109<\/a>, in the U\.S\. call or text <a href="tel:988">988<\/a>/g, 'call or text <a href="tel:988">988</a>');
-        t = t.replace(/in Korea call 109,? (and )?in the U\.S\. call( or text)? 988/g, "call or text 988");
-        t = t.replace(/Korea 109 · U\.S\. 988/g, "U.S. 988");
-        t = t.replace(/U\.S\. 988 · Korea 109/g, "U.S. 988");
-        t = t.replace(/Korea <a href="tel:129">129<\/a>, U\.S\. <a href="tel:211">211<\/a>/g, 'U.S. <a href="tel:211">211</a>');
-        t = t.replace(/(call|dial|text) 109\b/gi, "$1 988");
+        /* Crisis numbers first, before any country-name replacement.
+           English text is United States only: 988 call/text, 911 immediate
+           danger, 211 living-cost help. Korean numbers must never survive
+           into an English screen, sheet, or print file. */
+        t = t.replace(/help me call (?:109|988) or (?:119|988)\?/gi, "help me call 988 or 911?");
+        t = t.replace(/\bCall (?:109|988) or (?:119|988)\b/g, "Call 988 or 911");
+        t = t.replace(/\bcall (?:109|988) or (?:119|988)\b/g, "call 988 or 911");
+        t = t.replace(/tel:109\b/g, "tel:988").replace(/tel:119\b/g, "tel:911").replace(/tel:129\b/g, "tel:211");
+        t = t.replace(/(?:South )?Korea[^.;\n]{0,90}?\b109\b[^.;\n]{0,90}?(?:United States|U\.S\.)[^.;\n]{0,40}?\b988\b/gi,
+          "United States: call or text 988");
+        t = t.replace(/(?:United States|U\.S\.)[^.;\n]{0,90}?\b988\b[^.;\n]{0,90}?(?:South )?Korea[^.;\n]{0,40}?\b109\b/gi,
+          "United States: call or text 988");
+        t = t.replace(/(?:South )?Korea[^.;\n]{0,90}?\b129\b[^.;\n]{0,90}?(?:United States|U\.S\.)[^.;\n]{0,40}?\b211\b/gi,
+          "United States living-cost help: dial 211");
+        t = t.replace(/(?:United States|U\.S\.)[^.;\n]{0,90}?\b211\b[^.;\n]{0,90}?(?:South )?Korea[^.;\n]{0,40}?\b129\b/gi,
+          "United States living-cost help: dial 211");
+        t = t.replace(/\b109\s*(?:or|and|·|,|\/)\s*119\b/g, "988 or 911");
+        t = t.replace(/\b988\s*(?:or|and|·|,|\/)\s*109\b/g, "988");
+        t = t.replace(/\b109\s*(?:or|and|·|,|\/)\s*988\b/g, "988");
+        t = t.replace(/\b129\s*(?:or|and|·|,|\/)\s*211\b/g, "211");
+        t = t.replace(/\b211\s*(?:or|and|·|,|\/)\s*129\b/g, "211");
+        t = t.replace(/((?:suicide prevention|crisis|emergency|danger|help|call|text|dial|phone|number|line)[^0-9]{0,45}?)\b109\b/gi, "$1988");
+        t = t.replace(/((?:immediate danger|emergency|danger|call|dial|phone|number)[^0-9]{0,45}?)\b119\b/gi, "$1911");
+        t = t.replace(/((?:living[- ]cost|food|rent|utilit\w*|welfare|emergency|help|call|dial|phone|number)[^0-9]{0,45}?)\b129\b/gi, "$1211");
+        if (/(suicide|crisis|immediate danger|emergency help|living[- ]cost help|food, rent|\b988\b|\b911\b|\b211\b)/i.test(t)) {
+          t = t.replace(/\b109\b/g, "988").replace(/\b119\b/g, "911").replace(/\b129\b/g, "211");
+        }
+        t = t.replace(/Source: (?:the )?United States: suicide prevention line 988/gi,
+          "Source: United States — suicide prevention and crisis line: call or text 988");
+        t = t.replace(/Source: (?:the )?United States — suicide prevention line 988/gi,
+          "Source: United States — suicide prevention and crisis line: call or text 988");
+        t = t.replace(/(?:the )?United States(?:…|\.\.\.)\s*Immediate danger: 911/gi,
+          "United States — immediate danger: 911");
+        t = t.replace(/Immediate danger: 911/g, "United States — immediate danger: 911");
+        t = t.replace(/United States — United States —/g, "United States —");
         t = t.replace(/South Korea/g, "the United States");
         t = t.replace(/\bKorea\b/g, "the United States");
-        t = t.replace(/in the United States call 988/g, "call or text 988");
-        t = t.replace(/Call 988 in the United States or 988/g, "Call or text 988");
-        t = t.replace(/call 988 in the United States or 988/g, "call or text 988");
+        t = t.replace(/in the United States call 988/g, "in the United States, call or text 988");
+        t = t.replace(/Call 988 in the United States or 988/g, "In the United States, call or text 988");
+        t = t.replace(/call 988 in the United States or 988/g, "in the United States, call or text 988");
         t = t.replace(/988 in the United States,? (and )?988/g, "988");
-        t = t.replace(/the United States 988 · the United States 988/g, "U.S. 988");
+        t = t.replace(/the United States 988 · the United States 988/g, "United States 988");
+        t = t.replace(/(^|[.:;]\s*)call or text 988\b/gi, "$1United States: call or text 988");
+        t = t.replace(/(^|[.:;]\s*)Dial 211\b/g, "$1United States: dial 211");
+        t = t.replace(/living-cost help: dial 211/gi, "United States living-cost help: dial 211");
+        t = t.replace(/For living-cost help, dial 211/gi, "For United States living-cost help, dial 211");
+        t = t.replace(/(living-cost help: dial|call|called|dial|dialed) 211\b/gi, function (m, p1) { return /living/i.test(p1) ? p1 + " 211" : p1 + " United States 211"; });
+        t = t.replace(/\b211 operator\b/g, "United States 211 operator");
+        t = t.replace(/\b211 follow-up\b/g, "United States 211 follow-up");
+        t = t.replace(/United States: United States:/g, "United States:");
+        t = t.replace(/\bin United States: call or text 988/g, "in the United States, call or text 988");
+        t = t.replace(/United States: dial United States 211/g, "United States: dial 211");
+        t = t.replace(/crisis line: United States: call or text 988/g, "crisis line: call or text 988");
+        t = t.replace(/United States United States/g, "United States");
+        t = t.replace(/the United States crisis/g, "United States crisis");
         t = t.replace(/Employment ?24|Work ?24/g, "your state unemployment office");
-        t = t.replace(/Credit Counseling and Recovery Service/g, "an NFCC nonprofit credit counselor");
+        t = t.replace(/(?:the United States )?Credit Counseling and Recovery Service/g, "an NFCC nonprofit credit counselor");
         t = t.replace(/Small Enterprise and Market Service/g, "SCORE or your local SBDC");
+        t = t.replace(/Small Business Market Promotion Corporation/g, "SCORE or your local SBDC");
+        t = t.replace(/National Health Insurance Service/g, "HealthCare.gov");
+        t = t.replace(/Ministry of Health and Welfare/g, "United States 211 local help");
+        t = t.replace(/Hope Return Package/g, "SCORE or SBDC restart mentoring");
+        t = t.replace(/Emergency Welfare Support/g, "United States 211 local emergency help");
         t = t.replace(/Seoul/g, "Atlanta");
         t = t.replace(/Mr\. Park/g, "Mark Davis");
         t = t.replace(/Ms\. Choi/g, "Tasha Moore");
@@ -5348,13 +5442,15 @@
       function cleanKo(s) {
         if (typeof s !== "string") return s;
         var t = s;
-        t = t.replace(/첫 학생 그룹\uB294/g, "첫 학생 그룹은");
-        t = t.replace(/그룹\uB294/g, "그룹은");
-        t = t.replace(/그룹\uB97C/g, "그룹을").replace(/그룹\uC640/g, "그룹과").replace(/그룹\uAC00/g, "그룹이");
-        t = t.replace(/버틸니\uB2E4/g, "버팁니다");
-        t = t.replace(/날짜가 있는 날수 버텨 기\uAC04/g, "돈이 떨어지는 날짜를 적은 버팀 기간 계산");
-        t = t.replace(/생활비 버텨 기\uAC04/g, "생활비 버팀 기간");
-        t = t.replace(/버텨 기\uAC04/g, "버팀 기간");
+        t = t.replace(/미국\s*109/g, "미국 988").replace(/미국\s*119/g, "미국 911").replace(/미국\s*129/g, "미국 211");
+        t = t.replace(/한국\s*988/g, "한국 109").replace(/한국\s*911/g, "한국 119").replace(/한국\s*211/g, "한국 129");
+        t = t.replace(/첫 학생 그룹은/g, "첫 학생 그룹은");
+        t = t.replace(/그룹는/g, "그룹은");
+        t = t.replace(/그룹를/g, "그룹을").replace(/그룹와/g, "그룹과").replace(/그룹가/g, "그룹이");
+        t = t.replace(/버틸니다/g, "버팁니다");
+        t = t.replace(/날짜가 있는 날수 버텨 기간/g, "돈이 떨어지는 날짜를 적은 버팀 기간 계산");
+        t = t.replace(/생활비 버팀 기간/g, "생활비 버팀 기간");
+        t = t.replace(/버텨 기간/g, "버팀 기간");
         t = t.replace(/AI에게 나 같은 사장이 자주 잊는 비용을 시키십시오/g, "AI에게 나 같은 사장님이 자주 빠뜨리는 비용을 찾아 달라고 하십시오");
         t = t.replace(/가장 약한 곳를/g, "가장 약한 곳을");
         t = t.replace(/점검와/g, "점검과").replace(/모음는/g, "모음은").replace(/모음와/g, "모음과");
@@ -5367,11 +5463,11 @@
         return [cleanEn(p[0]), cleanKo(p[1])];
       }
       var US_LINKS_29 = [
-        ["Unemployment benefits — start at USAGov, file with your state", "실업급여 — 고용24에서 신청", "https://www.usa.gov/unemployment-benefits", "https://www.work24.go.kr"],
-        ["Health coverage after a job loss — COBRA and the Marketplace (60-day window)", "긴급복지지원 — 보건복지부 안내, 전화 129", "https://www.healthcare.gov/unemployed/cobra-coverage/", "https://www.mohw.go.kr/issue/popup/policy_09.html"],
-        ["Mortgage forbearance and hardship options — Consumer Financial Protection Bureau", "신용회복위원회 채무조정 — 정부24 안내, 전화 1600-5500", "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-forbearance-en-289/", "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/PTR000051014"],
-        ["Nonprofit credit counseling — NFCC", "소상공인 재기 지원 — 소상공인24, 전화 1357", "https://www.nfcc.org/debtsupport/", "https://www.sbiz24.kr"],
-        ["Free mentoring for a closed or new business — SCORE and SBDC through the SBA", "위기 연결 — 자살예방 상담전화 109", "https://www.sba.gov/counseling/local-assistance/resource-partners/", "tel:109"]
+        ["United States unemployment benefits — start at USAGov, file with your state", "한국 실업급여 — 고용24에서 신청", "https://www.usa.gov/unemployment-benefits", "https://www.work24.go.kr"],
+        ["United States health coverage after a job loss — COBRA and the Marketplace (60-day window)", "한국 긴급복지지원 — 보건복지부 안내, 한국 전화 129", "https://www.healthcare.gov/unemployed/cobra-coverage/", "https://www.mohw.go.kr/issue/popup/policy_09.html"],
+        ["United States mortgage forbearance and hardship options — Consumer Financial Protection Bureau", "한국 신용회복위원회 채무조정 — 정부24 안내, 전화 1600-5500", "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-forbearance-en-289/", "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/PTR000051014"],
+        ["United States nonprofit credit counseling — NFCC", "한국 소상공인 재기 지원 — 소상공인24, 전화 1357", "https://www.nfcc.org/debtsupport/", "https://www.sbiz24.kr"],
+        ["United States free mentoring for a closed or new business — SCORE and SBDC through the SBA", "한국 위기 연결 — 자살예방 상담전화 109", "https://www.sba.gov/counseling/local-assistance/resource-partners/", "tel:109"]
       ];
       var LINK_OK = /(^|\.)(gov|mil)$|(^|\.)(usa\.gov|dol\.gov|healthcare\.gov|consumerfinance\.gov|sba\.gov|onetonline\.org|mynextmove\.org|careeronestop\.org|nfcc\.org|score\.org|211\.org|988lifeline\.org|viacharacter\.org|work24\.go\.kr|mohw\.go\.kr|gov\.kr|sbiz24\.kr|ccrs\.or\.kr|bokjiro\.go\.kr)$/;
       function linkOk(url) {
@@ -5381,7 +5477,53 @@
         var host = m[1].toLowerCase().replace(/^www\./, "");
         return LINK_OK.test(host) || /\.gov$/.test(host) || /\.go\.kr$/.test(host);
       }
+      /* Korean filled examples, adjacent activities aligned to the same
+         canvas numbers as the English examples, in won: Park Jeong-ho
+         sells a 350,000-won review visit, canvas 6 clients a month =
+         2,100,000 won in, 460,000 won costs, 1,640,000 won left; his
+         first test is two visits, 480,000 won left. Choi Mi-young
+         sells a 45,000-won Friday set, canvas 12 families x 45,000
+         won x 4 weeks = 2,160,000 won in, 1,184,000 won costs,
+         976,000 won left; her first test is six families for four
+         weeks, 328,000 won left. Cash, essentials, and debt stay the
+         same for each person across all 50 activities. These replace
+         the Korean example text of the named activities only; every
+         other Korean example is unchanged. */
+      var KO_ALIGN = {
+        3: ["ikigai", "박정호의 네 원입니다. 좋아하는 것은 얽힌 서류를 풀어내는 일, 잘하는 것은 빠진 근거를 찾아내는 일, 세상에 필요한 것은 작은 회사와 병원의 정직한 서류 검토입니다. 돈 받을 수 있는 것은 옛 동료 두 명이 방문 검토 하루에 35만 원을 내겠다고 한 것입니다. 겹치는 자리에 한 문장을 적었습니다. \"작은 사무실의 막힌 서류를 공정하게 풀어 드립니다.\" 계획이라고 부르기 전에 유료 방문 두 곳으로 먼저 시험합니다. 한 달 고객 6곳이 캠버스 숫자입니다.", "최미영의 네 원입니다. 좋아하는 것은 이름을 아는 사람을 위해 만드는 음식, 잘하는 것은 정성이 느껴지는 맛, 세상에 필요한 것은 맞벌이 가정이 믿고 맡길 금요일 저녁입니다. 돈 받을 수 있는 것은 단골 세 명이 집에서 다시 만들어 달라고 한 것입니다. 겹치는 문장은 \"단골이던 가정을 위한 금요일 세트\"입니다. 세트 가격은 4만 5천 원으로 정했고, 첫 시험은 6가정 네 주로 잡았습니다. 12가정 캠버스로 가는 시험이지, 가게를 다시 연 것이 아닙니다."],
+        5: ["odyssey", null, "최미영은 서로 다른 5년 계획 세 개를 그렸습니다. 하나는 금요일 세트가 12가정까지 자라되 작게 머무는 삶, 둘은 마트나 호텔 주방의 책임자로 월급을 받는 삶, 셋은 토요일에 아이와 부모에게 요리 수업을 여는 삶입니다. 둘째를 돈의 답으로, 첫째를 마음의 답으로 표시하고 적었습니다. \"둘 다 시험해 보고 서명해도 늦지 않습니다. 빚 계획이 서기 전에는 새 임대 계약을 하지 않습니다.\""],
+        9: ["o*net", null, "최미영은 요리사와 음식점 관리자의 업무 목록으로 자기 일을 쪼갰습니다. 만들고 굽기, 꾸미기, 재료 주문, 가격 정하기, 사람 뽑기, 불만 응대, 위생 기록입니다. 만들고 꾸미기는 기계가 대신하기 어렵고, 주문과 일정과 반복 장부는 기계가 하기 쉽다고 표시했습니다. 적었습니다. \"기계는 재료를 주문할 수 있습니다. 그러나 김 어르신 금요일 세트는 건강 때문에 덜 달아야 한다는 것은 모릅니다.\""],
+        10: ["holland", null, "최미영의 결과는 예술형, 사회형, 진취형 순서였습니다. 처음에는 웃다가 고개를 끄덕였습니다. 만드는 일, 사람을 먹이는 일, 자기 가게를 꾸리는 일이었습니다. 배달 운전만으로는 왜 마음이 비는지, 금요일 세트와 요리 수업이 왜 계획에 자꾸 돌아오는지 알 수 있었습니다. 적었습니다. \"검사가 일자리를 준 것은 아닙니다. 이미 알던 것에 말을 준 것입니다.\""],
+        11: ["job crafting", null, "최미영은 다리 일을 다시 짰습니다. 과제 다시 짜기: 딸 학교 가까운 배달 구간만 맡습니다. 관계 다시 짜기: 금요일 세트는 이름을 아는 가정에게 갑니다. 의미 다시 짜기: 자신을 망한 사장이라고 부르기를 멈추고 이렇게 말하기 시작했습니다. \"저는 가게와 가게 사이에 있는 요리사이고, 빚을 갚는 중입니다.\" 그 말이 방에 들어가는 자세를 바꿨습니다."],
+        13: ["transferable", null, "최미영은 옮겨 갈 수 있는 기술을 적었습니다. 만들고 꾸미기, 메뉴 원가 계산, 직원 교육, 바쁜 시간 버티기, 단골 기억하기, 기본 위생 지키기입니다. 새 주소는 마트와 호텔 주방, 학교 급식실, 출장 음식 회사, 금요일 세트 주문, 아이들 요리 수업입니다. 적었습니다. \"가게는 닫혔습니다. 기술은 닫히지 않았습니다. 확인했습니다.\""],
+        14: ["star", null, "최미영은 가게 시절 이야기 다섯 개를 적었습니다. 하나는 결혼식 음식 주문이 이틀 전에 두 배가 된 일입니다. 다른 주문을 깨지 않고 납품해야 했고, 만드는 순서를 다시 짜고 옛 직원에게 하루 도움을 청했습니다. 두 주문 모두 제시간에 도착했고, 그 부부가 소개를 세 건 보냈습니다. 이 이야기들을 주방 일자리 면접과, 무엇을 맡길 수 있는지 묻는 세트 가정에게 씁니다."],
+        15: ["informational", "박정호는 두 주 동안 정보 인터뷰 다섯 건을 했습니다. 지금 병원에 있는 옛 동료, 대리점 대표, 전문대학 강사, 중재자, 더 작은 보험사의 심사 책임자입니다. 어떤 일이 쌓이는지, 기계가 무엇을 못하는지, 고치는 데 누가 돈을 내는지 물었습니다. 다섯 중 두 곳이 방문당 35만 원의 첫 유료 방문이 됐습니다. 적었습니다. \"일자리를 달라고 묻기를 멈추고 문제를 묻기 시작했습니다. 대화가 달라졌습니다.\"", "최미영은 다섯 명을 인터뷰했습니다. 마트 베이커리 책임자, 호텔 제과 책임자, 소상공인 상담자, 창업 지원 상담자, 예전에 납품하던 출장 음식 대표입니다. 무엇을 뽑는지, 얼마를 주는지, 세트 판매자가 무엇을 증명해야 하는지 물었습니다. 상담자는 가게를 깨끗이 정리하는 순서를 짚어 줬고, 마트 책임자는 이력서를 달라고 했습니다. 적었습니다. \"무료 도움이 진짜입니다. 두 해 전에 전화할 걸 그랬습니다.\""],
+        16: ["business model canvas", "박정호는 독립 서류 검토로 캠버스 한 장을 채웠습니다. 고객은 직원이 5명에서 30명인 작은 회사와 병원이고, 제안은 막힌 서류를 사람이 하루 안에 쉬운 말로 검토하는 것입니다. 맞아떨어지는 숫자: 고객 6곳 × 방문당 35만 원 = 210만 원이 들어옵니다. 비용 46만 원(이동 24만 원, 인쇄와 도구 12만 원, 보험 10만 원). 210만 원 − 46만 원 = 내 시간과 세금을 빼기 전 164만 원이 남습니다. 가장 확실하지 않은 칸은 고객이 매달 다시 부를 것인가입니다. 첫 시험은 유료 방문 두 곳입니다. 한 달 6곳을 세기 전에 두 곳부터 확인합니다. 구석에 솔직히 적었습니다. \"이것은 다리이자 시험입니다. 아직 사업은 아닙니다.\"", "최미영은 가게 없이 금요일 세트로 캠버스를 채웠습니다. 고객은 배달 거리 안의 맞벌이 가정과 사무실이고, 제안은 미리 주문하고 미리 내는, 믿을 수 있는 금요일 저녁입니다. 맞아떨어지는 숫자: 12가정 × 세트당 4만 5천 원 × 4주 = 216만 원이 들어옵니다. 비용 118만 4천 원(재료·포장·배달비 12 × 1만 8천 원 × 4주 = 86만 4천 원, 주방 임대료 32만 원). 216만 원 − 118만 4천 원 = 내 시간과 세금을 빼기 전 97만 6천 원이 남습니다. 가장 확실하지 않은 칸은 주방 임대료입니다. 첫 시험은 6가정 네 주입니다. 12가정을 세기 전에 여섯 가정부터 확인합니다. 적었습니다. \"일부러 작게 갑니다. 지난 가게는 장부보다 빨리 자랐습니다. 이번에는 그러지 않습니다.\""],
+        17: ["value proposition", "박정호는 아픔과 해결을 맞췄습니다. 병원 관리자의 아픔은 거절된 청구가 쌓이는데 제대로 다시 다툴 시간이 없는 것입니다. 해결은 서류를 읽고 결정하는 조항을 찾아 쉬운 말로 이의 신청을 써 주는 것입니다. 한 줄 약속은 \"막힌 서류, 방문 하루에 공정하게 검토합니다\"입니다. 캠버스 제안은 방문당 35만 원, 한 달에 작은 사무실 6곳입니다. 인터뷰에서 그 문장을 시험하고 광고처럼 들리는 말을 다 잘라 냈습니다.", "최미영은 아픔과 해결을 맞췄습니다. 맞벌이 가정의 아픔은 금요일이 되면 모두 지치고, 마트 음식은 정성이 느껴지지 않는 것입니다. 해결은 아는 요리사의 금요일 세트를 4만 5천 원에 미리 주문하고 미리 내어, 일이 끝날 때 받아 보는 것입니다. 약속은 \"금요일 저녁은 맡기십시오. 가족을 기억하는 요리사가 만듭니다\"입니다. 단골들이 그 문장을 그대로 되돌려 말해 줬고, 그래서 참인 줄 알았습니다."],
+        18: ["lean canvas", "박정호의 린 캠버스는 가장 위험한 가정을 먼저 적었습니다. 사무실이 방문당 35만 원을 두 번 이상 내어 한 달 고객 6곳이 실제로 되는 것입니다. 시험은 작게 했습니다. 유료 방문 두 곳을 마치고, 각 고객에게 두 번째 방문이나 소개를 청하는 것입니다. 지금까지 결과는 한 곳이 두 번째 방문을 예약한 것입니다. 적었습니다. \"한 번의 재주문은 증거가 아닙니다. 짐작하지 말고 다음 시험을 하라는 이유입니다.\"", "최미영의 린 캠버스는 가장 위험한 가정을 적었습니다. 가게 없이 12가정이 금요일 세트에 매주 4만 5천 원씩 네 주를 미리 내는 것입니다. 시험은 더 작게 했습니다. 6가정 네 주입니다. 여섯 가정 모두 남았고, 비용을 빼고 32만 8천 원이 남았고, 두 가정이 계속하겠다고 했습니다. 적었습니다. \"시험은 작게 통과했습니다. 지금은 작은 것이 요점입니다.\" 다음 시험은 캠버스 숫자인 12가정입니다. 여섯 가정을 믿고 임대 계약을 하지는 않습니다."],
+        19: ["mom test", "박정호는 고객 인터뷰 열 건을 맘 테스트 규칙으로 했습니다. 의견이 아니라 지난 행동을 묻는 것입니다. \"서류 검토에 돈을 내시겠습니까\" 대신 \"오래 막혀 있던 마지막 거절 서류를 말씀해 주십시오. 얼마의 손해였습니까\"라고 물었습니다. 관리자 세 명이 서류에 묶인 실제 돈을 말했고, 두 명은 전에 외부 검토자에게 35만 원 이상 낸 적이 있었습니다. 그래서 방문당 35만 원은 희망이 아니라 그분들의 지난 지출에서 나왔습니다. 적었습니다. \"거짓말을 부르는 질문을 멈추니 아무도 거짓말하지 않았습니다.\"", "최미영은 단골 열 명에게, 너무 지쳐 요리할 수 없던 마지막 금요일에 산 저녁을 물었습니다. 어디서 샀는지, 얼마였는지, 무엇이 잘못됐는지입니다. \"제 세트를 사시겠습니까\"라고 묻지 않았습니다. 여섯 명이 4만 5천 원보다 비싸고도 가족을 실망시킨 배달 음식을 말했습니다. 적었습니다. \"사람들은 제 가게에 친절했습니다. 지난 주문이 가격의 진실을 말했습니다.\" 세트 4만 5천 원은 희망이 아니라 그 답에서 정했고, 6가정이 첫 네 주를 미리 냈습니다."],
+        20: ["jobs-to-be-done", "박정호의 Jobs-to-be-Done 문장입니다. \"거절된 서류가 오래 막혀 있을 때, 병원 관리자는 직원을 뽑지 않고 공정한 답을 빨리 받기 위해 제 월 방문 검토를 고용합니다.\" 인터뷰 열 건과 맞춰 시험했습니다. \"공정하게\"와 \"빨리\"는 고객 입에서 나온 말이지 자기 말이 아니었습니다. 한 장 제안서에 그 문장을 적고, 그 문장을 돕지 않는 것은 다 지웠습니다.", "최미영의 문장입니다. \"금요일이 오고 맞벌이 부모가 너무 지쳐 요리할 수 없을 때, 가정은 식당값 없이 믿을 수 있는 음식으로 한 주를 마치기 위해 제 4만 5천 원 금요일 세트를 고용합니다.\" 단골들과 시험했고, 한 어머니가 \"바로 그거예요\"라고 했습니다. 최미영은 적었습니다. \"저는 밀가루와 설탕을 파는 것이 아닙니다. 원래 그랬던 적도 없습니다.\""],
+        23: ["zero-based", "박정호의 제로 기반 한 달입니다. 셀 수 있는 수입은 실업급여 예상 185만 원과 방문당 35만 원 유료 방문 두 곳에서 남는 48만 원을 합쳐 233만 원입니다. 월 필수 비용은 320만 원이라, 저축에서 87만 원을 꺼내기로 미리 계획했습니다. 놀라서 꺼내는 것이 아닙니다. 233만 원 더하기 87만 원은 320만 원, 모든 돈에 할 일이 있습니다. 233만 원에 50/30/20을 대면 필요 116만 5천 원, 원하는 것 69만 9천 원, 저축 46만 6천 원입니다. 적었습니다. \"그 규칙은 보통 달을 설명합니다. 제 달은 아직 보통이 아닙니다. 제로 기반 종이가 정직한 쪽입니다.\"", "최미영의 제로 기반 한 달입니다. 배달 운전 수입은 약 160만 원, 첫 세트 시험에서 비용을 빼고 32만 8천 원이 남아 합계 192만 8천 원입니다. 월 필수 비용은 230만 원이라, 현금 115만 원에서 37만 2천 원을 꺼내기로 계획하고 남는 현금이 77만 8천 원인 것까지 적었습니다. 빚 최소 상환 18만 원을 포함해 모든 돈에 할 일이 있습니다. 192만 8천 원에 50/30/20을 대면 필요 96만 4천 원, 원하는 것 57만 8천 원, 저축 38만 6천 원입니다. 적었습니다. \"월세만으로 그 규칙이 깨집니다. 규칙은 기다릴 수 있습니다. 계획은 기다릴 수 없습니다.\""],
+        25: ["emergency fund", null, "최미영의 사다리입니다. 한 주 필수 비용은 230만 원 곱하기 12 나누기 52, 약 53만 1천 원입니다. 한 달은 230만 원, 세 달은 690만 원입니다. 현금 115만 원은 두 주 조금 넘게 버팁니다. 첫 칸을 작고 실제로 정했습니다. 세트 수입이 안정되면 53만 1천 원을 따로 두고 건드리지 않다가, 한 달까지 쌓는 것입니다. 적었습니다. \"보이는 사다리가 보이지 않는 산보다 낫습니다.\""],
+        26: ["income experiment", "박정호의 실험은 방문당 35만 원 유료 방문 두 곳, 들어온 돈 70만 원입니다. 비용은 고객 한 곳당 이동 4만 원과 인쇄·도구 2만 원, 그리고 한 달 보험 10만 원입니다. 70만 원에서 12만 원과 10만 원을 빼면 내 시간과 세금을 빼기 전 48만 원이 남습니다. 손익분기는 첫 고객입니다. 고객 한 곳이 이동과 인쇄를 빼고 29만 원을 보태어 보험 10만 원을 이미 덮습니다. 캠버스 한 달인 고객 6곳은 들어오는 돈 210만 원, 비용 46만 원, 남는 돈 164만 원입니다. 만들기·재기·배우기: 한 장 제안서를 만들었고, 인터뷰 열 건의 답을 쟀고, 관리자들이 이력서보다 속도와 공정함을 본다는 것을 배웠습니다. 다음 시험은 두 고객 모두에게 두 번째 방문을 청하는 것, 한 달 6곳으로 가는 길입니다.", "최미영의 실험은 첫 시험 6가정, 금요일 세트 4만 5천 원, 네 주입니다. 6가정 × 4만 5천 원 × 4주 = 108만 원이 들어옵니다. 재료·포장·배달비는 세트당 1만 8천 원이라 6 × 1만 8천 원 × 4주 = 43만 2천 원이고, 주방 임대료 32만 원을 더합니다. 108만 원에서 43만 2천 원과 32만 원을 빼면 내 시간과 세금을 빼기 전 32만 8천 원이 남습니다. 손익분기는 3가정입니다. 가정마다 (4만 5천 원 − 1만 8천 원) × 4주 = 10만 8천 원을 보태고, 세 가정이 주방 임대료 32만 원을 덮습니다. 캠버스 한 달인 12가정은 들어오는 돈 216만 원, 비용 118만 4천 원, 남는 돈 97만 6천 원입니다. 만들기·재기·배우기: 수요일 주문 마감을 만들었고, 누가 남는지 쟀고, 두 가정이 묻지 않아도 계속하겠다고 한 것을 배웠습니다. 다음 시험은 12가정, 그래도 임대 계약은 없습니다."],
+        27: ["giving", "박정호는 버팀 기간이 허락하는 크기로 나눔을 계획에 넣었습니다. 방문 수입에서 한 달 5만 원, 그리고 같은 해고로 일자리를 잃은 후배를 돕는 시간 한 달 두 시간입니다. 적었습니다. \"나눔은 안전해진 뒤에 하는 일이 아닙니다. 안전하지 않을 때도 사람으로 남는 방법의 일부입니다.\" 수입이 안정되면 아내와 책임 짝과 함께 금액을 다시 보기로 했습니다.", "최미영은 세트 수입에서 한 달 2만 원과, 예전에 가게에 오던 어르신께 한 달에 한 번 집밥 한 끼를 나눔으로 정했습니다. 적었습니다. \"2만 원이 제 빚도 그분 빚도 고치지 못합니다. 줄 것이 아무것도 없다는 거짓말을 믿지 않게 해 줍니다. 그 거짓말이 저를 먹고 있었습니다.\" 금액은 남은 돈에 맡기지 않고 제로 기반 종이에 들어 있습니다."],
+        29: ["examen", null, "최미영은 마지막 배달 뒤, 집에 들어가기 전 차에서 성찰을 합니다. 한 기록입니다. 아침에 딸이 웃은 것에 감사, 채권자 편지가 왔을 때의 무너짐, 단골이 금요일 세트를 주문하며 \"보고 싶었어요\"라고 했을 때의 위로입니다. 하나님께 아직 화가 나 있다고 솔직히 말하고, 잠을 청했습니다. 적었습니다. \"기도하려고 나은 척할 필요는 없습니다. 확인했습니다. 시편도 그러지 않습니다.\""],
+        33: ["gratitude", "박정호의 감사 목록은 하루 세 가지, 구체적이지 않으면 세지 않습니다. 예산 탁자에서 아내가 침착했던 것, 옛 동료가 일자리 소식을 보낸 것, 제때 입금된 35만 원 방문 검토입니다. 힘든 날에는 이렇게 적었습니다. \"뜨거운 커피. 굴러가는 차. 아직 질문하는 딸.\" 이 연습이 해고를 부인하는 것은 아니라고 합니다. 해고가 이야기 전부가 되는 것을 부인하는 것입니다.", "최미영은 잠자기 전 세 가지를 적습니다. 딸 선생님이 소란 없이 간식을 더 보내 준 것, 상담 전화 담당자가 끝까지 함께 있어 준 것, 금요일 세트를 미리 내고 할인을 거절한 단골입니다. 어느 밤에는 이것뿐이었습니다. \"먹었습니다. 안에 있습니다. 내일은 다시 전화할 기회입니다.\" 적었습니다. \"작은 감사도 감사입니다. 셉니다.\""],
+        37: ["15-minute", null, "최미영의 첫 15분입니다. 금요일 세트 가격표를 따뜻하고 분명하게 고쳐 달라고 AI 도구에게 청했습니다. 팔지 않는 맛을 지어낸 것을 찾아 지웠습니다. 나머지는 남겼습니다. 적었습니다. \"빠른 도우미이고 부주의한 도우미입니다. 제가 확인하는 한 함께 일할 수 있습니다.\""],
+        38: ["prompt", null, "최미영의 틀입니다. \"당신은 친절한 문안 작성자입니다. 맥락: 저는 여섯 해 가게를 했고 지금은 세트당 4만 5천 원 금요일 세트 주문을 받습니다. 과제: 단골에게 보낼 짧은 글을 써 주십시오. 형식: 80단어 안, 따뜻하게, 과장 없이.\" 도구가 한 번 가격을 바꾼 적이 있어, 올리기 전에 가격과 날짜를 모두 확인합니다."],
+        42: ["automat", null, "최미영은 배달 거리와 지출 기록을 간단한 앱과 일요일에 확인하는 주간 요약으로 자동화했습니다. 공책 계산에 쓰던 한 주 두 시간이 돌아왔습니다. 한 시간은 세트 주문에, 한 시간은 쉼에 넣었습니다. 적었습니다. \"두 시간은 많지 않습니다. 제 것이고, 어디로 갔는지 증명할 수 있습니다.\""],
+        43: ["ai interview", "박정호는 정보 인터뷰 준비에 AI를 썼습니다. 나올 만한 질문을 청하고, 답을 소리 내어 연습하고, 방문당 35만 원 고객 6곳 제안의 캠버스 초안을 받아 절반으로 줄였습니다. 도구가 증명할 수 없는 성과를 적으라고 했고, 그 줄들을 지웠습니다. 적었습니다. \"AI는 준비를 도왔습니다. 제 기록을 지어낼 자격은 없습니다.\"", "최미영은 마트 베이커리 책임자 인터뷰 질문과 세트 캠버스 초안을 AI로 만들었습니다. 초안은 주방 임대료를 빼먹고 12가정을 보장된 것처럼 다뤘습니다. 주방 임대료 32만 원을 다시 넣고 첫 시험을 세트당 4만 5천 원 6가정으로 줄였습니다. 적었습니다. \"초안은 빨랐습니다. 숫자는 제 것이어야 했습니다.\""],
+        44: ["woop", "박정호의 WOOP입니다. 소원: 이번 달 유료 방문 두 곳 더, 한 달 고객 6곳으로 가는 길입니다. 결과: 경험이 아직 돈을 번다는 증거입니다. 장애물: 연락 메일을 미루게 하는 수치심입니다. 계획: 평일 오전 9시가 되면 다른 무엇보다 연락 메일 한 통을 먼저 보냅니다. 만약-그러면 문장을 장애물이 실제로 있는 커피 기계 옆 카드에 적었습니다.", "최미영의 WOOP입니다. 소원: 6가정이 네 주 금요일 세트를 미리 내는 것입니다. 결과: 비용을 빼고 남는 32만 8천 원과 기술이 아직 돈을 번다는 증거입니다. 장애물: 배달 근무 뒤의 지침입니다. 계획: 수요일 저녁 7시가 되면 세트 안내를 올리고 그날 밤 배달 앱을 닫습니다. 적었습니다. \"계획은 지친 날에도 살아남을 만큼 작습니다.\""],
+        45: ["smart", "박정호의 SMART 목표입니다. 이번 달 마지막 금요일까지 병원과 작은 보험사에 연락 메일 열 통을 보내고 칸반 보드에 기록해, 방문당 35만 원 유료 방문 두 곳을 얻는 것, 한 달 고객 6곳으로 가는 길입니다. 구체적이고, 잴 수 있고, 날짜가 있습니다. 적었습니다. \"더 지원하기는 목표가 아닙니다. 금요일까지 메일 열 통이 목표입니다.\"", "최미영의 SMART 목표입니다. 6가정과 매주 4만 5천 원 네 주 금요일 세트를 계약하고, 주문은 수요일에 마감하고, 공책에 기록해, 비용을 빼고 32만 8천 원을 남기는 것입니다. 적었습니다. \"희망은 숫자가 아닙니다. 미리 낸 여섯 가정은 숫자입니다.\""],
+        46: ["weekly review", null, "최미영은 딸이 잠든 뒤 일요일에 점검합니다. 배달 수입, 세트 주문, 연 편지, 낸 빚 최소 상환, 다음 주 전화 세 통입니다. 한 점검에서 현금이 77만 8천 원으로 떨어진 것을 보고, 생계 상담 후속 전화를 언젠가가 아니라 월요일로 옮겼습니다. 적었습니다. \"진실 30분이 짐작 한 주보다 낫습니다.\""],
+        47: ["kanban", "박정호의 보드는 세 칸입니다. 할 일: 대출 담당자 후속 연락, 연락 메일 두 통, 자격증 조사. 하는 중: 유료 방문 한 곳. 끝: 실업급여 신청, 건강보험 비교, 정보 인터뷰 다섯 건. 다른 것이 자라지 않는 날에는 끝 칸이 자라는 것을 보는 일이 중요해서, 카드를 종이에 손으로 옮깁니다.", "최미영의 보드는 냉장고에 있습니다. 할 일: 신용 상담 예약, 집주인 후속 연락, 장비 사진 찍기. 하는 중: 이번 주 세트 만들기. 끝: 생계 상담 전화, 빚 목록 적기, 6가정 선결제. 딸이 끝 카드를 옮기고, 최미영은 그것이 이 제도의 가장 좋은 부분이라고 합니다."],
+        49: ["grow", "박정호의 책임 짝은 목요일 통화에서 GROW를 썼습니다. 목표: 유료 방문 두 곳 더, 한 달 고객 6곳으로 가는 길입니다. 현실: 한 고객이 다시 왔고, 연락 메일이 밀려 있습니다. 선택지: 두 고객 모두에게 소개 청하기, 병원 세 곳에 메일 보내기, 가격 낮추기인데 이것은 거절했습니다. 의지: 월요일까지 메일 세 통을 약속하고 보고했습니다. 적었습니다. \"짝이 저를 업고 가지 않습니다. 제가 저를 업을 때까지 질문합니다.\"", "최미영의 책임 짝은 화요일에 GROW를 썼습니다. 목표: 한 주 버팀 돈 53만 1천 원을 건드리지 않는 것입니다. 현실: 이번 달 계획대로 꺼낸 뒤 현금은 77만 8천 원입니다. 선택지: 12가정으로 가는 길에 세트 가정 두 곳 더 계약하기, 배달 구간 하나 더 하기, 생계 상담에 공과금 도움을 다시 묻기입니다. 의지: 수요일 세트 안내와 월요일 상담 후속 전화를 골랐고, 짝이 다음 화요일에 둘 다 물을 것입니다."]
+      };
       ACTS.forEach(function (a, i) {
+        a.n = String(a.n || "")
+          .replace(/Emergency Help Guide — Korea & United States/g, "Emergency Help Guide — United States")
+          .replace(/Give every won or dollar a job/g, "Give every dollar a job")
+          .replace(/The Job module follows/g, "The Work module follows");
         a.e = cleanEn(a.e); a.k = cleanKo(a.k);
         a.t = cleanPair(a.t); a.src = cleanPair(a.src); a.why = cleanPair(a.why);
         a.steps = (a.steps || []).map(cleanPair);
@@ -5395,7 +5537,42 @@
         }
         if (!found && US_EX[i]) found = US_EX[i];
         if (found) { a.exA = [found[1], cleanKo(a.exA && a.exA[1])]; a.exB = [found[2], cleanKo(a.exB && a.exB[1])]; }
-        if (hay.indexOf("emergency help") !== -1) { a.links = US_LINKS_29; }
+        var koAlign = KO_ALIGN[i];
+        if (koAlign && US_EX[i] && US_EX[i][0] === koAlign[0] && a.exA && a.exB) {
+          if (koAlign[1]) a.exA = [a.exA[0], koAlign[1]];
+          if (koAlign[2]) a.exB = [a.exB[0], koAlign[2]];
+        }
+        if (hay.indexOf("business model canvas") !== -1) {
+          if (typeof a.exA[1] === "string" && a.exA[1].indexOf("고객 6곳 × 방문당 35만 원") === -1) {
+            a.exA[1] += " 맞아떨어지는 숫자: 고객 6곳 × 방문당 35만 원 = 210만 원이 들어옵니다. 비용 46만 원(이동 24만 원, 인쇄와 도구 12만 원, 보험 10만 원). 210만 원 − 46만 원 = 내 시간과 세금을 빼기 전 164만 원이 남습니다.";
+          }
+          if (typeof a.exB[1] === "string" && a.exB[1].indexOf("12가정 × 세트당 4만 5천 원 × 4주") === -1) {
+            a.exB[1] += " 맞아떨어지는 숫자: 12가정 × 세트당 4만 5천 원 × 4주 = 216만 원이 들어옵니다. 비용 118만 4천 원(재료·포장·배달비 12 × 1만 8천 원 × 4주 = 86만 4천 원, 주방 임대료 32만 원). 216만 원 − 118만 4천 원 = 내 시간과 세금을 빼기 전 97만 6천 원이 남습니다.";
+          }
+        }
+        var isEmergencyHelp = hay.indexOf("emergency help") !== -1;
+        var isCrisisConnection = /crisis (connection|help|line)/.test(hay) || String(a.n).toLowerCase().indexOf("crisis") !== -1;
+        if (isEmergencyHelp || isCrisisConnection) {
+          if (!(/United States/.test(a.src[0]) && /\b988\b/.test(a.src[0]) && /\b911\b/.test(a.src[0]) && /\b211\b/.test(a.src[0]))) {
+            a.src[0] += " United States — suicide prevention and crisis line: call or text 988; immediate danger: 911; living-cost help: 211.";
+          }
+          if (!(/한국/.test(a.src[1]) && /미국/.test(a.src[1]) && /\b109\b/.test(a.src[1]) && /\b119\b/.test(a.src[1]) && /\b129\b/.test(a.src[1]) && /\b988\b/.test(a.src[1]) && /\b911\b/.test(a.src[1]) && /\b211\b/.test(a.src[1]))) {
+            a.src[1] += " 한국 — 자살예방 상담전화 109, 당장 위험하면 119, 생계 도움 129. 미국 — 위기 상담 전화·문자 988, 당장 위험하면 911, 생계 도움 211.";
+          }
+          if (isCrisisConnection && a.pq[0].indexOf("help me call 988 or 911?") === -1) {
+            a.pq[0] = "If I go quiet or sound unsafe, will you stay on the phone and help me call 988 or 911?";
+          }
+          if (isCrisisConnection && /988|911/.test(a.pq[1])) {
+            a.pq[1] = "제가 조용해지거나 안전하지 않게 들리면, 전화에 함께 있어 주시고 한국 109나 119에 전화하는 것을 도와주시겠습니까?";
+          }
+        }
+        if (isEmergencyHelp) { a.links = US_LINKS_29; }
+        else if (isCrisisConnection) {
+          a.links = [
+            ["United States crisis line — call or text 988", "한국 자살예방 상담전화 109", "https://988lifeline.org/", "tel:109"],
+            ["United States immediate danger — call 911; living-cost help — dial 211", "한국에서 당장 위험하면 119, 생계 도움은 129", "https://www.211.org/", "tel:129"]
+          ];
+        }
         else if (a.links) {
           a.links = a.links.filter(function (l) { return linkOk(l[2]); })
             .map(function (l) { return [cleanEn(l[0]), cleanKo(l[1]), l[2], l[3]]; });
@@ -5428,8 +5605,8 @@
       function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
       function bi(pair) { return '<span class="en">' + esc(pair[0]) + '</span><span class="ko">' + esc(pair[1]) + '</span>'; }
       function crisisBox() {
-        return '<div class="act-crisis"><span class="en"><strong>Crisis help, always at the top:</strong> call or text <a href="tel:988">988</a> — free, confidential, 24 hours. For living-cost help, dial <a href="tel:211">211</a>. You can start here even if you have left church or are angry at God. Do not use AI as a crisis counselor.</span>' +
-          '<span class="ko"><strong>위기 연결, 항상 맨 위에:</strong> 한국 <a href="tel:109">109</a>, 미국 <a href="tel:988">988</a> — 무료, 비밀 보장, 24시간입니다. 생계 도움은 한국 <a href="tel:129">129</a>, 미국 <a href="tel:211">211</a>입니다. 교회에 안 나가셔도, 하나님께 화가 나 있어도 여기서 시작합니다. AI를 위기 상담자로 쓰지 마십시오.</span></div>';
+        return '<div class="act-crisis"><span class="en"><strong>Crisis help, always at the top:</strong> in the United States, call or text <a href="tel:988">988</a> — free, confidential, 24 hours; United States immediate danger: <a href="tel:911">911</a>. For United States living-cost help, dial <a href="tel:211">211</a>. You can start here even if you have left church or are angry at God. Do not use AI as a crisis counselor.</span>' +
+          '<span class="ko"><strong>위기 연결, 항상 맨 위에:</strong> 한국 <a href="tel:109">109</a>, 한국에서 당장 위험하면 <a href="tel:119">119</a>, 한국 생계 도움은 <a href="tel:129">129</a>입니다. 미국 <a href="tel:988">988</a>, 미국에서 당장 위험하면 <a href="tel:911">911</a>, 미국 생계 도움은 <a href="tel:211">211</a>입니다. 무료, 비밀 보장, 24시간입니다. 교회에 안 나가셔도, 하나님께 화가 나 있어도 여기서 시작합니다. AI를 위기 상담자로 쓰지 마십시오.</span></div>';
       }
       var out = [];
       out.push(crisisBox());
@@ -5512,7 +5689,7 @@
         lines.push((lang === "ko" ? "묵상 질문: " : "Reflection: ") + a.med[li]);
         lines.push((lang === "ko" ? "책임 짝 질문: " : "Partner question: ") + a.pq[li]);
         lines.push("");
-        lines.push(lang === "ko" ? "위기 연결: 한국 109 · 미국 988 (무료, 비밀 보장, 24시간)" : "Crisis help: call or text 988 · living-cost help: dial 211 (free, confidential, 24 hours)");
+        lines.push(lang === "ko" ? "위기 연결: 한국 109, 한국에서 당장 위험하면 119, 한국 생계 도움 129 · 미국 988, 미국에서 당장 위험하면 911, 미국 생계 도움 211 (무료, 비밀 보장, 24시간)" : "Crisis help: United States call or text 988, United States immediate danger 911, United States living-cost help dial 211 (free, confidential, 24 hours)");
         return lines.join("\n");
       }
       function printHtml(a, i) {
@@ -5535,7 +5712,7 @@
           '<h2>' + (lang === "ko" ? "통과 기준" : "Pass standard") + '</h2><p>' + esc(a.ps[li]) + '</p>' +
           '<h2>' + (lang === "ko" ? "성경 본문과 묵상" : "Scripture and reflection") + '</h2><p>' + esc(a.bible[li]) + '</p><p>' + esc(a.med[li]) + '</p>' +
           '<h2>' + (lang === "ko" ? "책임 짝 질문" : "Partner question") + '</h2><p>' + esc(a.pq[li]) + '</p>' +
-          '<p class="meta">' + (lang === "ko" ? "위기 연결: 한국 109 · 미국 988 (무료, 비밀 보장, 24시간)" : "Crisis help: call or text 988 · living-cost help: dial 211 (free, confidential, 24 hours)") + '</p>' +
+          '<p class="meta">' + (lang === "ko" ? "위기 연결: 한국 109, 한국에서 당장 위험하면 119, 한국 생계 도움 129 · 미국 988, 미국에서 당장 위험하면 911, 미국 생계 도움 211 (무료, 비밀 보장, 24시간)" : "Crisis help: United States call or text 988, United States immediate danger 911, United States living-cost help dial 211 (free, confidential, 24 hours)") + '</p>' +
           '<p class="meta">' + (lang === "ko" ? "이 파일을 열어 브라우저 메뉴에서 인쇄하십시오." : "Open this file and print it from your browser menu.") + '</p></body></html>';
       }
       actHost.addEventListener("click", function (ev) {
@@ -5586,20 +5763,20 @@
           '<span class="ko">가진 돈과 한 달 필수 비용을 적고, 아무것도 바뀌지 않으면 돈이 떨어지는 날짜를 적으십시오.</span> ' +
           '<button type="button" class="btn" data-open-act="act-runway"><span class="en">Open Activity 22</span><span class="ko">22번 활동 열기</span></button></li>' +
           '<li><strong><span class="en">Activity 29 — Emergency Help Guide.</span><span class="ko">29번 활동 — 나라별 긴급 안내.</span></strong> ' +
-          '<span class="en">Make the same three calls your diagnostic first-week checklist named: file for unemployment insurance with your state if you lost a job, dial 211 for food, rent, and utility help, and call one creditor or utility before a payment is missed to ask about a hardship arrangement. If a business closed, add free SCORE or SBDC mentoring. If tonight feels dangerous, call or text 988.</span>' +
-          '<span class="ko">진단 결과의 첫 주 체크리스트와 같은 전화 세 통을 거십시오. 일자리를 잃으셨다면 고용24나 고용센터에서 실업급여를 신청하시고, 129 보건복지상담센터에 긴급복지지원을 물으시고, 납부가 밀리기 전에 은행이나 채권자 한 곳에 상환 유예나 조정을 물으십시오. 폐업하신 경우 소상공인시장진흥공단 1357 재기 지원을 더하십시오. 오늘 밤 마음이 위험하시면 109로 전화하십시오.</span> ' +
+          '<span class="en">Make the same three calls your diagnostic first-week checklist named: file for unemployment insurance with your state if you lost a job, dial United States 211 for food, rent, and utility help, and call one creditor or utility before a payment is missed to ask about a hardship arrangement. If a business closed, add free SCORE or SBDC mentoring. If tonight feels dangerous in the United States, call or text 988; immediate danger: 911.</span>' +
+          '<span class="ko">진단 결과의 첫 주 체크리스트와 같은 전화 세 통을 거십시오. 일자리를 잃으셨다면 고용24나 고용센터에서 실업급여를 신청하시고, 한국 129 보건복지상담센터에 긴급복지지원을 물으시고, 납부가 밀리기 전에 은행이나 채권자 한 곳에 상환 유예나 조정을 물으십시오. 폐업하신 경우 소상공인시장진흥공단 1357 재기 지원을 더하십시오. 오늘 밤 마음이 위험하시면 한국 109로 전화하십시오. 한국에서 당장 위험하시면 119입니다.</span> ' +
           '<button type="button" class="btn" data-open-act="act-emergency"><span class="en">Open Activity 29</span><span class="ko">29번 활동 열기</span></button></li>' +
           '<li><strong><span class="en">Then the identity lesson below:</span><span class="ko">그다음 아래 정체성 수업을 하십시오.</span></strong> ' +
           '<span class="en">Describe yourself in three sentences, without a title. Survival first does not cancel identity; it protects the person doing the work.</span>' +
           '<span class="ko">직함 없이 세 문장으로 자신을 설명하십시오. 생계를 먼저 챙기는 것은 정체성을 취소하지 않습니다. 일하는 사람을 지킵니다.</span></li>' +
           '</ol>' +
           '<p><strong><span class="en">Week 1 pass standard (transition track):</span><span class="ko">1주차 통과 기준 (전환기 트랙):</span></strong> ' +
-          '<span class="en">you have written the date your money runs out, and you have made three calls this week — unemployment insurance, 211, and one creditor or utility — with the name of who you spoke to and the next date written down for each. Plus the three identity sentences below, read to your partner.</span>' +
-          '<span class="ko">돈이 떨어지는 날짜를 적었고, 이번 주에 전화 세 통, 곧 실업급여 신청, 129 상담, 채권자나 은행 한 곳과의 통화를 마쳤으며, 통화한 담당자와 다음 날짜를 각각 적어 두었습니다. 여기에 아래 직함 없는 세 문장을 책임 짝에게 읽어 드린 것까지가 통과입니다.</span></p>' +
+          '<span class="en">you have written the date your money runs out, and you have made three calls this week — unemployment insurance, United States 211, and one creditor or utility — with the name of who you spoke to and the next date written down for each. Plus the three identity sentences below, read to your partner.</span>' +
+          '<span class="ko">돈이 떨어지는 날짜를 적었고, 이번 주에 전화 세 통, 곧 실업급여 신청, 한국 129 상담, 채권자나 은행 한 곳과의 통화를 마쳤으며, 통화한 담당자와 다음 날짜를 각각 적어 두었습니다. 여기에 아래 직함 없는 세 문장을 책임 짝에게 읽어 드린 것까지가 통과입니다.</span></p>' +
           '<div class="act-sheet">' +
           '<label><span class="en">The date my money runs out if nothing changes</span><span class="ko">아무것도 바뀌지 않으면 돈이 떨어지는 날짜</span><textarea id="w1-date" rows="1"></textarea></label>' +
           '<label><span class="en">Call 1 — unemployment insurance: who I spoke to, what they said, next date</span><span class="ko">전화 1 — 실업급여 신청: 통화한 담당자, 들은 내용, 다음 날짜</span><textarea id="w1-call1" rows="2"></textarea></label>' +
-          '<label><span class="en">Call 2 — 211: who I spoke to, what they said, next date</span><span class="ko">전화 2 — 129 상담: 통화한 담당자, 들은 내용, 다음 날짜</span><textarea id="w1-call2" rows="2"></textarea></label>' +
+          '<label><span class="en">Call 2 — United States 211: who I spoke to, what they said, next date</span><span class="ko">전화 2 — 한국 129 상담: 통화한 담당자, 들은 내용, 다음 날짜</span><textarea id="w1-call2" rows="2"></textarea></label>' +
           '<label><span class="en">Call 3 — one creditor or utility: who I spoke to, what they said, next date</span><span class="ko">전화 3 — 채권자나 은행 한 곳: 통화한 담당자, 들은 내용, 다음 날짜</span><textarea id="w1-call3" rows="2"></textarea></label>' +
           '</div>';
         lesson1.insertBefore(box, lesson1.firstChild);
@@ -5615,7 +5792,10 @@
         });
       })();
       /* Final sweep of the decrypted classroom: no Hangul inside English
-         text, known Korean errors fixed inside Korean text. */
+         text, known Korean errors fixed inside Korean text, and no Korean
+         crisis number inside English text or an English tel: link. This
+         catches numbers split into their own text node by a link, which a
+         plain string replacement cannot see in context. */
       (function () {
         var rootEl = document.getElementById("classroom");
         if (!rootEl) return;
@@ -5625,7 +5805,20 @@
             else if (node.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(node.tagName)) { walk(node, fn); }
           });
         }
-        rootEl.querySelectorAll(".en").forEach(function (el) { walk(el, cleanEn); });
+        rootEl.querySelectorAll(".en").forEach(function (el) {
+          walk(el, cleanEn);
+          if (/(suicide|crisis|immediate danger|emergency|living[- ]cost|food, rent|988|911|211)/i.test(el.textContent || "")) {
+            walk(el, function (text) {
+              return text.replace(/\b109\b/g, "988").replace(/\b119\b/g, "911").replace(/\b129\b/g, "211");
+            });
+          }
+          el.querySelectorAll("a[href^='tel:']").forEach(function (a) {
+            var href = a.getAttribute("href");
+            if (href === "tel:109") a.setAttribute("href", "tel:988");
+            else if (href === "tel:119") a.setAttribute("href", "tel:911");
+            else if (href === "tel:129") a.setAttribute("href", "tel:211");
+          });
+        });
         rootEl.querySelectorAll(".ko").forEach(function (el) { walk(el, cleanKo); });
         var search = document.getElementById("act-search");
         if (search) search.placeholder = lang() === "ko" ? "활동 찾기" : "Search activities";
